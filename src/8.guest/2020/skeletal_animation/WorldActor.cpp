@@ -8,7 +8,7 @@
 #include "AssimpAnimation.h"
 
 WorldActor::WorldActor(::Game* game)
-	: AssimpActor(game, "Assets/StylizedRoadPack.fbx", 30000.0, "Assets/Default.png")
+	: AssimpActor(game, "Assets/StylizedRoadPack.fbx", 30000.0, "Assets/texture.png")
 {
 	SetScale(10.0);
 }
