@@ -325,7 +325,8 @@ void Game::LoadData()
 	Quaternion q;
 
 	a = new FloorActor(this);
-	a->SetPosition(Vector3(-25000, -25000, -100));
+	a->SetPosition(Vector3(-25000, -25000, -100)); //quick test push push push
+
 	a = new WorldActor(this);
 	a->SetPosition(Vector3(00, 00, 00.0f)); 
 
