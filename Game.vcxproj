@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Shaders\BasicMesh.frag" />
+    <None Include="Shaders\BasicMesh.vert" />
+    <None Include="Shaders\Phong.frag" />
+    <None Include="Shaders\Phong.vert" />
+    <None Include="Shaders\Sprite.frag" />
+    <None Include="Shaders\Sprite.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Actor.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpActor.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Animation.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Animator.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpAnimation.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpAnimator.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpVertex.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AudioSystem.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\boneTransform.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\BoxComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\CameraActor.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\CameraComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Collision.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Component.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\DialogBox.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\FloorActor.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Font.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Game.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\GPAnimation.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\GPAnimator.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\HUD.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Math.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\mesh.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\MeshComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\MoveComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\PauseMenu.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\PhysWorld.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\PlaneActor.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Renderer.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\shader.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\SkeletalMeshComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\GPSkeleton.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\SkyBox.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\SoundEvent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\SpriteComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\TargetComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\texture.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\UIScreen.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\vertexArray.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\WorldActor.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Actor.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Animation.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Animator.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpActor.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpAnimation.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpAnimator.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AudioSystem.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\BoxComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\CameraActor.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\CameraComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Collision.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Component.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\DialogBox.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\FloorActor.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Font.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Game.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\GPAnimation.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\GPAnimator.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\GPSkeleton.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\HUD.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Main.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Math.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\mesh.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\MeshComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\MoveComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\PauseMenu.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\PhysWorld.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\PlaneActor.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Renderer.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Shader.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\SkeletalMeshComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\SkyBox.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\SoundEvent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\SpriteComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\TargetComponent.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\texture.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\UIScreen.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\vertexArray.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\WorldActor.cpp" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{BC508D87-495F-4554-932D-DD68388B63CC}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>Game</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <LibraryPath>..\External\Assimp\lib\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <LibraryPath>C:\Users\gkopa\Desktop\cs451 fall 2021\cs452 briggs\code-master\External\Assimp\lib\x64;C:\Users\gkopa\Desktop\cs451 fall 2021\cs452 briggs\code-master\External\Assimp\lib\x86;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\External\Assimp\include;..\external\SDL\include;..\external\GLEW\include;..\external\SOIL\include;..\external\rapidjson\include;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\inc;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <ExceptionHandling>Sync</ExceptionHandling>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\External\Assimp\lib\x86;..\External\SDL\lib\win\x86;..\external\Assimp\include;..\External\GLEW\lib\win\x86;..\External\SOIL\lib\win\x86;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\lib;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>assimp.lib;opengl32.lib;SDL2.lib;SDL2main.lib;SDL2_ttf.lib;SDL2_mixer.lib;SDL2_image.lib;glew32.lib;SOIL.lib;fmodL_vc.lib;fmodstudioL_vc.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalOptions>/NODEFAULTLIB:msvcrt.lib %(AdditionalOptions)</AdditionalOptions>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy "$(ProjectDir)\..\external\SDL\lib\win\x86\*.dll" "$(OutDir)" /i /s /y
+xcopy "$(ProjectDir)\..\external\GLEW\lib\win\x86\*.dll" "$(OutDir)" /i /s /y
+xcopy "C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\lib\*.dll" "$(OutDir)" /i /s /y
+xcopy "C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\lib\*.dll" "$(OutDir)" /i /s /y
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\External\Assimp\include;..\external\SDL\include;..\external\GLEW\include;..\external\SOIL\include;..\external\rapidjson\include;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\inc;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <ExceptionHandling>Sync</ExceptionHandling>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\External\SDL\lib\win\x86;..\External\GLEW\lib\win\x86;..\External\SOIL\lib\win\x86;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\lib;C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>assimp.lib;opengl32.lib;SDL2.lib;SDL2main.lib;SDL2_ttf.lib;SDL2_mixer.lib;SDL2_image.lib;glew32.lib;SOIL.lib;fmodL_vc.lib;fmodstudioL_vc.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy "$(ProjectDir)\..\external\SDL\lib\win\x86\*.dll" "$(OutDir)" /i /s /y
+xcopy "$(ProjectDir)\..\external\GLEW\lib\win\x86\*.dll" "$(OutDir)" /i /s /y
+xcopy "C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\lowlevel\lib\*.dll" "$(OutDir)" /i /s /y
+xcopy "C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\api\studio\lib\*.dll" "$(OutDir)" /i /s /y
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.props'))" />
+    <Error Condition="!Exists('packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Windows.CppWinRT.2.0.220531.1\build\native\Microsoft.Windows.CppWinRT.targets'))" />
+  </Target>
+</Project>

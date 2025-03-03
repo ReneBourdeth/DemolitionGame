@@ -1,0 +1,3 @@
+Use this as the basis for your own projects (as it has 3D animation in it and later chapters do not).
+
+To make army man go through his animations, hit the first few Ctrl keys.
