@@ -324,18 +324,8 @@ void Game::LoadData()
 	Actor* a = nullptr;
 	Quaternion q;
 
-	// Setup floor
-	//const float start = -20000.0f; //CARSEN MENDOZA
-	//const float size = 14500.0f;	 //I HAD TO SET A DIFFERENT START FOR THE WALLS AND FLOORS
-	//for (int i = 0; i < 15; i++)   //BECAUSE THE FLOORS WERE UNNECESSARILY GIGANTIC AND I
-	//{							     //WANTED IT TO LOOK NICE.
-	//	for (int j = 0; j < 15; j++) //ALSO, I ADDED MORE SQUARES FROM 10 TO 15
-	//	{
-	//		a = new FloorActor(this);
-	//		a->SetPosition(Vector3(start + i * size, start + j * size, -100.0f));
-	//	}
-	//}                              //ALSO I COMMENTED IT OUT ANYWAYS, SO WHO CARES??
-	//a = new FloorActor(this);
+	a = new FloorActor(this);
+	a->SetPosition(Vector3(-25000, -25000, -100));
 	a = new WorldActor(this);
 	a->SetPosition(Vector3(00, 00, 00.0f)); 
 
