@@ -10,7 +10,7 @@
 WorldActor::WorldActor(::Game* game)
 	: AssimpActor(game, "Assets/NewMeshTerrain.fbx", 30000.0, "Assets/texture.png")
 {
-	SetScale(10.0);
+	SetScale(10.0);//
 }
 
 
