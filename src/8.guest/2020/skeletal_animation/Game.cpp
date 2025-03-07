@@ -325,10 +325,10 @@ void Game::LoadData()
 	Quaternion q;
 
 	a = new FloorActor(this);
-	a->SetPosition(Vector3(-25000, -25000, -100)); //quick test push push push
+	a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this);
-	a->SetPosition(Vector3(00, 00, 00.0f)); 
+	a->SetPosition(Vector3(35000.0f, 35000.0f, -3000));
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);
