@@ -8,7 +8,7 @@ public:
 	SkyBox(Game* game);
 	void UpdateActor(float deltatime);
 private:
-	enum { TEXTURE_SCALE = 750, OFFSET = TEXTURE_SCALE * 50 };
+	enum { TEXTURE_SCALE = 1250, OFFSET = TEXTURE_SCALE * 50 };
 	Actor* front = NULL;
 	Actor* back = NULL;
 	Actor* left = NULL;

@@ -11,6 +11,7 @@
 #include "SDL/SDL_scancode.h"
 #include "Renderer.h"
 #include "Game.h"
+#include <iostream>
 
 CameraActor::CameraActor(Game* game)
 	:Actor(game)
@@ -21,39 +22,40 @@ CameraActor::CameraActor(Game* game)
 void CameraActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
-	
-	//Here, I want to calculate the gravity
-	const float gravity = -8500.0f; // Earth's gravity, for now.
-	const float groundHeight = 300.0f; //will need some fine tuning
-	const float terminalVelocity = -2000.0f; //Fall speed
+
+	//Constants -- Carsen Mendoza
+	const float gravity = -1450.0f; //Gravity
+	const float groundHeight = 425.0f; // Ground level
+	const float terminalVelocity = -35000.0f; // Max fall speed
+
+	//Apply Gravity AND Jumping together. EASIER -- CARSEN MENDOZA
 	if (!mGrounded)
 	{
-		mDownSpeed += gravity * deltaTime; //Accelerate downward
-		if (mDownSpeed < terminalVelocity)
+		mUPnDOWNSpeed += gravity * deltaTime; //Gravity affects movement
+		if (mUPnDOWNSpeed < terminalVelocity)
 		{
-			mDownSpeed = terminalVelocity;
+			mUPnDOWNSpeed = terminalVelocity; //Cap fall speed -- CARSEN MENDOZA
 		}
 	}
-	mDownSpeed += gravity * deltaTime; //Accelerate downward -- Carsen Mendoza
 
-	//Compute new camera from this actor
 	// Compute new camera position
 	Vector3 cameraPos = GetPosition();
-	cameraPos.z += mDownSpeed * deltaTime; //Apply Gravity Carsen Mendoza
+	cameraPos.z += mUPnDOWNSpeed * deltaTime; // Apply vertical movement
 
-	//note to self, add a check to make sure we don't fall through the ground.
+	// Ground Collision Check
 	if (cameraPos.z <= groundHeight)
 	{
-		cameraPos.z = groundHeight; //Stop on the ground
-		mDownSpeed = 0.0f; //Reset downward speed
-		mGrounded = true;  //and... Allow jumping again! -- Carsen Mendoza
+		cameraPos.z = groundHeight; //Stop at ground level -- CARSEN MENDOZA
+		mUPnDOWNSpeed = 0.0f; //Reset vertical movement -- CARSEN MENDOZA
+		mGrounded = true;  //Allow jumping again -- CARSEN MENDOZA 2/27/2025
 	}
 
-	SetPosition(cameraPos); //Had SetPosition out of order here, so target was getting generated incorrectly!
-							//Glad I caught that! That would've been a headache to find later -- Carsen Mendoza
+	// Update Position
+	SetPosition(cameraPos);
+
+	// Compute Camera View Matrix
 	Vector3 target = GetPosition() + GetForward() * 100.0f;
 	Vector3 up = Vector3::UnitZ;
-
 	Matrix4 view = Matrix4::CreateLookAt(cameraPos, target, up);
 	GetGame()->GetRenderer()->SetViewMatrix(view);
 }
@@ -62,35 +64,32 @@ void CameraActor::ActorInput(const uint8_t* keys)
 {
 	float forwardSpeed = 0.0f;
 	float mStrafeSpeed = 0.0f; // CARSEN MENDOZA. Added a strafeSpeed component to MoveComponent so we can used WASD for
-							   // forward, back, left, right movement. Angular speed will be delegated to the mouse.
-	// wasd movement
-	// walking foward -- backwards.
+	// forward, back, left, right movement. Angular speed will be delegated to the mouse.
+// wasd movement
+// walking foward -- backwards.
 	if (keys[SDL_SCANCODE_W])
 	{
-		forwardSpeed += 3000.0f; //Changed 1200 to 1600 for a faster pace!
+		forwardSpeed += 4000.0f; //Changed 1200 to 1600 for a faster pace!
 	}							 //Changed from 1600 to 2000 for a test
 	if (keys[SDL_SCANCODE_S])
 	{
-		forwardSpeed -= 3000.0f;
+		forwardSpeed -= 4000.0f;
 	}
 
 	// Strafing left -- right CARSEN MENDOZA
 	if (keys[SDL_SCANCODE_A])
 	{
-		mStrafeSpeed -= 3000.0f; 
+		mStrafeSpeed -= 4000.0f;
 	}
 	if (keys[SDL_SCANCODE_D])
 	{
-		mStrafeSpeed += 3000.0f;
+		mStrafeSpeed += 4000.0f;
 	}
-	if (keys[SDL_SCANCODE_SPACE]) 
+	if (keys[SDL_SCANCODE_SPACE])
 	{
 		//Apply gravity if grounded -- Carsen Mendoza
-		if (mGrounded)
-		{
-			mUpSpeed = 2600.0f;
+			mUPnDOWNSpeed = 2600.0f;
 			mGrounded = false;
-		}
 	}
 
 	mMoveComp->SetForwardSpeed(forwardSpeed);
@@ -122,4 +121,3 @@ void CameraActor::ActorInput(const uint8_t* keys)
 	//Apply yaw and pitch rotations using the new smoothing values
 	mMoveComp->AddYawAndPitch(smoothYaw, smoothPitch);
 }
-

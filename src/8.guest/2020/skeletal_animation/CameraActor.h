@@ -8,6 +8,7 @@
 
 #pragma once
 #include "Actor.h"
+#include "Collision.h" //this is so we can give the camera a hitbox and a collision-capsule!
 
 class CameraActor : public Actor
 {
@@ -16,10 +17,12 @@ public:
 
 	void UpdateActor(float deltaTime) override;
 	void ActorInput(const uint8_t* keys) override;
+
 private:
 	class MoveComponent* mMoveComp;
-	float mDownSpeed; //Carsen Mendoza -- For gravity.
-	float mUpSpeed;  //Carsen Mendoza -- For jumping.
+	float mUPnDOWNSpeed; //Carsen Mendoza -- For gravity AND jumping.
 	bool mGrounded; //Testing shows we need a flag to make sure the player is on the ground
-				   //otherwise, infinite jumps! -- Carsen Mendoza
+	//otherwise, infinite jumps! -- Carsen Mendoza
+
+
 };
