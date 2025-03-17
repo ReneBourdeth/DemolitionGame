@@ -1,7 +1,5 @@
 /*==================================================================================
-	EvilGolum came from TurboSquid
-	"Stone Golem LowPoly Rigged Animation" By "vladhunter"
-	https://www.turbosquid.com/3d-models/rigged-animation-3d-1488804
+	World actor. Custom model by Caden Honea 
 ====================================================================================*/
 
 #pragma once

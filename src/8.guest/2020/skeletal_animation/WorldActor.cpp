@@ -1,5 +1,5 @@
 /*==================================================================================
-	See EvilGolumActor.h for more. - Carsen H. Mendoza
+	World Actpr Carsen H. Mendoza
 ====================================================================================*/
 
 #include <SDL/SDL.h> //for SDL scancodes
@@ -8,7 +8,7 @@
 #include "AssimpAnimation.h"
 
 WorldActor::WorldActor(::Game* game)
-	: AssimpActor(game, "Assets/World/NewMeshTerrain.fbx", 30000.0, "Assets/texture.png")
+	: AssimpActor(game, "Assets/World/NewMeshTerrain.fbx", 30000.0, "Assets/World/LandNew.png")
 {
 	SetScale(300.0);
 	Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
