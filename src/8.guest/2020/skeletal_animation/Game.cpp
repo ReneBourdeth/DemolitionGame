@@ -33,7 +33,8 @@
 #include "Texture.h" //2023-03-16 WSB
 #include <assimp/scene.h>//2023-03-16 WSB
 #include "AssimpAnimation.h" //WSB try taking this out once debugging's done
-#include "WorldActor.h"
+#include "WorldActor.h" //Carsen & Caden
+#include "TrackActor.h" //Carsen & Caden
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -328,7 +329,13 @@ void Game::LoadData()
 	a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this);
-	a->SetPosition(Vector3(35000.0f, 35000.0f, -3000));
+	a->SetPosition(Vector3(65000.0f, 65000.0f, -4000));
+
+	//Track actor so far is a collection of track pieces that need to be assembled.
+	// Need to unscramble pieces to assemble track.
+	//We have not crafted a track yet as we just imported and textured the world itself.
+	a = new TrackActor(this);
+	a->SetPosition(Vector3(0, -5500, -500));
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);

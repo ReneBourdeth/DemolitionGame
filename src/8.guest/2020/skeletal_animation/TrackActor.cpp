@@ -1,0 +1,23 @@
+/*==================================================================================
+	World Actpr Carsen H. Mendoza
+====================================================================================*/
+
+#include <SDL/SDL.h> //for SDL scancodes
+#include "TrackActor.h"
+#include "MoveComponent.h"
+#include "AssimpAnimation.h"
+
+TrackActor::TrackActor(::Game* game)
+	: AssimpActor(game, "Assets/Track/StylizedRoadPack.fbx", 30000.0, "Assets/Track/TrackTexture.png")
+{
+	SetScale(200.0);
+	//Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
+	//SetRotation(q);
+}
+
+//void TrackActor::ActorInput(const uint8_t* keys)
+//{
+//	//the world should not handle any actor input
+//}
+
+

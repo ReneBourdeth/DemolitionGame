@@ -3,7 +3,7 @@
 	"vertexformat":"PosNormTex",
 	"shader":"BasicMesh",
 	"textures":[
-		"Assets/right.bmp"
+		"Assets/Right.png"
 	],
 	"specularPower":100.0,
 	"vertices":[
