@@ -1,0 +1,30 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Sanjay Madhav
+// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+// 
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+#pragma once
+#include "Actor.h"
+
+class CarActor : public Actor
+{
+public:
+	CarActor(class Game* game);
+
+	void ActorInput(const uint8_t* keys) override;
+
+	void SetVisible(bool visible);
+
+private:
+	float deltaTime;
+	float mCurrentSpeed;
+	float mSpeedIncrementTimer;
+	float mForwardSpeed = 0.0f;
+	float mTimeSinceLastIncrease = 0.0f;
+	class MoveComponent* mMoveComp;
+	class CarCamera* mCameraComp;
+	class MeshComponent* mMeshComp;
+};

@@ -12,6 +12,7 @@
 MoveComponent::MoveComponent(class Actor* owner, int updateOrder)
 	:Component(owner, updateOrder)
 	, mForwardSpeed(0.0f)
+	, mAngularSpeed(0.0f)
 	//, mDownSpeed(-9.8f) //Negative downSpeed so the camera will go straight down... Gravity! -- Carsen Mendoza.
 	, mYaw(0.0f)		  //I commented it out to put it in MoveComponent after some thought.
 	, mPitch(0.0f)		//Added these lines to follow convention! -- Carsen Mendoza!
@@ -22,17 +23,25 @@ MoveComponent::MoveComponent(class Actor* owner, int updateOrder)
 
 void MoveComponent::Update(float deltaTime)
 {
-	if (!Math::NearZero(mForwardSpeed))
+
+	if (!Math::NearZero(mAngularSpeed))
+	{
+		Quaternion rot = mOwner->GetRotation();
+		float angle = mAngularSpeed * deltaTime;
+		// Create quaternion for incremental rotation
+		// (Rotate about up axis)
+		Quaternion inc(Vector3::UnitZ, angle);
+		// Concatenate old and new quaternion
+		rot = Quaternion::Concatenate(rot, inc);
+		mOwner->SetRotation(rot);
+	}
+
+	if (!Math::NearZero(mForwardSpeed) || !Math::NearZero(mStrafeSpeed))
 	{
 		Vector3 pos = mOwner->GetPosition();
 		pos += mOwner->GetForward() * mForwardSpeed * deltaTime;
+		pos += mOwner->GetRight() * mStrafeSpeed * deltaTime;
 		mOwner->SetPosition(pos);
-	}
-
-	if (!Math::NearZero(mStrafeSpeed))
-	{
-		Vector3 right = mOwner->GetRight();
-		mOwner->SetPosition(mOwner->GetPosition() + right * mStrafeSpeed * deltaTime);
 	}
 
 	//We don't mess with gravity in move component because... Idk what all uses move component. I wouldn't want anything
