@@ -8,8 +8,8 @@
 
 #pragma once
 #include "Actor.h"
-
-class CarActor : public Actor
+#include "AssimpActor.h"
+class CarActor : public AssimpActor //Renee
 {
 public:
 	CarActor(class Game* game);

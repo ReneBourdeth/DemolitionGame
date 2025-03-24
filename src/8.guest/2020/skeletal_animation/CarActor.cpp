@@ -12,16 +12,18 @@
 #include "Renderer.h"
 #include "CarCamera.h"
 #include "MoveComponent.h"
+#include "AssimpAnimation.h"
 
-CarActor::CarActor(Game* game)
-	: Actor(game),
+CarActor::CarActor(::Game* game) //Renee-Justin
+	: AssimpActor(game, "Assets/MonsterTruck.fbx",  30000.0, "Assets/texture.png"),
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
-	mMeshComp = new MeshComponent(this);
-	mMeshComp->SetMesh(game->GetRenderer()->GetMesh("Assets/RacingCar.gpmesh"));
-	SetPosition(Vector3(0.0f, 0.0f, -100.0f));
-
+	
+	SetScale(50.0);
+	//Quaternion q(Vector3::UnitY, -Math::Pi / 2); //Stands the model upright
+	//SetRotation(q);
+	//SetRotationOffset()
 	mMoveComp = new MoveComponent(this);
 	mCameraComp = new CarCamera(this);
 	mCameraComp->SnapToIdeal();

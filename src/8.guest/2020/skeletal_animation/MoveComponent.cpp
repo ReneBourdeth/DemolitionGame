@@ -25,8 +25,7 @@ void MoveComponent::Update(float deltaTime)
 {
 
 	if (!Math::NearZero(mAngularSpeed))
-	{
-		Quaternion rot = mOwner->GetRotation();
+	{		Quaternion rot = mOwner->GetRotation();
 		float angle = mAngularSpeed * deltaTime;
 		// Create quaternion for incremental rotation
 		// (Rotate about up axis)
