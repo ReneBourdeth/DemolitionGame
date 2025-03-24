@@ -29,6 +29,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpAnimator.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpVertex.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AudioSystem.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Barrarerer.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\boneTransform.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\BoxComponent.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CameraActor.h" />
@@ -59,6 +60,8 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TargetComponent.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\texture.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActor.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Traficcone.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Traficcone2.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\UIScreen.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\vertexArray.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\WorldActor.h" />
@@ -71,6 +74,7 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpAnimation.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpAnimator.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AudioSystem.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Barrarerer.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoxComponent.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\CameraActor.cpp" />
@@ -102,6 +106,8 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TargetComponent.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\texture.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActor.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Traficcone.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Traficcone2.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\UIScreen.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\vertexArray.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\WorldActor.cpp" />

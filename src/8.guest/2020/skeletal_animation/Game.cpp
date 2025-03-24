@@ -33,8 +33,10 @@
 #include "Texture.h" //2023-03-16 WSB
 #include <assimp/scene.h>//2023-03-16 WSB
 #include "AssimpAnimation.h" //WSB try taking this out once debugging's done
-#include "WorldActor.h" //Carsen & Caden
+#include "WorldActor.h" //Carsen & Caden & Carson
 #include "TrackActor.h" //Carsen & Caden
+#include "Barrarerer.h" //Caden
+#include "Traficcone.h"
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -309,6 +311,14 @@ void Game::UpdateGame()
 		}
 	}
 
+	//in the future, lets make this a 1/1000 chance or something.
+	//DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+	////make and changes the lighting color and direction and brightness through time
+	//float time = SDL_GetTicks() * 0.001;//caden
+	//dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	//dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	//dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+
 }
 
 void Game::GenerateOutput()
@@ -336,6 +346,12 @@ void Game::LoadData()
 	//We have not crafted a track yet as we just imported and textured the world itself.
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
+
+	a = new Traficcone(this);
+	a->SetPosition(Vector3(100, 00, -250));
+
+	a = new Barrarerer(this);
+	a->SetPosition(Vector3(-2000, 00, -250));
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);
