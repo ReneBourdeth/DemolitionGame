@@ -250,8 +250,7 @@ void Game::UpdateGame()
 		// Update all actors
 		mUpdatingActors = true;
 		// match Skybox's position to the camera's
-		mySkyBox->SetPosition(mCameraActor->GetPosition());
-		//mySkyBox->SetPosition(mCarActor->GetPosition());
+		mySkyBox->SetPosition(mCarActor->GetPosition());
 
 		for (auto actor : mActors)
 		{
