@@ -40,7 +40,7 @@ void CarActor::ActorInput(const uint8_t* keys)
 	float angularSpeed = 0.0f;
 
 	// Track time for acceleration
-	mSpeedIncrementTimer += deltaTime;
+	mSpeedIncrementTimer += deltaTime; //Rene && Justin && Anand
 
 	// Accelerate when W is held
 	if (keys[SDL_SCANCODE_W])
