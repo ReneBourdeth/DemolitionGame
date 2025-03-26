@@ -37,6 +37,9 @@
 #include "TrackActor.h" //Carsen & Caden
 #include "Barrarerer.h" //Caden
 #include "Traficcone.h"
+#include "WorldActor.h"
+#include "CarActor.h"
+#include "CarCamera.h"
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -251,8 +254,7 @@ void Game::UpdateGame()
 		// Update all actors
 		mUpdatingActors = true;
 		// match Skybox's position to the camera's
-		mySkyBox->SetPosition(mCameraActor->GetPosition());
-
+		mySkyBox->SetPosition(mCarActor->GetPosition());
 
 		for (auto actor : mActors)
 		{
@@ -358,6 +360,7 @@ void Game::LoadData()
 
 	// Camera actor
 	mCameraActor = new CameraActor(this);
+	//mCarActor = new CarActor(this);
 
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));

@@ -1,0 +1,88 @@
+// ----------------------------------------------------------------
+// From Game Programming in C++ by Sanjay Madhav
+// Copyright (C) 2017 Sanjay Madhav. All rights reserved.
+//
+// Released under the BSD License
+// See LICENSE in root directory for full details.
+// ----------------------------------------------------------------
+
+#include "CarActor.h"
+#include "MeshComponent.h"
+#include "Game.h"
+#include "Renderer.h"
+#include "CarCamera.h"
+#include "MoveComponent.h"
+#include "AssimpAnimation.h"
+
+CarActor::CarActor(::Game* game) //Renee-Justin
+	: AssimpActor(game, "Assets/MonsterTruck.fbx",  30000.0, "Assets/texture.png"),
+	mCurrentSpeed(0.0f),
+	mSpeedIncrementTimer(0.0f)
+{
+	
+	SetScale(50.0);
+	//Quaternion q(Vector3::UnitY, -Math::Pi / 2); //Stands the model upright
+	//SetRotation(q);
+	//SetRotationOffset()
+	mMoveComp = new MoveComponent(this);
+	mCameraComp = new CarCamera(this);
+	mCameraComp->SnapToIdeal();
+	deltaTime = (SDL_GetTicks() - game->mTicksCount) / 1000.0f; // Get elapsed time since last frame
+	mCameraComp->SetHorzDist(350.0f);
+}
+
+void CarActor::ActorInput(const uint8_t* keys)
+{
+	// Speed parameters
+	const float maxSpeed = 2000.0f;   // Maximum forward speed
+	const float speedIncrement = 100.0f; // Increase every 0.2s
+	float forwardSpeed = 0.0f;
+	float angularSpeed = 0.0f;
+
+	// Track time for acceleration
+	mSpeedIncrementTimer += deltaTime;
+
+	// Accelerate when W is held
+	if (keys[SDL_SCANCODE_W])
+	{
+		if (mSpeedIncrementTimer >= 0.5f) // Increase speed every 0.2s
+		{
+			mCurrentSpeed += speedIncrement;
+			if (mCurrentSpeed > maxSpeed)
+				mCurrentSpeed = maxSpeed;
+			mSpeedIncrementTimer = 0.0f; // Reset timer
+		}
+		forwardSpeed = mCurrentSpeed;
+	}
+	else
+	{
+		mCurrentSpeed = 0.0f; // Reset speed when W is released
+	}
+
+	// Reverse when S is pressed
+	if (keys[SDL_SCANCODE_S])
+	{
+		forwardSpeed = -400.0f;
+	}
+
+	// Turning left/right
+	if (keys[SDL_SCANCODE_A])
+	{
+		angularSpeed = -Math::Pi;
+	}
+	if (keys[SDL_SCANCODE_D])
+	{
+		angularSpeed = Math::Pi;
+	}
+
+	// Apply movement
+	mMoveComp->SetForwardSpeed(forwardSpeed);
+	mMoveComp->SetAngularSpeed(angularSpeed);
+
+	// Adjust horizontal camera distance based on speed
+}
+
+void CarActor::SetVisible(bool visible)
+{
+	mMeshComp->SetVisible(visible);
+}
