@@ -1,5 +1,6 @@
 /*==================================================================================
 	Track Actor. Carsen Mendoza & Caden
+	needs to be separated in blender so we can build a functioning track
 ====================================================================================*/
 
 #pragma once
