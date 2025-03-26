@@ -359,8 +359,8 @@ void Game::LoadData()
 	mySkyBox = new SkyBox(this);
 
 	// Camera actor
-	mCameraActor = new CameraActor(this);
-	//mCarActor = new CarActor(this);
+	//mCameraActor = new CameraActor(this);
+	mCarActor = new CarActor(this);
 
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
