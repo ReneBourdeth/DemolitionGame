@@ -1,3 +1,13 @@
+/*
+================================================
+Barrier model by AndrijaAlp on turbosquid:
+https://www.turbosquid.com/3d-models/mini-road-assets-1125322
+
+implemented by Caden Honea
+================================================
+*/
+
+
 #include <SDL/SDL.h> //for SDL scancodes
 #include "Barrarerer.h"
 #include "MoveComponent.h"

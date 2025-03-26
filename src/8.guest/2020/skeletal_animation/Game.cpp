@@ -347,11 +347,11 @@ void Game::LoadData()
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
 
-	a = new Traficcone(this);
-	a->SetPosition(Vector3(100, 00, -250));
+	a = new Traficcone(this); //Caden, Carsen, Carson
+	a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
 
-	a = new Barrarerer(this);
-	a->SetPosition(Vector3(-2000, 00, -250));
+	a = new Barrarerer(this); //Caden, Carsen, Carson
+	a->SetPosition(Vector3(-2000, 00, -250)); //Caden, Carsen, Carson
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);
