@@ -14,7 +14,7 @@
 #include "MoveComponent.h"
 #include "AssimpAnimation.h"
 
-CarActor::CarActor(::Game* game) //Renee-Justin
+CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	: AssimpActor(game, "Assets/MonsterTruck.fbx",  30000.0, "Assets/texture.png"),
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
@@ -34,8 +34,8 @@ CarActor::CarActor(::Game* game) //Renee-Justin
 void CarActor::ActorInput(const uint8_t* keys)
 {
 	// Speed parameters
-	const float maxSpeed = 2000.0f;   // Maximum forward speed
-	const float speedIncrement = 100.0f; // Increase every 0.2s
+	const float maxSpeed = 2000.0f;   // Maximum forward speed //Rene && Justin && Anand
+	const float speedIncrement = 100.0f; // Increase every 0.2s //Rene && Justin && Anand
 	float forwardSpeed = 0.0f;
 	float angularSpeed = 0.0f;
 
@@ -77,7 +77,7 @@ void CarActor::ActorInput(const uint8_t* keys)
 
 	// Apply movement
 	mMoveComp->SetForwardSpeed(forwardSpeed);
-	mMoveComp->SetAngularSpeed(angularSpeed);
+	mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand
 
 	// Adjust horizontal camera distance based on speed
 }
