@@ -10,7 +10,7 @@
 #include "Actor.h"
 #include "boneTransform.h"
 
-CarCamera::CarCamera(Actor* owner)
+CarCamera::CarCamera(Actor* owner) //Rene && Justin && Anand
 	:CameraComponent(owner)
 	, mHorzDist(350.0f)
 	, mVertDist(150.0f)
@@ -19,7 +19,7 @@ CarCamera::CarCamera(Actor* owner)
 {
 }
 
-void CarCamera::Update(float deltaTime)
+void CarCamera::Update(float deltaTime) //Rene && Justin && Anand
 {
 	CameraComponent::Update(deltaTime);
 	// Compute dampening from spring constant
@@ -44,7 +44,7 @@ void CarCamera::Update(float deltaTime)
 	SetViewMatrix(view);
 }
 
-void CarCamera::SnapToIdeal()
+void CarCamera::SnapToIdeal() //Rene && Justin && Anand
 {
 	// Set actual position to ideal
 	mActualPos = ComputeCameraPos();
@@ -59,7 +59,7 @@ void CarCamera::SnapToIdeal()
 	SetViewMatrix(view);
 }
 
-Vector3 CarCamera::ComputeCameraPos() const
+Vector3 CarCamera::ComputeCameraPos() const //Rene && Justin && Anand
 {
 	// Set camera position behind and above owner
 	Vector3 cameraPos = mOwner->GetPosition();
