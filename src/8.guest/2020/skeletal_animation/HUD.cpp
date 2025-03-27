@@ -23,9 +23,13 @@ HUD::HUD(Game* game)
     : UIScreen(game),
     mCurrentSpeed(0.0f),
     mSpeedText("0 mph"),
-    mSpeedTextPos(-400.0f, -350.0f) //position in bottom left
+    mSpeedTextPos(-260.0f, -310.0f) //Mya: position above health bar
 {
-    mFont = game->GetFont("Assets/Carlito-Regular.ttf");
+    Renderer* r = mGame->GetRenderer();
+
+    //mFont = game->GetFont("Assets/Carlito-Regular.ttf");
+    mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
+    mHealthBar = r->GetTexture("Assets/5HealthBar.png"); //Mya: Health bar drawn by me
 
     if (!mFont)
     {
@@ -58,10 +62,13 @@ void HUD::UpdateSpeedometer(float deltaTime)
 
 void HUD::Draw(Shader* shader)
 {
+
     if (mFont)
     {
+        DrawTexture(shader, mHealthBar, Vector2(-300.0f, -350.0f));
+
         //Mya: use new direct rending method from font.cpp
-        Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 38);
+        Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 42);
 
         if (speedTexture)
         {
