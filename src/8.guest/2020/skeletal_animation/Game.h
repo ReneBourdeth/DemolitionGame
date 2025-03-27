@@ -36,7 +36,8 @@ public:
 	const std::vector<class UIScreen*>& GetUIStack() { return mUIStack; }
 	void PushUI(class UIScreen* screen);
 	
-	
+	Uint32 mTicksCount;
+
 	enum GameState
 	{
 		EGameplay,
@@ -61,7 +62,7 @@ public:
 
 	void AddFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void RemoveFloor(class FloorActor* plane); //CARSEN MENDOZA
-
+	void ChangeCamera(int mode);
 	std::vector<class PlaneActor*>& GetPlanes() { return mPlanes; }
 private:
 	void ProcessInput();
@@ -70,7 +71,7 @@ private:
 	void GenerateOutput();
 	void LoadData();
 	void UnloadData();
-	
+	class CarActor* mCarActor;
 	// All the actors in the game
 	std::vector<class Actor*> mActors;
 	std::vector<class UIScreen*> mUIStack;
@@ -91,7 +92,7 @@ private:
 	class PhysWorld* mPhysWorld;
 	class HUD* mHUD;
 
-	Uint32 mTicksCount;
+	
 	GameState mGameState;
 	// Track if we're updating actors right now
 	bool mUpdatingActors;

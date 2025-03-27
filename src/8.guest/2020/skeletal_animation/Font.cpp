@@ -6,6 +6,8 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
+//modified by Mya
+
 #include "Font.h"
 #include "Texture.h"
 #include <vector>
@@ -91,5 +93,43 @@ Texture* Font::RenderText(const std::string& textKey,
 		SDL_Log("Point size %d is unsupported", pointSize);
 	}
 	
+	return texture;
+}
+
+//Mya: Enable text rendering without key lookup
+//Resolves "**KEY NOT FOUND**" error when running the game
+Texture* Font::RenderTextDirect(const std::string& text,
+	const Vector3& color,
+	int pointSize)
+{
+	Texture* texture = nullptr;
+
+	// Convert to SDL_Color
+	SDL_Color sdlColor;
+	sdlColor.r = static_cast<Uint8>(color.x * 255);
+	sdlColor.g = static_cast<Uint8>(color.y * 255);
+	sdlColor.b = static_cast<Uint8>(color.z * 255);
+	sdlColor.a = 255;
+
+	// Find the font data for this point size
+	auto iter = mFontData.find(pointSize);
+	if (iter != mFontData.end())
+	{
+		TTF_Font* font = iter->second;
+
+		//Mya: render the text directly
+		SDL_Surface* surf = TTF_RenderUTF8_Blended(font, text.c_str(), sdlColor);
+		if (surf != nullptr)
+		{
+			texture = new Texture();
+			texture->CreateFromSurface(surf);
+			SDL_FreeSurface(surf);
+		}
+	}
+	else
+	{
+		SDL_Log("Point size %d is unsupported", pointSize);
+	}
+
 	return texture;
 }

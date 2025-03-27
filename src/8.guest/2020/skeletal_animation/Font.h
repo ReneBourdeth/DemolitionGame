@@ -6,6 +6,8 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
+//modified by Mya
+
 #pragma once
 #include <string>
 #include <unordered_map>
@@ -26,6 +28,12 @@ public:
 	class Texture* RenderText(const std::string& textKey,
 							  const Vector3& color = Color::White,
 							  int pointSize = 30);
+
+	//Mya: Enable text rendering without key lookup
+	class Texture* RenderTextDirect(const std::string& text,
+		const Vector3& color = Color::White,
+		int pointSize = 30);
+
 private:
 	// Map of point sizes to font data
 	std::unordered_map<int, TTF_Font*> mFontData;
