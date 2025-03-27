@@ -26,6 +26,7 @@ HUD::HUD(Game* game)
 {
     Renderer* r = mGame->GetRenderer();
 
+    //mFont = game->GetFont("Assets/Carlito-Regular.ttf");
     mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
     mHealthBar = r->GetTexture("Assets/5HealthBar.png"); //Mya: Health bar drawn by me
 
