@@ -28,6 +28,7 @@ protected:
     void UpdateSpeedometer(float deltaTime);
 
     class Font* mFont;
+    class Texture* mHealthBar;
 
     //speedometer data
     float mCurrentSpeed;     

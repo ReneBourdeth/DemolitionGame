@@ -126,6 +126,7 @@ Texture* Font::RenderTextDirect(const std::string& text,
 			SDL_FreeSurface(surf);
 		}
 	}
+
 	else
 	{
 		SDL_Log("Point size %d is unsupported", pointSize);
