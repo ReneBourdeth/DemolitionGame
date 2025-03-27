@@ -21,6 +21,7 @@
     <None Include="Shaders\Sprite.vert" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="CarPhysics.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Actor.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpActor.h" />
@@ -70,6 +71,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\WorldActor.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CarPhysics.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Actor.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Animation.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Animator.cpp" />
