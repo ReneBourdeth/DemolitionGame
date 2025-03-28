@@ -8,7 +8,7 @@
 #include "AssimpAnimation.h"
 
 TrackActor::TrackActor(::Game* game)
-	: AssimpActor(game, "Assets/Track/StylizedRoadPack.fbx", 30000.0, "Assets/Track/TrackTexture.png")
+	: AssimpActor(game, "Assets/Track/NewTrack.fbx", 30000.0, "Assets/Track/TrackTexture.png")
 {
 	SetScale(200.0);
 	//Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright

@@ -26,6 +26,7 @@ public:
 
 protected:
     void UpdateSpeedometer(float deltaTime);
+    void UpdateHealthBar(float deltaTime); //sameen
 
     class Font* mFont;
     class Texture* mHealthBar;

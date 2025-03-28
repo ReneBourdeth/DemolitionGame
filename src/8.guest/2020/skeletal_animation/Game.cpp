@@ -33,8 +33,13 @@
 #include "Texture.h" //2023-03-16 WSB
 #include <assimp/scene.h>//2023-03-16 WSB
 #include "AssimpAnimation.h" //WSB try taking this out once debugging's done
-#include "WorldActor.h" //Carsen & Caden
+#include "WorldActor.h" //Carsen & Caden & Carson
 #include "TrackActor.h" //Carsen & Caden
+#include "Barrarerer.h" //Caden
+#include "Traficcone.h"
+#include "WorldActor.h"
+#include "CarActor.h"
+#include "CarCamera.h"
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -249,8 +254,7 @@ void Game::UpdateGame()
 		// Update all actors
 		mUpdatingActors = true;
 		// match Skybox's position to the camera's
-		mySkyBox->SetPosition(mCameraActor->GetPosition());
-
+		mySkyBox->SetPosition(mCarActor->GetPosition());
 
 		for (auto actor : mActors)
 		{
@@ -309,6 +313,14 @@ void Game::UpdateGame()
 		}
 	}
 
+	//in the future, lets make this a 1/1000 chance or something.
+	//DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+	////make and changes the lighting color and direction and brightness through time
+	//float time = SDL_GetTicks() * 0.001;//caden
+	//dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	//dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	//dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+
 }
 
 void Game::GenerateOutput()
@@ -337,11 +349,18 @@ void Game::LoadData()
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
 
+	a = new Traficcone(this); //Caden, Carsen, Carson
+	a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
+
+	a = new Barrarerer(this); //Caden, Carsen, Carson
+	a->SetPosition(Vector3(-2000, 00, -250)); //Caden, Carsen, Carson
+
 	//setup skybox
 	mySkyBox = new SkyBox(this);
 
 	// Camera actor
-	mCameraActor = new CameraActor(this);
+	//mCameraActor = new CameraActor(this);
+	mCarActor = new CarActor(this);
 
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
