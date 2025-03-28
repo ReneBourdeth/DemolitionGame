@@ -37,8 +37,6 @@ HUD::HUD(Game* game)
     }
 }
 
-
-
 HUD::~HUD()
 {
 
@@ -68,8 +66,8 @@ void HUD::UpdateHealthBar(float deltaTime)
 {
 
 }
-
 //sameen
+
 void HUD::Draw(Shader* shader)
 {
 
@@ -88,20 +86,20 @@ void HUD::Draw(Shader* shader)
         }
     }
 
-    if (mFont)
-    {
-        //render the speed text (white color, 32-point size)
-        Texture* speedTexture = mFont->RenderText(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 32);
-        if (speedTexture)
-        {
-            //draw the texture
-            DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
-
-            //clean up the texture after rendering
-            speedTexture->Unload();
-            delete speedTexture;
-        }
-    }
+//    if (mFont)
+//    {
+//        //render the speed text (white color, 32-point size)
+//        Texture* speedTexture = mFont->RenderText(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 32);
+//        if (speedTexture)
+//        {
+//            //draw the texture
+//            DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
+//
+//            //clean up the texture after rendering
+//            speedTexture->Unload();
+//            delete speedTexture;
+//        }
+//    }
 }
 
 //Mya: keep this here for now in case I need to go back
