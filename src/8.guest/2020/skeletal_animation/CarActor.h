@@ -19,6 +19,7 @@ public:
 	void SetVisible(bool visible);
 
 private:
+	int HP;
 	float deltaTime;
 	float mCurrentSpeed;
 	float mSpeedIncrementTimer;
