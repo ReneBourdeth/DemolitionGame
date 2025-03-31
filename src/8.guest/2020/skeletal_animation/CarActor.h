@@ -28,4 +28,11 @@ private:
 	class MoveComponent* mMoveComp;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
+
+	//Testing with a single box component. -- Carsen Mendoza
+	//Caden suggested instead of using 3 whole box components, we can use 1
+	//and just look at the speed. Whatever object has the higher speed deals damage
+	//unless that object is inanimate. 
+
+
 };
