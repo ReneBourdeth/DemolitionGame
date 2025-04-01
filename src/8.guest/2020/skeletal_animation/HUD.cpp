@@ -105,35 +105,36 @@
 //{
 //    Renderer* r = mGame->GetRenderer();
 
-//HUD::HUD(Game* game)
-//	:UIScreen(game)
-//	,mRadarRange(2000.0f)
-//	,mRadarRadius(92.0f)
-//	,mTargetEnemy(false)
-//{
-//	Renderer* r = mGame->GetRenderer();
-//	mHealthBar = r->GetTexture("Assets/HealthBar.png");
-//	mRadar = r->GetTexture("Assets/Radar.png");
-//	mCrosshair = r->GetTexture("Assets/Crosshair.png");
-//	mCrosshairEnemy = r->GetTexture("Assets/CrosshairRed.png");
-//	mBlipTex = r->GetTexture("Assets/Blip.png");
-//	mRadarArrow = r->GetTexture("Assets/RadarArrow.png");
-//}
-
-HUD::HUD(Game* game, CarActor* player) //sameen
-		:UIScreen(game)
+HUD::HUD(Game* game)
+	:UIScreen(game)
 	,mRadarRange(2000.0f)
 	,mRadarRadius(92.0f)
 	,mTargetEnemy(false)
 {
 	Renderer* r = mGame->GetRenderer();
-	mHealthBar = r->GetTexture("Assets/HealthBar.png");
+	mHealthBar = r->GetTexture("Assets/5HealthBar.png");
 	mRadar = r->GetTexture("Assets/Radar.png");
 	mCrosshair = r->GetTexture("Assets/Crosshair.png");
 	mCrosshairEnemy = r->GetTexture("Assets/CrosshairRed.png");
 	mBlipTex = r->GetTexture("Assets/Blip.png");
 	mRadarArrow = r->GetTexture("Assets/RadarArrow.png");
 }
+
+
+//HUD::HUD(Game* game, CarActor* player) //sameen
+//		:UIScreen(game)
+//	,mRadarRange(2000.0f)
+//	,mRadarRadius(92.0f)
+//	,mTargetEnemy(false)
+//{
+//	Renderer* r = mGame->GetRenderer();
+//	mHealthBar = r->GetTexture("Assets/5HealthBar.png");
+//	mRadar = r->GetTexture("Assets/Radar.png");
+//	mCrosshair = r->GetTexture("Assets/Crosshair.png");
+//	mCrosshairEnemy = r->GetTexture("Assets/CrosshairRed.png");
+//	mBlipTex = r->GetTexture("Assets/Blip.png");
+//	mRadarArrow = r->GetTexture("Assets/RadarArrow.png");
+//}
 HUD::~HUD()
 {
 
@@ -150,26 +151,26 @@ void HUD::Update(float deltaTime)
 }
 
 
-void HUD::Draw(Shader* shader)
+void HUD::Draw(Shader* shader)//SAMEEN
 {
-	// Crosshair
-	//Texture* cross = mTargetEnemy ? mCrosshairEnemy : mCrosshair;
-	//DrawTexture(shader, cross, Vector2::Zero, 2.0f);
-	
-	// Radar
+	// Draw the health bar first
+	if (mHealthBar)
+	{
+		const Vector2 cHealthBarPos(-350.0f, -250.0f); // Adjusted position
+		SDL_Log("Drawing Health Bar at position: (%f, %f)", cHealthBarPos.x, cHealthBarPos.y);
+		DrawTexture(shader, mHealthBar, cHealthBarPos, 1.0f); // Render the texture
+	}
+	else
+	{
+		SDL_Log("mHealthBar texture is nullptr!");
+	}
+
+	// Now, draw other UI elements (radar, crosshair, etc.)
 	const Vector2 cRadarPos(-390.0f, 275.0f);
 	DrawTexture(shader, mRadar, cRadarPos, 1.0f);
-	// Blips
-	for (Vector2& blip : mBlips)
-	{
-		DrawTexture(shader, mBlipTex, cRadarPos + blip, 1.0f);
-	}
-	// Radar arrow
-	DrawTexture(shader, mRadarArrow, cRadarPos);
-	
-	//// Health bar
-	DrawTexture(shader, mHealthBar, Vector2(-350.0f, -350.0f));
 }
+
+
 
 void HUD::AddTargetComponent(TargetComponent* tc)
 {
@@ -182,38 +183,47 @@ void HUD::RemoveTargetComponent(TargetComponent* tc)
 		tc);
 	mTargetComps.erase(iter);
 }
-
 void HUD::UpdateHealthBar(float deltaTime) //sameen 
 {
 	int hp = mPlayer->GetHP(); // Access the player's HP directly
 	Renderer* r = mGame->GetRenderer();
 
+	// Debugging: Log HP value
+	SDL_Log("Player HP: %d", hp);
+
 	// Select health bar texture based on HP range
 	if (hp > 400)
 	{
-		mHealthBar = r->GetTexture("Assets/HealthBar.png");
+		mHealthBar = r->GetTexture("Assets/5HealthBar.png");
 	}
 	else if (hp > 300)
 	{
-		mHealthBar = r->GetTexture("Assets/HealthBar80.png");
+		mHealthBar = r->GetTexture("Assets/4HealthBar.png");
 	}
 	else if (hp > 200)
 	{
-		mHealthBar = r->GetTexture("Assets/HealthBar60.png");
+		mHealthBar = r->GetTexture("Assets/3HealthBar.png");
 	}
 	else if (hp > 100)
 	{
-		mHealthBar = r->GetTexture("Assets/HealthBar40.png");
+		mHealthBar = r->GetTexture("Assets/2HealthBar.png");
 	}
-	else if (hp > 0)
+	else  (hp > 0);
 	{
-		mHealthBar = r->GetTexture("Assets/HealthBar20.png");
+		mHealthBar = r->GetTexture("Assets/1HealthBar.png");
+	}
+
+	// Debugging: Log the texture loading status
+	if (mHealthBar == nullptr)
+	{
+		SDL_Log("Failed to load health bar texture!");
 	}
 	else
 	{
-		mHealthBar = r->GetTexture("Assets/HealthBarEmpty.png");
+		SDL_Log("Health bar texture updated.");
 	}
 }
+
 
 
 void HUD::UpdateCrosshair(float deltaTime)
@@ -282,4 +292,8 @@ void HUD::UpdateRadar(float deltaTime)
 	//		mBlips.emplace_back(blipPos);
 	//	}
 	//}
+}
+void HUD::SetVisible(bool visible)
+{
+	mMeshComp->SetVisible(visible);
 }

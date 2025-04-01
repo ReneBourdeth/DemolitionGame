@@ -81,7 +81,9 @@
 class HUD : public UIScreen
 {
 public:
-    HUD(class Game* game, class CarActor* player); // Modify constructor to accept player
+    HUD(class Game* game, class CarActor* player);
+    HUD(Game* game);
+    // Modify constructor to accept player
     ~HUD();
 
     void Update(float deltaTime) override;
@@ -89,7 +91,7 @@ public:
 
     void AddTargetComponent(class TargetComponent* tc);
     void RemoveTargetComponent(class TargetComponent* tc);
-
+    void SetVisible(bool visible);
     //void UpdateHealthBar(float deltaTime);  // Method to update health bar //sameen
 
 protected:
@@ -112,5 +114,7 @@ protected:
     float mRadarRadius;
     bool mTargetEnemy;
     Game* mGame;
+    class MeshComponent* mMeshComp;
+
  
 };
