@@ -343,6 +343,9 @@ void Game::LoadData()
 	a = new WorldActor(this);
 	a->SetPosition(Vector3(65000.0f, 65000.0f, -4000));
 
+	//Track actor so far is a collection of track pieces that need to be assembled.
+	// Need to unscramble pieces to assemble track.
+	//We have not crafted a track yet as we just imported and textured the world itself.
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
 
@@ -367,7 +370,9 @@ void Game::LoadData()
 	dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 
 	// UI elements
-	mHUD = new HUD(this);
+	// 
+	// 
+	//mHUD = new HUD(this); //this wasn't commented sameen did it
 
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");
