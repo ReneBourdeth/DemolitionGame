@@ -97,13 +97,13 @@
 //    }
 //}
 
-HUD::HUD(Game* game)
-    : UIScreen(game),
-    mCurrentSpeed(0.0f),
-    mSpeedText("0 mph"),
-    mSpeedTextPos(-260.0f, -310.0f) //Mya: position above health bar
-{
-    Renderer* r = mGame->GetRenderer();
+//HUD::HUD(Game* game)
+//    : UIScreen(game),
+//    mCurrentSpeed(0.0f),
+//    mSpeedText("0 mph"),
+//    mSpeedTextPos(-260.0f, -310.0f) //Mya: position above health bar
+//{
+//    Renderer* r = mGame->GetRenderer();
 
 //HUD::HUD(Game* game)
 //	:UIScreen(game)
