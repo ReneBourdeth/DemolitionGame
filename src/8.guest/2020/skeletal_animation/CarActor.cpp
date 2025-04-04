@@ -29,7 +29,6 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCameraComp->SnapToIdeal();
 	deltaTime = (SDL_GetTicks() - game->mTicksCount) / 1000.0f; // Get elapsed time since last frame
 	mCameraComp->SetHorzDist(350.0f);
-	HP = 500;
 }
 
 void CarActor::ActorInput(const uint8_t* keys)
