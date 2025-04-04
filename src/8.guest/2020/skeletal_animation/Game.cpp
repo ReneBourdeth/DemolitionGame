@@ -370,7 +370,9 @@ void Game::LoadData()
 	dir.mSpecColor = Vector3(0.8f, 0.8f, 0.8f);
 
 	// UI elements
-	mHUD = new HUD(this);
+	// 
+	// 
+	//mHUD = new HUD(this); //this wasn't commented sameen did it
 
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");

@@ -17,6 +17,8 @@ public:
 	void ActorInput(const uint8_t* keys) override;
 
 	void SetVisible(bool visible);
+	int GetHP() const { return HP; }//sameen
+
 
 private:
 	int HP;
@@ -28,4 +30,5 @@ private:
 	class MoveComponent* mMoveComp;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
+	int HP = 500; //sameen
 };
