@@ -21,6 +21,7 @@ public:
 
 
 private:
+	int HP;
 	float deltaTime;
 	float mCurrentSpeed;
 	float mSpeedIncrementTimer;
