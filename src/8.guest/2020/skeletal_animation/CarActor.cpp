@@ -19,7 +19,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
-	
+	mGame = game;
 	SetScale(50.0);
 	//Quaternion q(Vector3::UnitY, -Math::Pi / 2); //Stands the model upright
 	//SetRotation(q);
@@ -29,6 +29,41 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCameraComp->SnapToIdeal();
 	deltaTime = (SDL_GetTicks() - game->mTicksCount) / 1000.0f; // Get elapsed time since last frame
 	mCameraComp->SetHorzDist(350.0f);
+	HP = 500;
+
+	mHitBox = new BoxComponent(this);
+	mHitBox->SetShouldRotate(true);
+}
+
+void CarActor::UpdateActor(float deltaTime)
+{
+	Actor::UpdateActor(deltaTime);
+
+
+	//============== Collision stuff --- Carsen Mendoza ===========================\\
+	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
+	float actorWidth = 1500.0f;
+	float actorHeight = 1500.0f;
+	float actorDepth = 1500.0f;
+	// Get the current position of the FPSActor
+	Vector3 actorPosition = GetPosition();
+	// Calculate the min and max points for the AABB based on the actor's position
+	Vector3 min = actorPosition - Vector3(actorWidth / 2, actorHeight / 2, actorDepth / 2);
+	Vector3 max = actorPosition + Vector3(actorWidth / 2, actorHeight / 2, actorDepth / 2);
+
+	// Update the AABB -- Carsen Mendoza
+	AABB actorBox(min, max);
+	mHitBox->SetObjectBox(actorBox);
+
+	for each (BoxComponent* OtherBox in mGame->GetHitBoxes())
+	{
+		if (Intersect(mHitBox->GetWorldBox(), OtherBox->GetWorldBox()))
+		{
+			//Carsen Mendoza --- Commented out because just a test. It works.
+			//SetPosition(Vector3(1000000, 100000, 100000));
+		}
+	}
+
 }
 
 void CarActor::ActorInput(const uint8_t* keys)

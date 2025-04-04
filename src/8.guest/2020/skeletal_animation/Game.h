@@ -64,6 +64,12 @@ public:
 	void RemoveFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void ChangeCamera(int mode);
 	std::vector<class PlaneActor*>& GetPlanes() { return mPlanes; }
+
+	//I'm going to use these for scanning all objects that have a hitBox to do collisions
+	//and damage.
+	void AddHitBox(class BoxComponent* hitBox) { mHitBoxes.push_back(hitBox); } //Carsen Mendoza
+	std::vector<BoxComponent*> GetHitBoxes() { return mHitBoxes; } //Carsen Mendoza
+
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
@@ -92,6 +98,8 @@ private:
 	class PhysWorld* mPhysWorld;
 	class HUD* mHUD;
 
+	//I did NOT want to figure out PhysWorld. -- Carsen Mendoza
+	std::vector<class BoxComponent*> mHitBoxes;
 	
 	GameState mGameState;
 	// Track if we're updating actors right now
