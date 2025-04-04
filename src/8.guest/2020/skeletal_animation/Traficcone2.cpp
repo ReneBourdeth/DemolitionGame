@@ -18,6 +18,7 @@ Traficcone2::Traficcone2(::Game* game)
 	mGame = game;
 	SetScale(5000.0);
 	mHitBox = new BoxComponent(this);
+	mGame->AddHitBox(mHitBox);
 }
 
 void Traficcone2::UpdateActor(float deltaTime)

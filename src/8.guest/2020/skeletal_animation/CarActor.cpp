@@ -55,7 +55,14 @@ void CarActor::UpdateActor(float deltaTime)
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-
+	for each (BoxComponent* OtherBox in mGame->GetHitBoxes())
+	{
+		if (Intersect(mHitBox->GetWorldBox(), OtherBox->GetWorldBox()))
+		{
+			//Carsen Mendoza --- Commented out because just a test. It works.
+			//SetPosition(Vector3(1000000, 100000, 100000));
+		}
+	}
 
 }
 
