@@ -15,6 +15,8 @@
 #include <SDL/SDL_types.h>
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
+#include "CPUActor.h" //Anand
+
 
 class Game
 {
@@ -64,6 +66,7 @@ public:
 	void RemoveFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void ChangeCamera(int mode);
 	std::vector<class PlaneActor*>& GetPlanes() { return mPlanes; }
+	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
