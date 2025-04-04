@@ -19,6 +19,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
+	//Had to fix some issues with git -- Carsen Mendoza
 	mHP = 500;
 	mGame = game;
 	SetScale(50.0);
