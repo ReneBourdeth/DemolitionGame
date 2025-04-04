@@ -40,4 +40,5 @@ private:
 	//unless that object is inanimate. 
 	BoxComponent* mHitBox;
 	Game* mGame;
+	int HP = 500;
 };
