@@ -9,12 +9,16 @@
 #pragma once
 #include "Actor.h"
 #include "AssimpActor.h"
+#include "BoxComponent.h"
+#include "Game.h"
+
 class CarActor : public AssimpActor //Renee
 {
 public:
 	CarActor(class Game* game);
 
 	void ActorInput(const uint8_t* keys) override;
+	void UpdateActor(float deltaTime) override;
 
 	void SetVisible(bool visible);
 
@@ -33,6 +37,6 @@ private:
 	//Caden suggested instead of using 3 whole box components, we can use 1
 	//and just look at the speed. Whatever object has the higher speed deals damage
 	//unless that object is inanimate. 
-
-
+	BoxComponent* mHitBox;
+	Game* mGame;
 };
