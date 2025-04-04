@@ -21,7 +21,7 @@ public:
 	void UpdateActor(float deltaTime) override;
 
 	void SetVisible(bool visible);
-	int GetHP() const { return HP; }//sameen
+	int GetHP() { return mHP; } //sameen
 
 
 private:
@@ -40,5 +40,5 @@ private:
 	//unless that object is inanimate. 
 	BoxComponent* mHitBox;
 	Game* mGame;
-	int HP = 500;
+	int mHP;
 };

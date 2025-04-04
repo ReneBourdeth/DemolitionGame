@@ -372,7 +372,7 @@ void Game::LoadData()
 	// UI elements
 	// 
 	// 
-	//mHUD = new HUD(this); //this wasn't commented sameen did it
+	mHUD = new HUD(this, mCarActor); //this wasn't commented sameen did it
 
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");

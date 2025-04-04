@@ -82,7 +82,7 @@ class HUD : public UIScreen
 {
 public:
     HUD(class Game* game, class CarActor* player);
-    HUD(Game* game);
+    //HUD(Game* game);
     // Modify constructor to accept player
     ~HUD();
 
@@ -98,6 +98,7 @@ protected:
     void UpdateCrosshair(float deltaTime);
     void UpdateRadar(float deltaTime);
     void UpdateHealthBar(float deltaTime);//sameen
+    void UpdateSpeedometer(float deltaTime); //Mya
 
     class Texture* mHealthBar;
     class Texture* mRadar;
@@ -115,6 +116,13 @@ protected:
     bool mTargetEnemy;
     Game* mGame;
     class MeshComponent* mMeshComp;
+
+    class Font* mFont;
+
+    //speedometer data -- Mya
+    float mCurrentSpeed;
+    std::string mSpeedText;
+    Vector2 mSpeedTextPos;
 
  
 };

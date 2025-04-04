@@ -105,12 +105,23 @@
 //{
 //    Renderer* r = mGame->GetRenderer();
 
-HUD::HUD(Game* game)
+HUD::HUD(Game* game, CarActor* player)
 	:UIScreen(game)
 	,mRadarRange(2000.0f)
 	,mRadarRadius(92.0f)
 	,mTargetEnemy(false)
+	,mCurrentSpeed(0.0f),
+	mSpeedText("0 mph"),
+	mSpeedTextPos(-260.0f, -310.0f)
 {
+	mPlayer = player;
+	/*mFont = game->GetFont("Assets/Carlito-Regular.ttf");*/
+	mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
+	if (!mFont)
+	{
+		SDL_Log("Failed to load font for HUD.");
+	}
+	mGame = game;
 	Renderer* r = mGame->GetRenderer();
 	mHealthBar = r->GetTexture("Assets/5HealthBar.png");
 	mRadar = r->GetTexture("Assets/Radar.png");
@@ -148,16 +159,29 @@ void HUD::Update(float deltaTime)
 	UpdateCrosshair(deltaTime);
 	UpdateRadar(deltaTime);
 	UpdateHealthBar(deltaTime); // Call the function to update HP bar //sameen
+	UpdateSpeedometer(deltaTime);
+}
+
+void HUD::UpdateSpeedometer(float deltaTime)
+{
+	//Mya: Placeholder data for testing, will be removed once player car is implemented
+	static float time = 0.0f;
+	time += deltaTime;
+
+	mCurrentSpeed = 60.0f + 60.0f * sinf(time * 0.5f);
+
+	//Mya: convert to int for display
+	mSpeedText = std::to_string(static_cast<int>(mCurrentSpeed)) + " mph";
 }
 
 
-void HUD::Draw(Shader* shader)//SAMEEN
+void HUD::Draw(Shader* shader)//SAMEEN & Mya
 {
 	// Draw the health bar first
 	if (mHealthBar)
 	{
 		const Vector2 cHealthBarPos(-350.0f, -250.0f); // Adjusted position
-		SDL_Log("Drawing Health Bar at position: (%f, %f)", cHealthBarPos.x, cHealthBarPos.y);
+		//SDL_Log("Drawing Health Bar at position: (%f, %f)", cHealthBarPos.x, cHealthBarPos.y);
 		DrawTexture(shader, mHealthBar, cHealthBarPos, 1.0f); // Render the texture
 	}
 	else
@@ -168,6 +192,19 @@ void HUD::Draw(Shader* shader)//SAMEEN
 	// Now, draw other UI elements (radar, crosshair, etc.)
 	const Vector2 cRadarPos(-390.0f, 275.0f);
 	DrawTexture(shader, mRadar, cRadarPos, 1.0f);
+
+	if (mFont)
+	{
+		//Mya: use new direct rending method from font.cpp
+		Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 38);
+
+		if (speedTexture)
+		{
+			DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
+			speedTexture->Unload();
+			delete speedTexture;
+		}
+	}
 }
 
 
@@ -196,7 +233,26 @@ void HUD::UpdateHealthBar(float deltaTime) //sameen
 	{
 		mHealthBar = r->GetTexture("Assets/5HealthBar.png");
 	}
-	else if (hp > 300)
+	else
+	{
+		if (hp > 300)
+			mHealthBar = r->GetTexture("Assets/4HealthBar.png");
+		else
+		{
+			if (hp > 200)
+				mHealthBar = r->GetTexture("Assets/3HealthBar.png");
+			else
+			{
+				if (hp > 100)
+					mHealthBar = r->GetTexture("Assets/2HealthBar.png");
+				else
+				{
+					mHealthBar = r->GetTexture("Assets/1HealthBar.png");
+				}
+			}
+		}
+	}
+	/*else if (hp > 300)
 	{
 		mHealthBar = r->GetTexture("Assets/4HealthBar.png");
 	}
@@ -208,10 +264,10 @@ void HUD::UpdateHealthBar(float deltaTime) //sameen
 	{
 		mHealthBar = r->GetTexture("Assets/2HealthBar.png");
 	}
-	else  (hp > 0);
+	else if (hp > 0);
 	{
 		mHealthBar = r->GetTexture("Assets/1HealthBar.png");
-	}
+	}*/
 
 	// Debugging: Log the texture loading status
 	if (mHealthBar == nullptr)

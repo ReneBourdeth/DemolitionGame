@@ -19,6 +19,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
+	mHP = 500;
 	mGame = game;
 	SetScale(50.0);
 	//Quaternion q(Vector3::UnitY, -Math::Pi / 2); //Stands the model upright
@@ -29,7 +30,6 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCameraComp->SnapToIdeal();
 	deltaTime = (SDL_GetTicks() - game->mTicksCount) / 1000.0f; // Get elapsed time since last frame
 	mCameraComp->SetHorzDist(350.0f);
-	HP = 500;
 
 	mHitBox = new BoxComponent(this);
 	mHitBox->SetShouldRotate(true);
