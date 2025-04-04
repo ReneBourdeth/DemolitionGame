@@ -17,7 +17,9 @@ public:
 	void ActorInput(const uint8_t* keys) override;
 
 	void SetVisible(bool visible);
+
 	int GetHP() const { return HP; }//sameen
+	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
 
 
 private:
