@@ -164,9 +164,12 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="resource.h" />
-    <ClInclude Include="src\8.guest\2020\skeletal_animation\CarActor.h" />
-    <ClInclude Include="src\8.guest\2020\skeletal_animation\CarCamera.h" />
-    <ClInclude Include="CarPhysics.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\CPUActor.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\CarPhysics.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -292,9 +295,6 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Barrarerer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\8.guest\2020\skeletal_animation\CarActor.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\CarCamera.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -307,7 +307,13 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Traficcone2.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CarPhysics.cpp">
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\CPUActor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\CarPhysics.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\CarActor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

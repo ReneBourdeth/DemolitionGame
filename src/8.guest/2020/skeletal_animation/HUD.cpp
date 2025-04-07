@@ -6,8 +6,7 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-//modified by Mya
-//comment
+//modified by Mya & Sameen
 
 #include "HUD.h"
 #include "Texture.h"

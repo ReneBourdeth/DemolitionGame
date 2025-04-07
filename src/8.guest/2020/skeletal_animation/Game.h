@@ -15,6 +15,8 @@
 #include <SDL/SDL_types.h>
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
+#include "CarCamera.h"
+
 
 class Game
 {
@@ -62,8 +64,16 @@ public:
 
 	void AddFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void RemoveFloor(class FloorActor* plane); //CARSEN MENDOZA
-	void ChangeCamera(int mode);
+	//void ChangeCamera(int mode);
+	//CarActor* GetPlayerCar() { return mCarActor; } //ANAND
 	std::vector<class PlaneActor*>& GetPlanes() { return mPlanes; }
+
+	//I'm going to use these for scanning all objects that have a hitBox to do collisions
+	//and damage.
+	void AddHitBox(class BoxComponent* hitBox) { mHitBoxes.push_back(hitBox); } //Carsen Mendoza
+	std::vector<BoxComponent*> GetHitBoxes() { return mHitBoxes; } //Carsen Mendoza
+
+	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
@@ -72,6 +82,8 @@ private:
 	void LoadData();
 	void UnloadData();
 	class CarActor* mCarActor;
+	class CPUActor* cpu1;
+
 	// All the actors in the game
 	std::vector<class Actor*> mActors;
 	std::vector<class UIScreen*> mUIStack;
@@ -92,6 +104,8 @@ private:
 	class PhysWorld* mPhysWorld;
 	class HUD* mHUD;
 
+	//I did NOT want to figure out PhysWorld. -- Carsen Mendoza
+	std::vector<class BoxComponent*> mHitBoxes;
 	
 	GameState mGameState;
 	// Track if we're updating actors right now

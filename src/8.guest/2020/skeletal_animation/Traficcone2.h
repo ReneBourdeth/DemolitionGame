@@ -13,6 +13,8 @@ implemented by Caden Honea
 
 #include <vector>
 #include "AssimpActor.h"
+#include "BoxComponent.h"
+#include "Game.h"
 
 class MoveComponent;
 
@@ -23,9 +25,12 @@ public:
 	Traficcone2(const Traficcone2&) = delete;
 	~Traficcone2() = default;
 	void ActorInput(const uint8_t* keys) override;
+	void UpdateActor(float deltaTime) override;
 
 
 protected:
 	//No move component
 	//MoveComponent* mMoveComp;
+	BoxComponent* mHitBox;
+	Game* mGame;
 };

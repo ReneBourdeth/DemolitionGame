@@ -39,7 +39,7 @@
 #include "Traficcone.h"
 #include "WorldActor.h"
 #include "CarActor.h"
-#include "CarCamera.h"
+#include "CPUActor.h" //Anand
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -337,17 +337,15 @@ void Game::LoadData()
 	Actor* a = nullptr;
 	Quaternion q;
 
-	a = new FloorActor(this);
-	a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
+	//a = new FloorActor(this);
+	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this);
-	a->SetPosition(Vector3(65000.0f, 65000.0f, -4000));
+	a->SetPosition(Vector3(65000.0f, 65000.0f, -500));
 
-	//Track actor so far is a collection of track pieces that need to be assembled.
-	// Need to unscramble pieces to assemble track.
-	//We have not crafted a track yet as we just imported and textured the world itself.
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
+	AddActor(a);
 
 	a = new Traficcone(this); //Caden, Carsen, Carson
 	a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
@@ -359,8 +357,11 @@ void Game::LoadData()
 	mySkyBox = new SkyBox(this);
 
 	// Camera actor
-	//mCameraActor = new CameraActor(this);
+	mCameraActor = new CameraActor(this);
 	mCarActor = new CarActor(this);
+
+	/*a = new CPUActor(this);
+	a->SetPosition(Vector3(14500.0f, -5500, 250));*/
 
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
@@ -380,6 +381,23 @@ void Game::LoadData()
 	SDL_SetRelativeMouseMode(SDL_TRUE);
 	// Make an initial call to get relative to clear out
 	SDL_GetRelativeMouseState(nullptr, nullptr);
+
+	CPUActor* cpu1 = new CPUActor(this);
+	cpu1->SetPosition(Vector3(14500.0f, -5500, 250)); //Anand
+	AddActor(cpu1);
+
+	CPUActor* cpu2 = new CPUActor(this);
+	cpu2->SetPosition(Vector3(35000.0f, -5500, 250)); //Anand
+	AddActor(cpu2);
+
+	CPUActor* cpu3 = new CPUActor(this);
+	cpu3->SetPosition(Vector3(0.0f, -5500, 250)); //Anand
+	AddActor(cpu3);
+
+	CPUActor* cpu4 = new CPUActor(this);
+	cpu4->SetPosition(Vector3(1500.0f, -5500, 250)); //Anand
+	AddActor(cpu4);
+
 }
 
 void Game::UnloadData()
