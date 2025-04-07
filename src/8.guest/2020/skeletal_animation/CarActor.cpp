@@ -61,7 +61,7 @@ void CarActor::UpdateActor(float deltaTime)
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-	for each (BoxComponent* OtherBox in mGame->GetHitBoxes())
+	for each (BoxComponent * OtherBox in mGame->GetHitBoxes())
 	{
 		if (Intersect(mHitBox->GetWorldBox(), OtherBox->GetWorldBox()))
 		{
@@ -75,9 +75,9 @@ void CarActor::UpdateActor(float deltaTime)
 void CarActor::ActorInput(const uint8_t* keys)
 {
 	// Speed parameters
-	const float maxSpeed = 3000.0f;   
-	const float lowestSpeed = -2500.0f; 
-	const float speedIncrement = 400.0f; 
+	const float maxSpeed = 3000.0f;
+	const float lowestSpeed = -2500.0f;
+	const float speedIncrement = 400.0f;
 	const float decelerationRate = 300.0f;
 
 	float forwardSpeed = 0.0f;
@@ -100,7 +100,7 @@ void CarActor::ActorInput(const uint8_t* keys)
 		mCurrentSpeed -= speedIncrement * deltaTime;
 		if (mCurrentSpeed < lowestSpeed)
 		{
-			mCurrentSpeed = lowestSpeed; 
+			mCurrentSpeed = lowestSpeed;
 		}
 	}
 

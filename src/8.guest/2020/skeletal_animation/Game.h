@@ -15,7 +15,7 @@
 #include <SDL/SDL_types.h>
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
-#include "CPUActor.h" //Anand
+#include "CarCamera.h"
 
 
 class Game
@@ -64,8 +64,8 @@ public:
 
 	void AddFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void RemoveFloor(class FloorActor* plane); //CARSEN MENDOZA
-	void ChangeCamera(int mode);
-	CarActor* GetPlayerCar() { return mCarActor; } //ANAND
+	//void ChangeCamera(int mode);
+	//CarActor* GetPlayerCar() { return mCarActor; } //ANAND
 	std::vector<class PlaneActor*>& GetPlanes() { return mPlanes; }
 
 	//I'm going to use these for scanning all objects that have a hitBox to do collisions

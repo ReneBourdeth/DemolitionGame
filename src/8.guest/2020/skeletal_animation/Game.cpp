@@ -39,7 +39,6 @@
 #include "Traficcone.h"
 #include "WorldActor.h"
 #include "CarActor.h"
-#include "CarCamera.h"
 #include "CPUActor.h" //Anand
 
 Game::Game()
@@ -364,8 +363,8 @@ void Game::LoadData()
 	//mCameraActor = new CameraActor(this);
 	mCarActor = new CarActor(this);
 
-	a = new CPUActor(this);
-	a->SetPosition(Vector3(14500.0f, -5500, 250));
+	/*a = new CPUActor(this);
+	a->SetPosition(Vector3(14500.0f, -5500, 250));*/
 
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));

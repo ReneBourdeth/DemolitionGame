@@ -25,6 +25,7 @@ public:
 
 
 	class MoveComponent* mMoveComp;
+
 private:
 	float deltaTime;
 	float mCurrentSpeed;
