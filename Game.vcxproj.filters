@@ -167,9 +167,6 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CPUActor.h">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\8.guest\2020\skeletal_animation\HealthComponent.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CarPhysics.h">
       <Filter>Source Files</Filter>
     </ClInclude>
@@ -311,9 +308,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\CPUActor.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\8.guest\2020\skeletal_animation\HealthComponent.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\CarPhysics.cpp">

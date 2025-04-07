@@ -16,7 +16,6 @@ public:
 
     virtual void UpdateActor(float deltaTime) override;
     void SetTargetPosition(const Vector3& target);
-    void DecideNewTarget();
 
 private:
     Vector3 mTargetPosition;
@@ -29,5 +28,5 @@ private:
 
     //Helper functions for bot's decision
     void UpdateMovement(float deltaTime);
-    //void DecideNewTarget();
+    void DecideNewTarget();
 };
