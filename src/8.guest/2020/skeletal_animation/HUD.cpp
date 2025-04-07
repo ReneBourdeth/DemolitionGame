@@ -226,7 +226,7 @@ void HUD::UpdateHealthBar(float deltaTime) //sameen
 	Renderer* r = mGame->GetRenderer();
 
 	// Debugging: Log HP value
-	SDL_Log("Player HP: %d", hp);
+	//SDL_Log("Player HP: %d", hp);
 
 	// Select health bar texture based on HP range
 	if (hp > 400)
@@ -270,14 +270,14 @@ void HUD::UpdateHealthBar(float deltaTime) //sameen
 	}*/
 
 	// Debugging: Log the texture loading status
-	if (mHealthBar == nullptr)
+	/*if (mHealthBar == nullptr)
 	{
 		SDL_Log("Failed to load health bar texture!");
 	}
 	else
 	{
 		SDL_Log("Health bar texture updated.");
-	}
+	}*/
 }
 
 
