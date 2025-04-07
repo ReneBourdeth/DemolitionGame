@@ -341,7 +341,7 @@ void Game::LoadData()
 	a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this);
-	a->SetPosition(Vector3(65000.0f, 65000.0f, -4000));
+	a->SetPosition(Vector3(65000.0f, 65000.0f, -3000));
 
 	//Track actor so far is a collection of track pieces that need to be assembled.
 	// Need to unscramble pieces to assemble track.
