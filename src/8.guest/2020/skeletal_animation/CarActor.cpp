@@ -73,78 +73,87 @@ void CarActor::UpdateActor(float deltaTime)
 
 void CarActor::ActorInput(const uint8_t* keys)
 {
-	// Speed parameters
-	const float maxSpeed = 3000.0f;
-	const float lowestSpeed = -2500.0f;
-	const float speedIncrement = 400.0f;
-	const float decelerationRate = 300.0f;
+    // Speed parameters 
+    const float maxSpeed = 3000.0f;
+    const float lowestSpeed = -2500.0f;
+    const float speedIncrement = 400.0f;
+    const float decelerationRate = 300.0f;
+   
+    float forwardSpeed = 0.0f;
+    float angularSpeed = 0.0f;
+    //float mCurrentSpeed = 0.0f; //Mya: commented this out because it creates an issue where currentSpeed remains at 0.
 
-	float forwardSpeed = 0.0f;
-	float angularSpeed = 0.0f;
-	float mCurrentSpeed = 0.0f;
+    //Mya: reimplemented the speed increment timer. without it, the speedometer jumps from 0 to max speed with no in between.
+    // Track time for acceleration
+    mSpeedIncrementTimer += deltaTime; //Anand & Rene & Justin
 
-	// Move forward when W is pressed
-	if (keys[SDL_SCANCODE_W]) //Anand & Rene & Justin
-	{
-		mCurrentSpeed += speedIncrement * deltaTime;
-		if (mCurrentSpeed > maxSpeed)
-		{
-			mCurrentSpeed = maxSpeed;
-		}
-	}
+    // Move forward when W is pressed
+    if (keys[SDL_SCANCODE_W]) //Anand & Rene & Justin
+    {
+        if (mSpeedIncrementTimer >= 0.2f) // Increase speed every 0.2s
+        {
+            mCurrentSpeed += speedIncrement;
+            if (mCurrentSpeed > maxSpeed)
+            {
+                mCurrentSpeed = maxSpeed;
+            }
+            mSpeedIncrementTimer = 0.0f; // Reset timer
+        }
+    }
+    // Reverse when S is pressed
+    else if (keys[SDL_SCANCODE_S]) //Anand & Rene & Justin
+    {
+        if (mSpeedIncrementTimer >= 0.2f)
+        {
+            mCurrentSpeed -= speedIncrement;
+            if (mCurrentSpeed < lowestSpeed)
+            {
+                mCurrentSpeed = lowestSpeed;
+            }
+            mSpeedIncrementTimer = 0.0f; // Reset timer
+        }
+    }
+    else //Anand & Rene & Justin
+    {
+        if (mCurrentSpeed > 0)
+        {
+            mCurrentSpeed -= decelerationRate * deltaTime;
+            if (mCurrentSpeed < 0)
+                mCurrentSpeed = 0; //Stop
+        }
+        else if (mCurrentSpeed < 0)
+        {
+            mCurrentSpeed += decelerationRate * deltaTime;
+            if (mCurrentSpeed > 0)
+                mCurrentSpeed = 0; // Stop
+        }
+    }
 
-	// Reverse when S is pressed
-	else if (keys[SDL_SCANCODE_S]) //Anand & Rene & Justin
-	{
-		mCurrentSpeed -= speedIncrement * deltaTime;
-		if (mCurrentSpeed < lowestSpeed)
-		{
-			mCurrentSpeed = lowestSpeed;
-		}
-	}
+    forwardSpeed = mCurrentSpeed;
 
-	else //Anand & Rene & Justin
-	{
-		if (mCurrentSpeed > 0)
-		{
-			mCurrentSpeed -= decelerationRate * deltaTime;
-			if (mCurrentSpeed < 0)
-				mCurrentSpeed = 0; //Stop
-		}
-		else if (mCurrentSpeed < 0)
-		{
-			mCurrentSpeed += decelerationRate * deltaTime;
-			if (mCurrentSpeed > 0)
-				mCurrentSpeed = 0; // Stop
-		}
-	}
+    // Turning left/right 
+    if (keys[SDL_SCANCODE_A])
+    {
+        angularSpeed = -Math::Pi;
+    }
+    if (keys[SDL_SCANCODE_D])
+    {
+        angularSpeed = Math::Pi;
+    }
 
-	forwardSpeed = mCurrentSpeed;
+    // Apply movement 
+    mMoveComp->SetForwardSpeed(forwardSpeed);
+    mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand
 
-
-	// Turning left/right
-	if (keys[SDL_SCANCODE_A])
-	{
-		angularSpeed = -Math::Pi;
-	}
-	if (keys[SDL_SCANCODE_D])
-	{
-		angularSpeed = Math::Pi;
-	}
-
-	// Apply movement
-	mMoveComp->SetForwardSpeed(forwardSpeed);
-	mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand
-
-	// Adjust horizontal distance of camera based on speed
-	if (!Math::NearZero(forwardSpeed))
-	{
-		mCameraComp->SetHorzDist(400.0f);
-	}
-	else
-	{
-		mCameraComp->SetHorzDist(350.0f);
-	}
+    // Camera distance adjustment 
+    if (!Math::NearZero(forwardSpeed))
+    {
+        mCameraComp->SetHorzDist(400.0f);
+    }
+    else
+    {
+        mCameraComp->SetHorzDist(350.0f);
+    }
 }
 
 void CarActor::SetVisible(bool visible)

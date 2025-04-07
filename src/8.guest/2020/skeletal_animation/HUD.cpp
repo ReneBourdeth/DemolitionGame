@@ -52,24 +52,32 @@ void HUD::UpdateSpeedometer(float deltaTime)
     //Mya: based on data from CarActor.cpp 
     if (mCar)
     {
-        //retrieve speed from CarActor
-        mCurrentSpeed = mCar->GetCurrentSpeed();
+        //get raw speed from CarActor (-2500 to 3000)
+        float rawSpeed = mCar->GetCurrentSpeed();
 
-        //convert to mph 
-        float displaySpeed = mCurrentSpeed * 2.23694f;
+        //scale to reasonable display speed (0-100)
+        float displaySpeed = fabsf(rawSpeed) * (100.0f / 3000.0f);
 
-        //update display text
-        mSpeedText = std::to_string(static_cast<int>(displaySpeed)) + " mph";
+        //clamp to 0-100 range
+        displaySpeed = Math::Clamp(displaySpeed, 0.0f, 100.0f);
+
+        if (rawSpeed < -1.0f) 
+        {//display (R) if moving backwards
+            mSpeedText = std::to_string((int)displaySpeed) + " mph (R)";
+        }
+
+        else 
+        {
+            mSpeedText = std::to_string((int)displaySpeed) + " mph";
+        }
     }
 
-    else
+    else 
     {
-       /* static float time = 0.0f;
-        time += deltaTime;
-        mCurrentSpeed = 60.0f + 60.0f * sinf(time * 0.5f);
-        mSpeedText = std::to_string(static_cast<int>(mCurrentSpeed)) + " mph";*/
+        mSpeedText = "0 mph";
     }
 }
+
 
 //sameen
 void HUD::UpdateHealthBar(float deltaTime)

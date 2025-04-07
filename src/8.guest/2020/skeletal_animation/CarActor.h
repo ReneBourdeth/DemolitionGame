@@ -22,9 +22,8 @@ public:
 
 	void SetVisible(bool visible);
 
-	int GetHP() const { return HP; }//sameen
+	int GetHP() const { return mHP; }//sameen
 	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
-
 
 	class MoveComponent* mMoveComp;
 
