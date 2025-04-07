@@ -144,6 +144,18 @@ void HUD::Draw(Shader* shader)
     //}
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
 //HUD::HUD(Game* game)
 //    : UIScreen(game),
 //    mCurrentSpeed(0.0f),

@@ -6,7 +6,7 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-//modified by Mya
+//modified by Mya & Sameen
 
 #pragma once
 #include "UIScreen.h"
@@ -34,12 +34,25 @@ protected:
     class Font* mFont;
     class Texture* mHealthBar;
 
-    //speedometer data
+    //Mya: speedometer data
     float mCurrentSpeed;     
     std::string mSpeedText; 
     Vector2 mSpeedTextPos;   
     CarActor* mCar = nullptr;
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //Mya: keep this here for now for reference
 
