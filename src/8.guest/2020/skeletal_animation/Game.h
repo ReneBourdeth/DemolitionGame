@@ -63,6 +63,7 @@ public:
 	void AddFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void RemoveFloor(class FloorActor* plane); //CARSEN MENDOZA
 	void ChangeCamera(int mode);
+	CarActor* GetPlayerCar() { return mCarActor; } //ANAND
 	std::vector<class PlaneActor*>& GetPlanes() { return mPlanes; }
 private:
 	void ProcessInput();
@@ -72,6 +73,8 @@ private:
 	void LoadData();
 	void UnloadData();
 	class CarActor* mCarActor;
+	class CPUActor* cpu1;
+
 	// All the actors in the game
 	std::vector<class Actor*> mActors;
 	std::vector<class UIScreen*> mUIStack;
