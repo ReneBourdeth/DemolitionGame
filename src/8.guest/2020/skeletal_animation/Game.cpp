@@ -40,6 +40,7 @@
 #include "WorldActor.h"
 #include "CarActor.h"
 #include "CarCamera.h"
+#include "CPUActor.h" //Anand
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -348,6 +349,7 @@ void Game::LoadData()
 	//We have not crafted a track yet as we just imported and textured the world itself.
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
+	AddActor(a);
 
 	a = new Traficcone(this); //Caden, Carsen, Carson
 	a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
@@ -381,6 +383,23 @@ void Game::LoadData()
 	SDL_SetRelativeMouseMode(SDL_TRUE);
 	// Make an initial call to get relative to clear out
 	SDL_GetRelativeMouseState(nullptr, nullptr);
+
+	//CPUActor* cpu1 = new CPUActor(this);
+	//cpu1->SetPosition(Vector3(14500.0f, -5500, 250)); //Anand
+	//AddActor(cpu1);
+
+	//CPUActor* cpu2 = new CPUActor(this);
+	//cpu2->SetPosition(Vector3(35000.0f, -5500, 250)); //Anand
+	//AddActor(cpu2);
+
+	//CPUActor* cpu3 = new CPUActor(this);
+	//cpu3->SetPosition(Vector3(0.0f, -5500, 250)); //Anand
+	//AddActor(cpu3);
+
+	//CPUActor* cpu4 = new CPUActor(this);
+	//cpu4->SetPosition(Vector3(1500.0f, -5500, 250)); //Anand
+	//AddActor(cpu4);
+
 }
 
 void Game::UnloadData()

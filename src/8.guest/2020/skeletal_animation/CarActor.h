@@ -24,13 +24,13 @@ public:
 	int GetHP() { return mHP; } //sameen
 
 
+	class MoveComponent* mMoveComp;
 private:
 	float deltaTime;
 	float mCurrentSpeed;
 	float mSpeedIncrementTimer;
 	float mForwardSpeed = 0.0f;
 	float mTimeSinceLastIncrease = 0.0f;
-	class MoveComponent* mMoveComp;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
 

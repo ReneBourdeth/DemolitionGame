@@ -15,6 +15,8 @@
 #include <SDL/SDL_types.h>
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
+#include "CPUActor.h" //Anand
+
 
 class Game
 {
@@ -70,6 +72,7 @@ public:
 	void AddHitBox(class BoxComponent* hitBox) { mHitBoxes.push_back(hitBox); } //Carsen Mendoza
 	std::vector<BoxComponent*> GetHitBoxes() { return mHitBoxes; } //Carsen Mendoza
 
+	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
