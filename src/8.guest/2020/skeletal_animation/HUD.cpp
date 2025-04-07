@@ -80,31 +80,39 @@ void HUD::UpdateHealthBar(float deltaTime)
         int hp = mCar->GetHP();
         Renderer* r = mGame->GetRenderer();
 
-        // Select health bar texture based on HP range
-        if (hp > 400)
+        const char* texturePath;
+
+        if (hp <= 0) 
         {
-            mHealthBar = r->GetTexture("Assets/5HealthBar.png");
+            texturePath = "Assets/0HealthBar.png";
         }
-        else if (hp > 300)
+
+        else if (hp <= 100) 
         {
-            mHealthBar = r->GetTexture("Assets/4HealthBar.png");
+            texturePath = "Assets/1HealthBar.png";
         }
-        else if (hp > 200)
+
+        else if (hp <= 200) 
         {
-            mHealthBar = r->GetTexture("Assets/3HealthBar.png");
+            texturePath = "Assets/2HealthBar.png";
         }
-        else if (hp > 100)
+
+        else if (hp <= 300) 
         {
-            mHealthBar = r->GetTexture("Assets/2HealthBar.png");
+            texturePath = "Assets/3HealthBar.png";
         }
-        else if (hp > 0)
+
+        else if (hp <= 400) 
         {
-            mHealthBar = r->GetTexture("Assets/1HealthBar.png");
+            texturePath = "Assets/4HealthBar.png";
         }
-        else //Mya: added this in for empty health bar asset
+
+        else 
         {
-            mHealthBar = r->GetTexture("Assets/0HealthBar.png");
+            texturePath = "Assets/5HealthBar.png";
         }
+
+        mHealthBar = r->GetTexture(texturePath);
     }
 }
 
