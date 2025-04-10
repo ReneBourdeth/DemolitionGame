@@ -36,9 +36,8 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
     stunTimer = 1.5f; //stun duration in seconds
 
     //Apply knockback even if stunned
-    mCurrentSpeed -= impactSpeed;
+    mCurrentSpeed -= 0.75*impactSpeed;
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
-
 }
 
 // Anand & Carson
@@ -81,31 +80,35 @@ void CPUActor::collisionDetect()
     AABB actorBox(min, max);
     mHitBox->SetObjectBox(actorBox);
 
-    if (Intersect(mHitBox->GetObjectBox(), GetGame()->GetPlayerCar()->getHitBox()->GetObjectBox()))
+    //CarActor handles collisions with CPUs and player. CPUS need to collide with each other.
+    //Copy and pasted this from CarActor to let CPU's bump each other.
+    for each (CPUActor * cpu in GetGame()->GetCPUS())
     {
-        //If the boxes intersect, do the same thing CarActor does.
-        //Get the player speed and the CPU speed to determine who damages / pushes who.
-        float cpuSpeed = getSpeed();
-        float playerSpeed = GetGame()->GetPlayerCar()->getSpeed();
+        if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox())
+            && mHitBox != cpu->getHitBox()) //It can't collide with it's own hitbox! THATS CRAZY -- Carsen & Mya
+        {
+            //Get the player speed and the CPU speed to determine who damages / pushes who.
+            float thisSpeed = getSpeed();
+            float cpuSpeed = cpu->getSpeed();
 
-        if (playerSpeed > cpuSpeed)
-        {
-            //CPU has more speed, transfer some speed or effect to PLAYER
-            GetGame()->GetPlayerCar()->applyImpact(playerSpeed);
-        }
-        else if (cpuSpeed > playerSpeed)
-        {
-            //PLAYER has more speed, transfer some speed or effect to CPU
-            applyImpact(cpuSpeed);
-        }
-        else
-        {
-            //Equal speed — maybe bounce or apply minor effect to both?
-            applyImpact(cpuSpeed * 0.5f);
-            GetGame()->GetPlayerCar()->applyImpact(playerSpeed * 0.5f);
+            if (thisSpeed > cpuSpeed)
+            {
+                //Player has more speed, transfer some speed or effect to CPU
+                cpu->applyImpact(thisSpeed);
+            }
+            else if (cpuSpeed > thisSpeed)
+            {
+                //CPU has more speed, transfer some speed or effect to player
+                applyImpact(cpuSpeed);
+            }
+            else
+            {
+                //Equal speed — maybe bounce or apply minor effect to both?
+                applyImpact(cpuSpeed * 0.5f);
+                cpu->applyImpact(thisSpeed * 0.5f);
+            }
         }
     }
-
 }
 
 // Anand & Carson

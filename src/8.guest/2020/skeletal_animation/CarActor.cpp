@@ -48,7 +48,7 @@ void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 	stunTimer = 1.5f; //stun duration in seconds
 
 	//Apply knockback even if stunned
-	mCurrentSpeed -= impactSpeed;
+	mCurrentSpeed -= 0.75 * impactSpeed;
 	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
