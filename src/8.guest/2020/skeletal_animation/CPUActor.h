@@ -41,7 +41,7 @@ private:
     float mSpeedIncrementTimer;
     float mForwardSpeed = 0.0f;
     float mTimeSinceLastIncrease = 0.0f;
-    class CarCamera* mCameraComp;
+    //class CarCamera* mCameraComp;
     class MeshComponent* mMeshComp;
 
     // Detection radius for finding targets

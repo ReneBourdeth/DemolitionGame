@@ -36,7 +36,7 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
     stunTimer = 1.5f; //stun duration in seconds
 
     //Apply knockback even if stunned
-    mCurrentSpeed -= 3 * impactSpeed;
+    mCurrentSpeed -= impactSpeed;
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
 
 }
@@ -158,9 +158,9 @@ void CPUActor::ActorInput(const uint8_t* keys)
             mHasTarget = false;
         }
         mCurrentSpeed = mForwardSpeed;
-
-        collisionDetect(); //Carsen & Mya
     }
+
+    collisionDetect(); //Carsen & Mya
 }
 
 // Anand & Carson
