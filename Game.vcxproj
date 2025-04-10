@@ -35,7 +35,6 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\BoxComponent.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CameraActor.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CameraComponent.h" />
-    <ClInclude Include="src\8.guest\2020\skeletal_animation\CarActor.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CarPhysics.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Collision.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Component.h" />
@@ -46,7 +45,6 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Game.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\GPAnimation.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\GPAnimator.h" />
-    <ClInclude Include="src\8.guest\2020\skeletal_animation\HealthComponent.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\HUD.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Math.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\mesh.h" />
@@ -97,7 +95,6 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\GPAnimation.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\GPAnimator.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\GPSkeleton.cpp" />
-    <ClCompile Include="src\8.guest\2020\skeletal_animation\HealthComponent.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\HUD.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Main.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Math.cpp" />

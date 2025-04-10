@@ -6,8 +6,7 @@
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
 
-//modified by Mya
-//comment
+//modified by Mya & Sameen
 
 #include "HUD.h"
 #include "Texture.h"
@@ -18,6 +17,7 @@
 #include <algorithm>
 #include "TargetComponent.h"
 #include "Font.h"
+#include "CarActor.h"
 
 HUD::HUD(Game* game)
     : UIScreen(game),
@@ -27,7 +27,6 @@ HUD::HUD(Game* game)
 {
     Renderer* r = mGame->GetRenderer();
 
-    //mFont = game->GetFont("Assets/Carlito-Regular.ttf");
     mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
     mHealthBar = r->GetTexture("Assets/5HealthBar.png"); //Mya: Health bar drawn by me
 
@@ -46,35 +45,93 @@ void HUD::Update(float deltaTime)
 {
     UIScreen::Update(deltaTime);
     UpdateSpeedometer(deltaTime);
-    UpdateHealthBar(deltaTime);//sameenr
 }
 
 void HUD::UpdateSpeedometer(float deltaTime)
 {
-    //Mya: Placeholder data for testing, will be removed once player car is implemented
-    static float time = 0.0f;
-    time += deltaTime;
+    //Mya: based on data from CarActor.cpp 
+    if (mCar)
+    {
+        //get raw speed from CarActor (-2500 to 3000)
+        float rawSpeed = mCar->GetCurrentSpeed();
 
-    mCurrentSpeed = 60.0f + 60.0f * sinf(time * 0.5f);
+        //scale to reasonable display speed (0-100)
+        float displaySpeed = fabsf(rawSpeed) * (100.0f / 3000.0f);
 
-    //Mya: convert to int for display
-    mSpeedText = std::to_string(static_cast<int>(mCurrentSpeed)) + " mph";
+        //clamp to 0-100 range
+        displaySpeed = Math::Clamp(displaySpeed, 0.0f, 100.0f);
+
+        if (rawSpeed < -1.0f) 
+        {//display (R) if moving backwards
+            mSpeedText = std::to_string((int)displaySpeed) + " mph (R)";
+        }
+
+        else 
+        {
+            mSpeedText = std::to_string((int)displaySpeed) + " mph";
+        }
+    }
+
+    else 
+    {
+        mSpeedText = "0 mph";
+    }
 }
+
 
 //sameen
 void HUD::UpdateHealthBar(float deltaTime)
 {
+    if (mCar)
+    {
+        int hp = mCar->GetHP();
+        Renderer* r = mGame->GetRenderer();
 
+        const char* texturePath;
+
+        if (hp <= 0) 
+        {
+            texturePath = "Assets/0HealthBar.png";
+        }
+
+        else if (hp <= 100) 
+        {
+            texturePath = "Assets/1HealthBar.png";
+        }
+
+        else if (hp <= 200) 
+        {
+            texturePath = "Assets/2HealthBar.png";
+        }
+
+        else if (hp <= 300) 
+        {
+            texturePath = "Assets/3HealthBar.png";
+        }
+
+        else if (hp <= 400) 
+        {
+            texturePath = "Assets/4HealthBar.png";
+        }
+
+        else 
+        {
+            texturePath = "Assets/5HealthBar.png";
+        }
+
+        mHealthBar = r->GetTexture(texturePath);
+    }
 }
-//sameen
 
 void HUD::Draw(Shader* shader)
 {
+    if (mHealthBar)
+    {
+        DrawTexture(shader, mHealthBar, Vector2(-300.0f, -350.0f));
+    }
 
     if (mFont)
     {
-        DrawTexture(shader, mHealthBar, Vector2(-300.0f, -350.0f));
-
         //Mya: use new direct rending method from font.cpp
         Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 42);
 
@@ -86,23 +143,41 @@ void HUD::Draw(Shader* shader)
         }
     }
 
-//    if (mFont)
-//    {
-//        //render the speed text (white color, 32-point size)
-//        Texture* speedTexture = mFont->RenderText(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 32);
-//        if (speedTexture)
-//        {
-//            //draw the texture
-//            DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
-//
-//            //clean up the texture after rendering
-//            speedTexture->Unload();
-//            delete speedTexture;
-//        }
-//    }
+    //if (mFont)
+    //{
+    //    //render the speed text (white color, 32-point size)
+    //    Texture* speedTexture = mFont->RenderText(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 32);
+    //    if (speedTexture)
+    //    {
+    //        //draw the texture
+    //        DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
+
+    //        //clean up the texture after rendering
+    //        speedTexture->Unload();
+    //        delete speedTexture;
+    //    }
+    //}
 }
 
-//Mya: keep this here for now in case I need to go back
+
+
+
+
+
+
+
+
+
+
+
+
+//HUD::HUD(Game* game)
+//    : UIScreen(game),
+//    mCurrentSpeed(0.0f),
+//    mSpeedText("0 mph"),
+//    mSpeedTextPos(-260.0f, -310.0f) //Mya: position above health bar
+//{
+//    Renderer* r = mGame->GetRenderer();
 
 //HUD::HUD(Game* game)
 //	:UIScreen(game)
@@ -111,7 +186,7 @@ void HUD::Draw(Shader* shader)
 //	,mTargetEnemy(false)
 //{
 //	Renderer* r = mGame->GetRenderer();
-//	mHealthBar = r->GetTexture("Assets/HealthBar.png");
+//	mHealthBar = r->GetTexture("Assets/5HealthBar.png");
 //	mRadar = r->GetTexture("Assets/Radar.png");
 //	mCrosshair = r->GetTexture("Assets/Crosshair.png");
 //	mCrosshairEnemy = r->GetTexture("Assets/CrosshairRed.png");
@@ -119,38 +194,57 @@ void HUD::Draw(Shader* shader)
 //	mRadarArrow = r->GetTexture("Assets/RadarArrow.png");
 //}
 //
+//
+////HUD::HUD(Game* game, CarActor* player) //sameen
+////		:UIScreen(game)
+////	,mRadarRange(2000.0f)
+////	,mRadarRadius(92.0f)
+////	,mTargetEnemy(false)
+////{
+////	Renderer* r = mGame->GetRenderer();
+////	mHealthBar = r->GetTexture("Assets/5HealthBar.png");
+////	mRadar = r->GetTexture("Assets/Radar.png");
+////	mCrosshair = r->GetTexture("Assets/Crosshair.png");
+////	mCrosshairEnemy = r->GetTexture("Assets/CrosshairRed.png");
+////	mBlipTex = r->GetTexture("Assets/Blip.png");
+////	mRadarArrow = r->GetTexture("Assets/RadarArrow.png");
+////}
 //HUD::~HUD()
 //{
+//
 //}
+//
+//
 //
 //void HUD::Update(float deltaTime)
 //{
 //	UIScreen::Update(deltaTime);
-//	
 //	UpdateCrosshair(deltaTime);
 //	UpdateRadar(deltaTime);
+//	UpdateHealthBar(deltaTime); // Call the function to update HP bar //sameen
 //}
 //
-//void HUD::Draw(Shader* shader)
+//
+//void HUD::Draw(Shader* shader)//SAMEEN
 //{
-//	// Crosshair
-//	//Texture* cross = mTargetEnemy ? mCrosshairEnemy : mCrosshair;
-//	//DrawTexture(shader, cross, Vector2::Zero, 2.0f);
-//	
-//	// Radar
+//	// Draw the health bar first
+//	if (mHealthBar)
+//	{
+//		const Vector2 cHealthBarPos(-350.0f, -250.0f); // Adjusted position
+//		SDL_Log("Drawing Health Bar at position: (%f, %f)", cHealthBarPos.x, cHealthBarPos.y);
+//		DrawTexture(shader, mHealthBar, cHealthBarPos, 1.0f); // Render the texture
+//	}
+//	else
+//	{
+//		SDL_Log("mHealthBar texture is nullptr!");
+//	}
+//
+//	// Now, draw other UI elements (radar, crosshair, etc.)
 //	const Vector2 cRadarPos(-390.0f, 275.0f);
 //	DrawTexture(shader, mRadar, cRadarPos, 1.0f);
-//	// Blips
-//	for (Vector2& blip : mBlips)
-//	{
-//		DrawTexture(shader, mBlipTex, cRadarPos + blip, 1.0f);
-//	}
-//	// Radar arrow
-//	DrawTexture(shader, mRadarArrow, cRadarPos);
-//	
-//	//// Health bar
-//	DrawTexture(shader, mHealthBar, Vector2(-350.0f, -350.0f));
 //}
+//
+//
 //
 //void HUD::AddTargetComponent(TargetComponent* tc)
 //{
@@ -163,6 +257,48 @@ void HUD::Draw(Shader* shader)
 //		tc);
 //	mTargetComps.erase(iter);
 //}
+//void HUD::UpdateHealthBar(float deltaTime) //sameen 
+//{
+//	int hp = mPlayer->GetHP(); // Access the player's HP directly
+//	Renderer* r = mGame->GetRenderer();
+//
+//	// Debugging: Log HP value
+//	SDL_Log("Player HP: %d", hp);
+//
+//	// Select health bar texture based on HP range
+//	if (hp > 400)
+//	{
+//		mHealthBar = r->GetTexture("Assets/5HealthBar.png");
+//	}
+//	else if (hp > 300)
+//	{
+//		mHealthBar = r->GetTexture("Assets/4HealthBar.png");
+//	}
+//	else if (hp > 200)
+//	{
+//		mHealthBar = r->GetTexture("Assets/3HealthBar.png");
+//	}
+//	else if (hp > 100)
+//	{
+//		mHealthBar = r->GetTexture("Assets/2HealthBar.png");
+//	}
+//	else  (hp > 0);
+//	{
+//		mHealthBar = r->GetTexture("Assets/1HealthBar.png");
+//	}
+//
+//	// Debugging: Log the texture loading status
+//	if (mHealthBar == nullptr)
+//	{
+//		SDL_Log("Failed to load health bar texture!");
+//	}
+//	else
+//	{
+//		SDL_Log("Health bar texture updated.");
+//	}
+//}
+//
+//
 //
 //void HUD::UpdateCrosshair(float deltaTime)
 //{
@@ -230,4 +366,8 @@ void HUD::Draw(Shader* shader)
 //	//		mBlips.emplace_back(blipPos);
 //	//	}
 //	//}
+//}
+//void HUD::SetVisible(bool visible)
+//{
+//	mMeshComp->SetVisible(visible);
 //}

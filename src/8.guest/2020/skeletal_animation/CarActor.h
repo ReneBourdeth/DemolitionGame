@@ -26,7 +26,11 @@ public:
 	void SetVisible(bool visible);
 	BoxComponent* getHitBox() { return mHitBox; }
 
+	int GetHP() const { return mHP; }//sameen
+	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
+
 	class MoveComponent* mMoveComp;
+
 private:
 	void collisionDetect();
 	int HP;
