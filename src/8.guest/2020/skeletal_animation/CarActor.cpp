@@ -19,7 +19,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
-
+	SetPosition(Vector3(3000, 3000, 0));
 	SetScale(70.0);
 	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
 	SetRotationOffset(q);
@@ -38,21 +38,33 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	NewSphere2 = new Actor(mGame);
 }
 
-void CarActor::applyImpact(float impactSpeed)
+void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 {
-	//Optional: scale the damage based on impact speed. Half the speed = damage
 	int damage = int(impactSpeed * 0.5f);
-
 	HP -= damage;
 
-	// Optional effect: slightly knock back or slow down the car
-	mCurrentSpeed -= 3*impactSpeed; // Dampens speed on hit, tweak as needed
+	//Stun the car for a short period
+	stunned = true;
+	stunTimer = 1.5f; //stun duration in seconds
+
+	//Apply knockback even if stunned
+	mCurrentSpeed -= impactSpeed;
 	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
 void CarActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
+
+	if (stunned)
+	{
+		stunTimer -= deltaTime;
+		if (stunTimer <= 0.0f)
+		{
+			stunned = false;
+			stunTimer = 0.0f;
+		}
+	}
 }
 
 void CarActor::collisionDetect()
@@ -92,11 +104,10 @@ void CarActor::collisionDetect()
 			{
 				//Player has more speed, transfer some speed or effect to CPU
 				cpu->applyImpact(playerSpeed);
-				//Optionally reduce player speed or flag as aggressor
 			}
 			else if (cpuSpeed > playerSpeed)
 			{
-				// CPU has more speed, transfer some speed or effect to player
+				//CPU has more speed, transfer some speed or effect to player
 				applyImpact(cpuSpeed);
 			}
 			else
@@ -112,80 +123,74 @@ void CarActor::collisionDetect()
 
 void CarActor::ActorInput(const uint8_t* keys)
 {
-	// Speed parameters
-	const float maxSpeed = 3000.0f;   
-	const float lowestSpeed = -2500.0f; 
-	const float speedIncrement = 400.0f; 
-	const float decelerationRate = 300.0f;
+	//Still apply knockback speed no matter what -- Carsen & Mya
+	mMoveComp->SetForwardSpeed(mCurrentSpeed);
+	mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
 
-	float forwardSpeed = 0.0f;
-	float angularSpeed = 0.0f;
-
-	// Move forward when W is pressed
-	if (keys[SDL_SCANCODE_W]) //Anand & Rene & Justin
+	if (!stunned) //Carsen & Mya
 	{
-		mCurrentSpeed += speedIncrement * deltaTime;
-		if (mCurrentSpeed > maxSpeed)
-		{
-			mCurrentSpeed = maxSpeed;
-		}
-	}
+		// Speed parameters
+		const float maxSpeed = 5000.0f;
+		const float lowestSpeed = -2500.0f;
+		const float speedIncrement = 400.0f;
+		const float decelerationRate = 300.0f;
 
-	// Reverse when S is pressed
-	else if (keys[SDL_SCANCODE_S]) //Anand & Rene & Justin
-	{
-		mCurrentSpeed -= speedIncrement * deltaTime;
-		if (mCurrentSpeed < lowestSpeed)
-		{
-			mCurrentSpeed = lowestSpeed; 
-		}
-	}
+		float angularSpeed = 0.0f;
 
-	else //Anand & Rene & Justin
-	{
-		if (mCurrentSpeed > 0)
+		// Movement controls
+		if (keys[SDL_SCANCODE_W])
 		{
-			mCurrentSpeed -= decelerationRate * deltaTime;
-			if (mCurrentSpeed < 0)
-				mCurrentSpeed = 0; //Stop
+			mCurrentSpeed += speedIncrement * deltaTime;
+			if (mCurrentSpeed > maxSpeed)
+				mCurrentSpeed = maxSpeed;
 		}
-		else if (mCurrentSpeed < 0)
+		else if (keys[SDL_SCANCODE_S])
 		{
-			mCurrentSpeed += decelerationRate * deltaTime;
+			mCurrentSpeed -= speedIncrement * deltaTime;
+			if (mCurrentSpeed < lowestSpeed)
+				mCurrentSpeed = lowestSpeed;
+		}
+		else
+		{
 			if (mCurrentSpeed > 0)
-				mCurrentSpeed = 0; // Stop
+			{
+				mCurrentSpeed -= decelerationRate * deltaTime;
+				if (mCurrentSpeed < 0)
+					mCurrentSpeed = 0;
+			}
+			else if (mCurrentSpeed < 0)
+			{
+				mCurrentSpeed += decelerationRate * deltaTime;
+				if (mCurrentSpeed > 0)
+					mCurrentSpeed = 0;
+			}
+		}
+
+		if (keys[SDL_SCANCODE_A])
+		{
+			angularSpeed = -Math::Pi;
+		}
+		if (keys[SDL_SCANCODE_D])
+		{
+			angularSpeed = Math::Pi;
+		}
+
+		mMoveComp->SetForwardSpeed(mCurrentSpeed);
+		mMoveComp->SetAngularSpeed(angularSpeed);
+
+		// Adjust camera based on movement
+		if (!Math::NearZero(mCurrentSpeed))
+		{
+			mCameraComp->SetHorzDist(400.0f);
+		}
+		else
+		{
+			mCameraComp->SetHorzDist(350.0f);
 		}
 	}
 
-	forwardSpeed = mCurrentSpeed;
-
-
-	// Turning left/right
-	if (keys[SDL_SCANCODE_A])
-	{
-		angularSpeed = -Math::Pi;
-	}
-	if (keys[SDL_SCANCODE_D])
-	{
-		angularSpeed = Math::Pi;
-	}
-
+	// Always check collisions (even when stunned)
 	collisionDetect();
-
-	forwardSpeed = mCurrentSpeed;
-	// Apply movement
-	mMoveComp->SetForwardSpeed(forwardSpeed);
-	mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand
-
-	// Adjust horizontal distance of camera based on speed
-	if (!Math::NearZero(forwardSpeed))
-	{
-		mCameraComp->SetHorzDist(400.0f);
-	}
-	else
-	{
-		mCameraComp->SetHorzDist(350.0f);
-	}
 }
 
 void CarActor::SetVisible(bool visible)

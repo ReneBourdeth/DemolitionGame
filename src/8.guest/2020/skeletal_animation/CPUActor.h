@@ -49,4 +49,8 @@ private:
 
     //Helper functions for bot's decision
     void DecideNewTarget();
+
+    //For crashouts.
+    bool stunned = false; //Carsen & Mya
+    float stunTimer = 0.0f; //duration left for being stunned
 };

@@ -21,16 +21,24 @@ CPUActor::CPUActor(Game* game)
     SetScale(70.0f);
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
+    mHitBox->SetShouldRotate(true);
     HP = 500;
     game->addCPU(this);
 }
 
-void CPUActor::applyImpact(float impactSpeed)
+void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 {
-    int damage = static_cast<int>(impactSpeed * 0.5f);
+    int damage = int(impactSpeed * 0.5f);
+    HP -= damage*0.15;
 
-    HP -= damage;
-    mCurrentSpeed *= 0.8f; // Dampens speed on hit, tweak as needed
+    //Stun the car for a short period
+    stunned = true;
+    stunTimer = 1.5f; //stun duration in seconds
+
+    //Apply knockback even if stunned
+    mCurrentSpeed -= 3 * impactSpeed;
+    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+
 }
 
 // Anand & Carson
@@ -45,6 +53,17 @@ void CPUActor::UpdateActor(float deltaTime)
         //DecideNewTarget();
         mDecisionTimer = 0.0f; // Reset timer after decision
     }
+
+    if (stunned)
+    {
+        stunTimer -= deltaTime;
+        if (stunTimer <= 0.0f)
+        {
+            stunned = false;
+            stunTimer = 0.0f;
+        }
+    }
+
 }
 
 void CPUActor::collisionDetect()
@@ -61,6 +80,32 @@ void CPUActor::collisionDetect()
     // Create and set AABB
     AABB actorBox(min, max);
     mHitBox->SetObjectBox(actorBox);
+
+    if (Intersect(mHitBox->GetObjectBox(), GetGame()->GetPlayerCar()->getHitBox()->GetObjectBox()))
+    {
+        //If the boxes intersect, do the same thing CarActor does.
+        //Get the player speed and the CPU speed to determine who damages / pushes who.
+        float cpuSpeed = getSpeed();
+        float playerSpeed = GetGame()->GetPlayerCar()->getSpeed();
+
+        if (playerSpeed > cpuSpeed)
+        {
+            //CPU has more speed, transfer some speed or effect to PLAYER
+            GetGame()->GetPlayerCar()->applyImpact(playerSpeed);
+        }
+        else if (cpuSpeed > playerSpeed)
+        {
+            //PLAYER has more speed, transfer some speed or effect to CPU
+            applyImpact(cpuSpeed);
+        }
+        else
+        {
+            //Equal speed — maybe bounce or apply minor effect to both?
+            applyImpact(cpuSpeed * 0.5f);
+            GetGame()->GetPlayerCar()->applyImpact(playerSpeed * 0.5f);
+        }
+    }
+
 }
 
 // Anand & Carson
@@ -69,47 +114,53 @@ void CPUActor::ActorInput(const uint8_t* keys)
     ////UpdateActor(keys);
     //DecideNewTarget();
     //UpdateMovement();
-    if (!mHasTarget)
+    //Like in car actor, we want the CPU to be able to take knockback --Carsen & Mya
+    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+    mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
+
+    if (!stunned) //Carsen & Mya
     {
-        mMoveComp->SetForwardSpeed(0.0f);
-        mMoveComp->SetAngularSpeed(0.0f);
+        if (!mHasTarget)
+        {
+            mMoveComp->SetForwardSpeed(0.0f);
+            mMoveComp->SetAngularSpeed(0.0f);
+        }
 
+        // Calculate direction to target
+        Vector3 forward = GetForward();
+        Vector3 toTarget = mTargetPosition - GetPosition();
+        float distanceSq = toTarget.LengthSq();
+        toTarget.Normalize();
+
+        // Calculate angle between forward direction and target
+        float dot = Vector3::Dot(forward, toTarget);
+        float angle = Math::Acos(dot);
+
+        // Set forward speed for chasing
+        mForwardSpeed = 2000.0f; // Slightly slower than player
+        mMoveComp->SetForwardSpeed(mForwardSpeed);
+
+        float angularSpeed = 0.0f;
+        if (!Math::NearZero(angle, 0.01f))
+        {
+            Vector3 cross = Vector3::Cross(forward, toTarget);
+            angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
+            mMoveComp->SetAngularSpeed(angularSpeed);
+        }
+        else
+        {
+            mMoveComp->SetAngularSpeed(0.0f);
+        }
+
+        // Check if close enough to target
+        if (distanceSq <= 100.0f)
+        {
+            mHasTarget = false;
+        }
+        mCurrentSpeed = mForwardSpeed;
+
+        collisionDetect(); //Carsen & Mya
     }
-
-    // Calculate direction to target
-    Vector3 forward = GetForward();
-    Vector3 toTarget = mTargetPosition - GetPosition();
-    float distanceSq = toTarget.LengthSq();
-    toTarget.Normalize();
-
-    // Calculate angle between forward direction and target
-    float dot = Vector3::Dot(forward, toTarget);
-    float angle = Math::Acos(dot);
-
-    // Set forward speed for chasing
-    mForwardSpeed = 2000.0f; // Slightly slower than player
-    mMoveComp->SetForwardSpeed(mForwardSpeed);
-
-    float angularSpeed = 0.0f;
-    if (!Math::NearZero(angle, 0.01f))
-    {
-        Vector3 cross = Vector3::Cross(forward, toTarget);
-        angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
-        mMoveComp->SetAngularSpeed(angularSpeed);
-    }
-    else
-    {
-        mMoveComp->SetAngularSpeed(0.0f);
-    }
-
-    // Check if close enough to target
-    if (distanceSq <= 100.0f)
-    {
-        mHasTarget = false;
-    }
-    mCurrentSpeed = mForwardSpeed;
-    
-    collisionDetect();
 }
 
 // Anand & Carson

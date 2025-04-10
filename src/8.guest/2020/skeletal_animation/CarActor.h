@@ -24,6 +24,7 @@ public:
 	int getSpeed() { return mCurrentSpeed; }
 
 	void SetVisible(bool visible);
+	BoxComponent* getHitBox() { return mHitBox; }
 
 	class MoveComponent* mMoveComp;
 private:
@@ -44,6 +45,11 @@ private:
 	BoxComponent* mHitBox;
 	Game* mGame;
 
+	//For crashouts.
+	bool stunned = false; //Carsen & Mya
+	float stunTimer = 0.0f; //duration left for being stunned
+
+	//For debugging hitboxes. -- Carsen & Mya
 	Actor* NewSphere;
 	Actor* NewSphere2;
 };

@@ -73,6 +73,7 @@ public:
 	std::vector<class CPUActor*> GetCPUS() { return mCpuActors; } //Carsen Mendoza
 
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
+
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
