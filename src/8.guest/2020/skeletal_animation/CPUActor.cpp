@@ -30,15 +30,15 @@ CPUActor::CPUActor(Game* game)
 void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 {
     int damage = int(impactSpeed * 0.25f);
-    HP -= damage * 0.1; //further decrease the damage.
-                        //if speed = 2000, 25% = 500. 10% of 500 = 50
+    HP -= damage * 0.05; //further decrease the damage.
+                        //if speed = 2000, 25% = 500. 5% of 500 = 25
 
     //Stun the car for a short period
     stunned = true;
     stunTimer = 1.5f; //stun duration in seconds
 
     //Apply knockback even if stunned
-    mCurrentSpeed -= 0.75*impactSpeed;
+    mCurrentSpeed -= 0.25*impactSpeed;
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
@@ -51,7 +51,7 @@ void CPUActor::UpdateActor(float deltaTime)
     mDecisionTimer += deltaTime;
     if (mDecisionTimer >= mMaxDecisionTime || !mHasTarget)
     {
-        //DecideNewTarget();
+        DecideNewTarget();
         mDecisionTimer = 0.0f; // Reset timer after decision
     }
 
@@ -127,44 +127,54 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
     if (!stunned) //Carsen & Mya
     {
-        //if (!mHasTarget)
+        //if (!mHasTarget) //Carson & Anand
         //{
         //    mMoveComp->SetForwardSpeed(0.0f);
         //    mMoveComp->SetAngularSpeed(0.0f);
+        //    return;
         //}
 
-        //// Calculate direction to target
-        //Vector3 forward = GetForward();
-        //Vector3 toTarget = mTargetPosition - GetPosition();
-        //float distanceSq = toTarget.LengthSq();
-        //toTarget.Normalize();
+        Vector3 forward = GetForward(); //Carson & Anand
+        Vector3 toTarget = mTargetPosition - GetPosition(); //Carson & Anand
+        float distanceSq = toTarget.LengthSq(); //Carson & Anand
+        toTarget.Normalize(); //Carson & Anand
 
-        //// Calculate angle between forward direction and target
-        //float dot = Vector3::Dot(forward, toTarget);
-        //float angle = Math::Acos(dot);
+        //Angle to target
+        float dot = Vector3::Dot(forward, toTarget); //Carson & Anand
+        float angle = Math::Acos(dot); //Carson & Anand
 
-        //// Set forward speed for chasing
-        //mForwardSpeed = 2000.0f; // Slightly slower than player
-        //mMoveComp->SetForwardSpeed(mForwardSpeed);
+        // Adjust speed based on behavior -- Carsen Mendoza 
+        switch (currentBehavior) //Carsen Mendoza
+        {
+        case CPUBehavior::Chase:
+            mForwardSpeed = 2000.0f;
+            break;
+        case CPUBehavior::Flee:
+            mForwardSpeed = 2200.0f; //Maybe drive a little faster when "scared?"
+            break;
+        default:
+            mForwardSpeed = 0.0f;
+            break;
+        }
 
-        //float angularSpeed = 0.0f;
-        //if (!Math::NearZero(angle, 0.01f))
-        //{
-        //    Vector3 cross = Vector3::Cross(forward, toTarget);
-        //    angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
-        //    mMoveComp->SetAngularSpeed(angularSpeed);
-        //}
-        //else
-        //{
-        //    mMoveComp->SetAngularSpeed(0.0f);
-        //}
+        mMoveComp->SetForwardSpeed(mForwardSpeed);
 
-        //// Check if close enough to target
-        //if (distanceSq <= 100.0f)
-        //{
-        //    mHasTarget = false;
-        //}
-        //mCurrentSpeed = mForwardSpeed;
+        //Turning logic
+        float angularSpeed = 0.0f;
+        if (!Math::NearZero(angle, 0.01f))
+        {
+            Vector3 cross = Vector3::Cross(forward, toTarget);
+            angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
+        }
+        mMoveComp->SetAngularSpeed(angularSpeed);
+
+        //Target reached?
+        if (distanceSq <= 100.0f)
+        {
+            mHasTarget = false;
+            currentBehavior = CPUBehavior::Idle;
+        }
+        mCurrentSpeed = mForwardSpeed;
     }
 
     collisionDetect(); //Carsen & Mya
@@ -177,24 +187,38 @@ void CPUActor::SetTargetPosition(const Vector3& target)
     mHasTarget = true;
 }
 
-// Anand & Carson
+// Anand & Carson, reworked by Carsen.
 void CPUActor::DecideNewTarget()
 {
-    CarActor* playerCar = GetGame()->GetPlayerCar();
+    CarActor* playerCar = GetGame()->GetPlayerCar(); //Anand / Carson
+    Vector3 myPos = GetPosition(); //Anand / Carson
+    Vector3 playerPos = playerCar->GetPosition(); //Anand / Carson
+    Vector3 toCPU = myPos - playerPos; //Carsen
+    float distanceSq = toCPU.Length(); //Carsen
 
-    Vector3 myPos = GetPosition();
-    Vector3 playerPos = playerCar->GetPosition();
-    float distanceSq = (myPos - playerPos).LengthSq();
-
-    if (distanceSq < DETECTION_RADIUS * DETECTION_RADIUS)
+    if (distanceSq > DETECTION_RADIUS * DETECTION_RADIUS) //Carsen Mendoza
     {
-        // Player in range, chase their current position
-        SetTargetPosition(playerPos);
+        mHasTarget = false;
+        currentBehavior = CPUBehavior::Idle;
+        return;
+    }
+
+    // Normalize direction vectors
+    toCPU.Normalize();
+    Vector3 playerForward = playerCar->GetForward(); //Carson and Anand
+    float facingDot = Vector3::Dot(playerForward, toCPU); //How much the player is facing the CPU
+
+    if (facingDot > 0.5f)
+    {
+        //Player is generally looking toward CPU => FLEE!!
+        Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
+        SetTargetPosition(fleeTarget);
+        currentBehavior = CPUBehavior::Flee;
     }
     else
     {
-        // Player out of range, stop moving
-        mHasTarget = false;
-        mTargetPosition = myPos;
+        //Player is facing away => CHASE
+        SetTargetPosition(playerPos);
+        currentBehavior = CPUBehavior::Chase;
     }
 }

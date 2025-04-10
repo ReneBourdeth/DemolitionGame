@@ -11,6 +11,14 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 #include "CarCamera.h"
 #include "BoxComponent.h"
 
+
+enum class CPUBehavior
+{
+    Idle,
+    Chase,
+    Flee
+};
+
 // Anand & Carson
 class CPUActor : public AssimpActor
 {
@@ -31,6 +39,8 @@ private:
     void collisionDetect();
     int HP;
     BoxComponent* mHitBox;
+
+    CPUBehavior currentBehavior = CPUBehavior::Idle;
     Vector3 mTargetPosition;
     float mDecisionTimer;
     float mMaxDecisionTime;
@@ -44,11 +54,11 @@ private:
     //class CarCamera* mCameraComp;
     class MeshComponent* mMeshComp;
 
-    // Detection radius for finding targets
-    static constexpr float DETECTION_RADIUS = 10.0f;
+    //Detection radius for finding targets -- Carson & ANAND
+    static constexpr float DETECTION_RADIUS = 2500.0f; //Carsen changed it from 10 -> 2500
 
     //Helper functions for bot's decision
-    void DecideNewTarget();
+    void DecideNewTarget(); //Carson and Anand --> Reworked by Carsen
 
     //For crashouts.
     bool stunned = false; //Carsen & Mya

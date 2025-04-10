@@ -11,6 +11,9 @@
 #include "AssimpActor.h"
 #include "BoxComponent.h"
 #include "Game.h"
+#include "CPUActor.h"
+
+
 
 class CarActor : public AssimpActor //Renee
 {
@@ -26,7 +29,7 @@ public:
 	void SetVisible(bool visible);
 	BoxComponent* getHitBox() { return mHitBox; }
 
-	int GetHP() const { return mHP; }//sameen
+	int GetHP() const { return HP; }//sameen
 	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
 
 	class MoveComponent* mMoveComp;

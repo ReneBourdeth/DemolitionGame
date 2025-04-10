@@ -35,19 +35,21 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mGame = game;
 	NewSphere = new Actor(mGame);
 	NewSphere2 = new Actor(mGame);
+	HP = 500;
 }
 
 void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 {
 	int damage = int(impactSpeed * 0.25f);
-	HP -= damage;
+	HP -= damage * 0.05; //further decrease the damage.
+                        //if speed = 2000, 25% = 500. 5% of 500 = 25
 
 	//Stun the car for a short period
 	stunned = true;
 	stunTimer = 1.5f; //stun duration in seconds
 
 	//Apply knockback even if stunned
-	mCurrentSpeed -= 0.5 * impactSpeed;
+	mCurrentSpeed -= 0.25 * impactSpeed;
 	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
