@@ -22,6 +22,7 @@ public:
 
 	void SetVisible(bool visible);
 
+	class MoveComponent* mMoveComp;
 private:
 	int HP;
 	float deltaTime;
@@ -29,7 +30,6 @@ private:
 	float mSpeedIncrementTimer;
 	float mForwardSpeed = 0.0f;
 	float mTimeSinceLastIncrease = 0.0f;
-	class MoveComponent* mMoveComp;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
 

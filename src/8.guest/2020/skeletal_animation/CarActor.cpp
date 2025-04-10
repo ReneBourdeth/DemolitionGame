@@ -15,15 +15,15 @@
 #include "AssimpAnimation.h"
 
 CarActor::CarActor(::Game* game) //Rene && Justin && Anand
-	: AssimpActor(game, "Assets/MonsterTruck.fbx",  30000.0, "Assets/texture.png"),
+	: AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
-	mGame = game;
-	SetScale(50.0);
-	//Quaternion q(Vector3::UnitY, -Math::Pi / 2); //Stands the model upright
-	//SetRotation(q);
-	//SetRotationOffset()
+
+	SetScale(70.0);
+	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
+	SetRotationOffset(q);
+
 	mMoveComp = new MoveComponent(this);
 	mCameraComp = new CarCamera(this);
 	mCameraComp->SnapToIdeal();
@@ -69,36 +69,53 @@ void CarActor::UpdateActor(float deltaTime)
 void CarActor::ActorInput(const uint8_t* keys)
 {
 	// Speed parameters
-	const float maxSpeed = 2000.0f;   // Maximum forward speed //Rene && Justin && Anand
-	const float speedIncrement = 100.0f; // Increase every 0.2s //Rene && Justin && Anand
+	const float maxSpeed = 3000.0f;   
+	const float lowestSpeed = -2500.0f; 
+	const float speedIncrement = 400.0f; 
+	const float decelerationRate = 300.0f;
+
 	float forwardSpeed = 0.0f;
 	float angularSpeed = 0.0f;
+	float mCurrentSpeed = 0.0f;
 
-	// Track time for acceleration
-	mSpeedIncrementTimer += deltaTime; //Rene && Justin && Anand
-
-	// Accelerate when W is held
-	if (keys[SDL_SCANCODE_W])
+	// Move forward when W is pressed
+	if (keys[SDL_SCANCODE_W]) //Anand & Rene & Justin
 	{
-		if (mSpeedIncrementTimer >= 0.5f) // Increase speed every 0.2s
+		mCurrentSpeed += speedIncrement * deltaTime;
+		if (mCurrentSpeed > maxSpeed)
 		{
-			mCurrentSpeed += speedIncrement;
-			if (mCurrentSpeed > maxSpeed)
-				mCurrentSpeed = maxSpeed;
-			mSpeedIncrementTimer = 0.0f; // Reset timer
+			mCurrentSpeed = maxSpeed;
 		}
-		forwardSpeed = mCurrentSpeed;
-	}
-	else
-	{
-		mCurrentSpeed = 0.0f; // Reset speed when W is released
 	}
 
 	// Reverse when S is pressed
-	if (keys[SDL_SCANCODE_S])
+	else if (keys[SDL_SCANCODE_S]) //Anand & Rene & Justin
 	{
-		forwardSpeed = -400.0f;
+		mCurrentSpeed -= speedIncrement * deltaTime;
+		if (mCurrentSpeed < lowestSpeed)
+		{
+			mCurrentSpeed = lowestSpeed; 
+		}
 	}
+
+	else //Anand & Rene & Justin
+	{
+		if (mCurrentSpeed > 0)
+		{
+			mCurrentSpeed -= decelerationRate * deltaTime;
+			if (mCurrentSpeed < 0)
+				mCurrentSpeed = 0; //Stop
+		}
+		else if (mCurrentSpeed < 0)
+		{
+			mCurrentSpeed += decelerationRate * deltaTime;
+			if (mCurrentSpeed > 0)
+				mCurrentSpeed = 0; // Stop
+		}
+	}
+
+	forwardSpeed = mCurrentSpeed;
+
 
 	// Turning left/right
 	if (keys[SDL_SCANCODE_A])
@@ -114,7 +131,15 @@ void CarActor::ActorInput(const uint8_t* keys)
 	mMoveComp->SetForwardSpeed(forwardSpeed);
 	mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand
 
-	// Adjust horizontal camera distance based on speed
+	// Adjust horizontal distance of camera based on speed
+	if (!Math::NearZero(forwardSpeed))
+	{
+		mCameraComp->SetHorzDist(400.0f);
+	}
+	else
+	{
+		mCameraComp->SetHorzDist(350.0f);
+	}
 }
 
 void CarActor::SetVisible(bool visible)
