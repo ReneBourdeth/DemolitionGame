@@ -2,20 +2,24 @@
 ================================================
 CPUActor which inherits from CarActor
 
-Implemented by Anand-Ochir Amartuvshin
+Implemented by Anand-Ochir Amartuvshin and Carson Smith
 ================================================
 */
 #pragma once
-#include "CarActor.h"
+#include "AssimpActor.h"
 #include "CarCamera.h"
 
-class CPUActor : public CarActor
+// Anand & Carson
+class CPUActor : public AssimpActor
 {
 public:
     CPUActor(class Game* game);
 
     virtual void UpdateActor(float deltaTime) override;
     void SetTargetPosition(const Vector3& target);
+    void ActorInput(const uint8_t* keys) override;
+
+    class MoveComponent* mMoveComp;
 
 private:
     Vector3 mTargetPosition;
@@ -23,10 +27,17 @@ private:
     float mMaxDecisionTime;
     bool mHasTarget;
 
+    float deltaTime;
+    float mCurrentSpeed;
+    float mSpeedIncrementTimer;
+    float mForwardSpeed = 0.0f;
+    float mTimeSinceLastIncrease = 0.0f;
+    class CarCamera* mCameraComp;
+    class MeshComponent* mMeshComp;
+
     // Detection radius for finding targets
-    static constexpr float DETECTION_RADIUS = 10.0f; 
+    static constexpr float DETECTION_RADIUS = 10.0f;
 
     //Helper functions for bot's decision
-    void UpdateMovement(float deltaTime);
     void DecideNewTarget();
 };

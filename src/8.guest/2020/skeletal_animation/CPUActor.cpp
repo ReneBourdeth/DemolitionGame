@@ -1,7 +1,7 @@
 /*
 ================================================
 Implementation of CPUActor
-Implemented by Anand-Ochir Amartuvshin
+Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 ================================================
 */
 #include "CPUActor.h"
@@ -10,8 +10,9 @@ Implemented by Anand-Ochir Amartuvshin
 #include "Math.h"
 #include <cstdlib>
 
+// Anand & Carson
 CPUActor::CPUActor(Game* game)
-    : CarActor(game),
+    : AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
     mTargetPosition(Vector3::Zero),
     mDecisionTimer(0.0f),
     mMaxDecisionTime(1.5f),
@@ -21,35 +22,33 @@ CPUActor::CPUActor(Game* game)
     mMoveComp = new MoveComponent(this);
 }
 
+// Anand & Carson
 void CPUActor::UpdateActor(float deltaTime)
 {
-    CarActor::UpdateActor(deltaTime);
+    AssimpActor::UpdateActor(deltaTime);
 
     // Update decision timer and decide new target if needed
     mDecisionTimer += deltaTime;
     if (mDecisionTimer >= mMaxDecisionTime || !mHasTarget)
     {
-        DecideNewTarget();
+        //DecideNewTarget();
         mDecisionTimer = 0.0f; // Reset timer after decision
     }
 
-    // Update movement every frame
-    UpdateMovement(deltaTime);
+
 }
 
-void CPUActor::SetTargetPosition(const Vector3& target)
+// Anand & Carson
+void CPUActor::ActorInput(const uint8_t* keys)
 {
-    mTargetPosition = target;
-    mHasTarget = true;
-}
-
-void CPUActor::UpdateMovement(float deltaTime)
-{
+    ////UpdateActor(keys);
+    //DecideNewTarget();
+    //UpdateMovement();
     if (!mHasTarget)
     {
         mMoveComp->SetForwardSpeed(0.0f);
         mMoveComp->SetAngularSpeed(0.0f);
-        return;
+
     }
 
     // Calculate direction to target
@@ -63,11 +62,11 @@ void CPUActor::UpdateMovement(float deltaTime)
     float angle = Math::Acos(dot);
 
     // Set forward speed for chasing
-    float forwardSpeed = 2800.0f; // Slightly slower than player
+    float forwardSpeed = 2000.0f; // Slightly slower than player
     mMoveComp->SetForwardSpeed(forwardSpeed);
 
     float angularSpeed = 0.0f;
-    if (!Math::NearZero(angle, 0.01f)) 
+    if (!Math::NearZero(angle, 0.01f))
     {
         Vector3 cross = Vector3::Cross(forward, toTarget);
         angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
@@ -79,12 +78,20 @@ void CPUActor::UpdateMovement(float deltaTime)
     }
 
     // Check if close enough to target
-    if (distanceSq <= 100.0f) 
+    if (distanceSq <= 100.0f)
     {
-        mHasTarget = false; 
+        mHasTarget = false;
     }
 }
 
+// Anand & Carson
+void CPUActor::SetTargetPosition(const Vector3& target)
+{
+    mTargetPosition = target;
+    mHasTarget = true;
+}
+
+// Anand & Carson
 void CPUActor::DecideNewTarget()
 {
     CarActor* playerCar = GetGame()->GetPlayerCar();
@@ -102,6 +109,6 @@ void CPUActor::DecideNewTarget()
     {
         // Player out of range, stop moving
         mHasTarget = false;
-        mTargetPosition = myPos; 
+        mTargetPosition = myPos;
     }
 }
