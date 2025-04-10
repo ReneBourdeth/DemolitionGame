@@ -29,8 +29,9 @@ CPUActor::CPUActor(Game* game)
 
 void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 {
-    int damage = int(impactSpeed * 0.5f);
-    HP -= damage*0.15;
+    int damage = int(impactSpeed * 0.25f);
+    HP -= damage * 0.1; //further decrease the damage.
+                        //if speed = 2000, 25% = 500. 10% of 500 = 50
 
     //Stun the car for a short period
     stunned = true;
@@ -126,44 +127,44 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
     if (!stunned) //Carsen & Mya
     {
-        if (!mHasTarget)
-        {
-            mMoveComp->SetForwardSpeed(0.0f);
-            mMoveComp->SetAngularSpeed(0.0f);
-        }
+        //if (!mHasTarget)
+        //{
+        //    mMoveComp->SetForwardSpeed(0.0f);
+        //    mMoveComp->SetAngularSpeed(0.0f);
+        //}
 
-        // Calculate direction to target
-        Vector3 forward = GetForward();
-        Vector3 toTarget = mTargetPosition - GetPosition();
-        float distanceSq = toTarget.LengthSq();
-        toTarget.Normalize();
+        //// Calculate direction to target
+        //Vector3 forward = GetForward();
+        //Vector3 toTarget = mTargetPosition - GetPosition();
+        //float distanceSq = toTarget.LengthSq();
+        //toTarget.Normalize();
 
-        // Calculate angle between forward direction and target
-        float dot = Vector3::Dot(forward, toTarget);
-        float angle = Math::Acos(dot);
+        //// Calculate angle between forward direction and target
+        //float dot = Vector3::Dot(forward, toTarget);
+        //float angle = Math::Acos(dot);
 
-        // Set forward speed for chasing
-        mForwardSpeed = 2000.0f; // Slightly slower than player
-        mMoveComp->SetForwardSpeed(mForwardSpeed);
+        //// Set forward speed for chasing
+        //mForwardSpeed = 2000.0f; // Slightly slower than player
+        //mMoveComp->SetForwardSpeed(mForwardSpeed);
 
-        float angularSpeed = 0.0f;
-        if (!Math::NearZero(angle, 0.01f))
-        {
-            Vector3 cross = Vector3::Cross(forward, toTarget);
-            angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
-            mMoveComp->SetAngularSpeed(angularSpeed);
-        }
-        else
-        {
-            mMoveComp->SetAngularSpeed(0.0f);
-        }
+        //float angularSpeed = 0.0f;
+        //if (!Math::NearZero(angle, 0.01f))
+        //{
+        //    Vector3 cross = Vector3::Cross(forward, toTarget);
+        //    angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
+        //    mMoveComp->SetAngularSpeed(angularSpeed);
+        //}
+        //else
+        //{
+        //    mMoveComp->SetAngularSpeed(0.0f);
+        //}
 
-        // Check if close enough to target
-        if (distanceSq <= 100.0f)
-        {
-            mHasTarget = false;
-        }
-        mCurrentSpeed = mForwardSpeed;
+        //// Check if close enough to target
+        //if (distanceSq <= 100.0f)
+        //{
+        //    mHasTarget = false;
+        //}
+        //mCurrentSpeed = mForwardSpeed;
     }
 
     collisionDetect(); //Carsen & Mya
