@@ -21,6 +21,16 @@ CPUActor::CPUActor(Game* game)
     SetScale(70.0f);
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
+    HP = 500;
+    game->addCPU(this);
+}
+
+void CPUActor::applyImpact(float impactSpeed)
+{
+    int damage = static_cast<int>(impactSpeed * 0.5f);
+
+    HP -= damage;
+    mCurrentSpeed *= 0.8f; // Dampens speed on hit, tweak as needed
 }
 
 // Anand & Carson
@@ -35,8 +45,22 @@ void CPUActor::UpdateActor(float deltaTime)
         //DecideNewTarget();
         mDecisionTimer = 0.0f; // Reset timer after decision
     }
+}
 
+void CPUActor::collisionDetect()
+{
+    //============== Collision stuff --- Carsen & Mya ===========================\\
+	// Create and update the AABB for the FPSActor (camera)
+    // Get current actor center position
+    Vector3 actorPosition = GetPosition();
+    Vector3 sizeOfBox = Vector3(200, 200, 200);
+    // Calculate AABB min/max based on center and extents
+    Vector3 min = actorPosition - sizeOfBox;
+    Vector3 max = actorPosition + sizeOfBox;
 
+    // Create and set AABB
+    AABB actorBox(min, max);
+    mHitBox->SetObjectBox(actorBox);
 }
 
 // Anand & Carson
@@ -63,8 +87,8 @@ void CPUActor::ActorInput(const uint8_t* keys)
     float angle = Math::Acos(dot);
 
     // Set forward speed for chasing
-    float forwardSpeed = 2000.0f; // Slightly slower than player
-    mMoveComp->SetForwardSpeed(forwardSpeed);
+    mForwardSpeed = 2000.0f; // Slightly slower than player
+    mMoveComp->SetForwardSpeed(mForwardSpeed);
 
     float angularSpeed = 0.0f;
     if (!Math::NearZero(angle, 0.01f))
@@ -83,6 +107,9 @@ void CPUActor::ActorInput(const uint8_t* keys)
     {
         mHasTarget = false;
     }
+    mCurrentSpeed = mForwardSpeed;
+    
+    collisionDetect();
 }
 
 // Anand & Carson

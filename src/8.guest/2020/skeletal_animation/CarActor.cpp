@@ -34,19 +34,34 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mHitBox = new BoxComponent(this);
 	mHitBox->SetShouldRotate(true);
 	mGame = game;
+	NewSphere = new Actor(mGame);
+	NewSphere2 = new Actor(mGame);
+}
+
+void CarActor::applyImpact(float impactSpeed)
+{
+	//Optional: scale the damage based on impact speed. Half the speed = damage
+	int damage = int(impactSpeed * 0.5f);
+
+	HP -= damage;
+
+	// Optional effect: slightly knock back or slow down the car
+	mCurrentSpeed -= 3*impactSpeed; // Dampens speed on hit, tweak as needed
+	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
 void CarActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
+}
 
-
-	//============== Collision stuff --- Carsen Mendoza ===========================\\
-	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
+void CarActor::collisionDetect()
+{
+	//============== Collision stuff --- Carsen & Mya ===========================\\
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
 	// Get current actor center position
 	Vector3 actorPosition = GetPosition();
-	Vector3 sizeOfBox = Vector3(1000, 1000, 1000);
+	Vector3 sizeOfBox = Vector3(200, 200, 200);
 	// Calculate AABB min/max based on center and extents
 	Vector3 min = actorPosition - sizeOfBox;
 	Vector3 max = actorPosition + sizeOfBox;
@@ -55,16 +70,45 @@ void CarActor::UpdateActor(float deltaTime)
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-	for each (CPUActor* cpu in mGame->GetCPUS())
+	NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug
+	NewSphere->SetScale(5.0f);
+	MeshComponent* mc = new MeshComponent(NewSphere);
+	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+
+	NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
+	NewSphere2->SetScale(5.0f);
+	mc = new MeshComponent(NewSphere2);
+	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+
+	for each (CPUActor * cpu in mGame->GetCPUS())
 	{
 		if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()))
 		{
-				//Carsen Mendoza --- Commented out because just a test. It works.
-				//SetPosition(Vector3(1000000, 100000, 100000));
+			//Get the player speed and the CPU speed to determine who damages / pushes who.
+			float playerSpeed = getSpeed();
+			float cpuSpeed = cpu->getSpeed();
+
+			if (playerSpeed > cpuSpeed)
+			{
+				//Player has more speed, transfer some speed or effect to CPU
+				cpu->applyImpact(playerSpeed);
+				//Optionally reduce player speed or flag as aggressor
+			}
+			else if (cpuSpeed > playerSpeed)
+			{
+				// CPU has more speed, transfer some speed or effect to player
+				applyImpact(cpuSpeed);
+			}
+			else
+			{
+				//Equal speed — maybe bounce or apply minor effect to both?
+				applyImpact(cpuSpeed * 0.5f);
+				cpu->applyImpact(playerSpeed * 0.5f);
+			}
 		}
 	}
-
 }
+
 
 void CarActor::ActorInput(const uint8_t* keys)
 {
@@ -76,7 +120,6 @@ void CarActor::ActorInput(const uint8_t* keys)
 
 	float forwardSpeed = 0.0f;
 	float angularSpeed = 0.0f;
-	float mCurrentSpeed = 0.0f;
 
 	// Move forward when W is pressed
 	if (keys[SDL_SCANCODE_W]) //Anand & Rene & Justin
@@ -127,6 +170,9 @@ void CarActor::ActorInput(const uint8_t* keys)
 		angularSpeed = Math::Pi;
 	}
 
+	collisionDetect();
+
+	forwardSpeed = mCurrentSpeed;
 	// Apply movement
 	mMoveComp->SetForwardSpeed(forwardSpeed);
 	mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand

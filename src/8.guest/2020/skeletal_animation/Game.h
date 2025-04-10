@@ -116,4 +116,7 @@ private:
 	// Skybox pointer
 	class SkyBox* mySkyBox;
 	class CameraActor* mCameraActor;
+
+	Actor* NewSphere = new Actor(this);
+	Actor* NewSphere2 = new Actor(this);
 };

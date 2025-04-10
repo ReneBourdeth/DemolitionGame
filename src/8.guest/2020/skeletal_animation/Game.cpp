@@ -322,6 +322,19 @@ void Game::UpdateGame()
 	//dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
 	//dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
 
+	for each (CPUActor* cpu in mCpuActors) //Carsen Mendoza 4/9/25 --- used to see box boundaries.
+	{
+		NewSphere->SetPosition(cpu->getHitBox()->GetObjectBox().mMin);
+		NewSphere->SetScale(5.0f);
+		MeshComponent* mc = new MeshComponent(NewSphere);
+		mc->SetMesh(GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+
+		NewSphere2->SetPosition(cpu->getHitBox()->GetObjectBox().mMax);
+		NewSphere2->SetScale(5.0f);
+		mc = new MeshComponent(NewSphere2);
+		mc->SetMesh(GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	}
+
 }
 
 void Game::GenerateOutput()
@@ -382,12 +395,12 @@ void Game::LoadData()
 	// Make an initial call to get relative to clear out
 	SDL_GetRelativeMouseState(nullptr, nullptr);
 
-	//CPUActor* cpu1 = new CPUActor(this);
-	//cpu1->SetPosition(Vector3(14500.0f, -5500, 250)); //Anand
-	//AddActor(cpu1);
+	CPUActor* cpu1 = new CPUActor(this);
+	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
+	AddActor(cpu1);
 
 	//CPUActor* cpu2 = new CPUActor(this);
-	//cpu2->SetPosition(Vector3(35000.0f, -5500, 250)); //Anand
+	//cpu2->SetPosition(Vector3(35000.0f, -5500, 0)); //Anand
 	//AddActor(cpu2);
 
 	//CPUActor* cpu3 = new CPUActor(this);

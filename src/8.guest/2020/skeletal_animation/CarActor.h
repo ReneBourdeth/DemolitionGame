@@ -19,11 +19,15 @@ public:
 
 	void ActorInput(const uint8_t* keys) override;
 	void UpdateActor(float deltaTime) override;
+	void applyImpact(float impactSpeed); //Carsen / Mya
+
+	int getSpeed() { return mCurrentSpeed; }
 
 	void SetVisible(bool visible);
 
 	class MoveComponent* mMoveComp;
 private:
+	void collisionDetect();
 	int HP;
 	float deltaTime;
 	float mCurrentSpeed;
@@ -39,4 +43,7 @@ private:
 	//unless that object is inanimate. 
 	BoxComponent* mHitBox;
 	Game* mGame;
+
+	Actor* NewSphere;
+	Actor* NewSphere2;
 };

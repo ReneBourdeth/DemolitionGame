@@ -20,11 +20,16 @@ public:
     virtual void UpdateActor(float deltaTime) override;
     void SetTargetPosition(const Vector3& target);
     void ActorInput(const uint8_t* keys) override;
+    void applyImpact(float impactSpeed);
+
+    int getSpeed() { return mCurrentSpeed; }
 
     class MoveComponent* mMoveComp;
     BoxComponent* getHitBox() { return mHitBox; }
 
 private:
+    void collisionDetect();
+    int HP;
     BoxComponent* mHitBox;
     Vector3 mTargetPosition;
     float mDecisionTimer;
