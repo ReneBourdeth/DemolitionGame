@@ -33,6 +33,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 
 	mHitBox = new BoxComponent(this);
 	mHitBox->SetShouldRotate(true);
+	mGame = game;
 }
 
 void CarActor::UpdateActor(float deltaTime)
@@ -42,25 +43,24 @@ void CarActor::UpdateActor(float deltaTime)
 
 	//============== Collision stuff --- Carsen Mendoza ===========================\\
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
-	float actorWidth = 1500.0f;
-	float actorHeight = 1500.0f;
-	float actorDepth = 1500.0f;
-	// Get the current position of the FPSActor
+	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
+	// Get current actor center position
 	Vector3 actorPosition = GetPosition();
-	// Calculate the min and max points for the AABB based on the actor's position
-	Vector3 min = actorPosition - Vector3(actorWidth / 2, actorHeight / 2, actorDepth / 2);
-	Vector3 max = actorPosition + Vector3(actorWidth / 2, actorHeight / 2, actorDepth / 2);
+	Vector3 sizeOfBox = Vector3(1000, 1000, 1000);
+	// Calculate AABB min/max based on center and extents
+	Vector3 min = actorPosition - sizeOfBox;
+	Vector3 max = actorPosition + sizeOfBox;
 
-	// Update the AABB -- Carsen Mendoza
+	// Create and set AABB
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-	for each (BoxComponent* OtherBox in mGame->GetHitBoxes())
+	for each (CPUActor* cpu in mGame->GetCPUS())
 	{
-		if (Intersect(mHitBox->GetWorldBox(), OtherBox->GetWorldBox()))
+		if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()))
 		{
-			//Carsen Mendoza --- Commented out because just a test. It works.
-			//SetPosition(Vector3(1000000, 100000, 100000));
+				//Carsen Mendoza --- Commented out because just a test. It works.
+				//SetPosition(Vector3(1000000, 100000, 100000));
 		}
 	}
 

@@ -20,6 +20,7 @@ public:
 
 	void SetObjectBox(const AABB& model) { mObjectBox = model; }
 	const AABB& GetWorldBox() const { return mWorldBox; }
+	const AABB& GetObjectBox() const { return mObjectBox; }
 
 	void SetShouldRotate(bool value) { mShouldRotate = value; }
 private:

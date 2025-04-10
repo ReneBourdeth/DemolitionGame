@@ -7,7 +7,9 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 */
 #pragma once
 #include "AssimpActor.h"
+#include "CarActor.h"
 #include "CarCamera.h"
+#include "BoxComponent.h"
 
 // Anand & Carson
 class CPUActor : public AssimpActor
@@ -20,8 +22,10 @@ public:
     void ActorInput(const uint8_t* keys) override;
 
     class MoveComponent* mMoveComp;
+    BoxComponent* getHitBox() { return mHitBox; }
 
 private:
+    BoxComponent* mHitBox;
     Vector3 mTargetPosition;
     float mDecisionTimer;
     float mMaxDecisionTime;

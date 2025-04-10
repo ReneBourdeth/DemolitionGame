@@ -20,6 +20,7 @@ CPUActor::CPUActor(Game* game)
 {
     SetScale(70.0f);
     mMoveComp = new MoveComponent(this);
+    mHitBox = new BoxComponent(this);
 }
 
 // Anand & Carson
