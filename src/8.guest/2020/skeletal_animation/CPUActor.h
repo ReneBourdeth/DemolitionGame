@@ -53,4 +53,5 @@ private:
     //For crashouts.
     bool stunned = false; //Carsen & Mya
     float stunTimer = 0.0f; //duration left for being stunned
+    float collisionCooldown = 0.0f; //bots get stuck. This stops collisions from happening so often. 
 };

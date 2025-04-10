@@ -399,17 +399,17 @@ void Game::LoadData()
 	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
 	AddActor(cpu1);
 
-	//CPUActor* cpu2 = new CPUActor(this);
-	//cpu2->SetPosition(Vector3(35000.0f, -5500, 0)); //Anand
-	//AddActor(cpu2);
+	CPUActor* cpu2 = new CPUActor(this);
+	cpu2->SetPosition(Vector3(35000.0f, -5500, 0)); //Anand
+	AddActor(cpu2);
 
-	//CPUActor* cpu3 = new CPUActor(this);
-	//cpu3->SetPosition(Vector3(0.0f, -5500, 250)); //Anand
-	//AddActor(cpu3);
+	CPUActor* cpu3 = new CPUActor(this);
+	cpu3->SetPosition(Vector3(0.0f, -5500, 0)); //Anand
+	AddActor(cpu3);
 
-	//CPUActor* cpu4 = new CPUActor(this);
-	//cpu4->SetPosition(Vector3(1500.0f, -5500, 250)); //Anand
-	//AddActor(cpu4);
+	CPUActor* cpu4 = new CPUActor(this);
+	cpu4->SetPosition(Vector3(1500.0f, -5500, 0)); //Anand
+	AddActor(cpu4);
 
 }
 

@@ -9,6 +9,7 @@ Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 #include "Game.h"
 #include "Math.h"
 #include <cstdlib>
+#include <iostream>
 
 // Anand & Carson
 CPUActor::CPUActor(Game* game)
@@ -63,6 +64,8 @@ void CPUActor::UpdateActor(float deltaTime)
         }
     }
 
+    if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
+        collisionCooldown -= deltaTime;
 }
 
 void CPUActor::collisionDetect()
@@ -84,28 +87,28 @@ void CPUActor::collisionDetect()
     //Copy and pasted this from CarActor to let CPU's bump each other.
     for each (CPUActor * cpu in GetGame()->GetCPUS())
     {
-        if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox())
-            && mHitBox != cpu->getHitBox()) //It can't collide with it's own hitbox! THATS CRAZY -- Carsen & Mya
+        if (mHitBox != cpu->getHitBox() && (collisionCooldown <= 0.0f))
         {
-            //Get the player speed and the CPU speed to determine who damages / pushes who.
-            float thisSpeed = getSpeed();
-            float cpuSpeed = cpu->getSpeed();
-
-            if (thisSpeed > cpuSpeed)
+            if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox())) //It can't collide with it's own hitbox! THATS CRAZY -- Carsen & Mya
             {
-                //Player has more speed, transfer some speed or effect to CPU
-                cpu->applyImpact(thisSpeed);
-            }
-            else if (cpuSpeed > thisSpeed)
-            {
-                //CPU has more speed, transfer some speed or effect to player
-                applyImpact(cpuSpeed);
-            }
-            else
-            {
-                //Equal speed — maybe bounce or apply minor effect to both?
-                applyImpact(cpuSpeed * 0.5f);
-                cpu->applyImpact(thisSpeed * 0.5f);
+                //Get the player speed and the CPU speed to determine who damages / pushes who.
+                float thisSpeed = getSpeed();
+                float otherSpeed = cpu->getSpeed();
+                if (thisSpeed > otherSpeed)
+                {
+                    //Let others figure out if they've been hit.
+                }
+                else if (otherSpeed > thisSpeed)
+                {
+                    //applyImpact.
+                    applyImpact(thisSpeed);
+                }
+                else
+                {
+                    //Equal speed. They'll both applyImpact themselves.
+                    applyImpact(otherSpeed * 0.5f);
+                }
+                collisionCooldown = 0.5f; // Set cooldown to avoid infinite re-hits
             }
         }
     }
