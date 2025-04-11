@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 //
@@ -33,8 +33,6 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mHitBox = new BoxComponent(this);
 	mHitBox->SetShouldRotate(true);
 	mGame = game;
-	NewSphere = new Actor(mGame);
-	NewSphere2 = new Actor(mGame);
 	HP = 500;
 }
 
@@ -135,7 +133,7 @@ void CarActor::collisionDetect()
 			}
 			else
 			{
-				//Equal speed � maybe bounce or apply minor effect to both?
+				//Equal speed — maybe bounce or apply minor effect to both?
 				applyImpact(cpuSpeed * 0.5f);
 				cpu->applyImpact(playerSpeed * 0.5f);
 			}
@@ -156,8 +154,8 @@ void CarActor::ActorInput(const uint8_t* keys)
 		// Speed parameters
 		const float maxSpeed = 5000.0f;
 		const float lowestSpeed = -2500.0f;
-		const float speedIncrement = 400.0f;
-		const float decelerationRate = 300.0f;
+		const float speedIncrement = 10.0f;
+		const float decelerationRate = 5.0f;
 
 		float angularSpeed = 0.0f;
 

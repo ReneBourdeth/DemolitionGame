@@ -25,7 +25,7 @@ CPUActor::CPUActor(Game* game)
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
-    HP = 200;
+    HP = 2;
     game->addCPU(this);
 }
 
@@ -98,6 +98,7 @@ void CPUActor::UpdateActor(float deltaTime)
 
     if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
         collisionCooldown -= deltaTime;
+
 }
 
 void CPUActor::collisionDetect()
@@ -158,6 +159,44 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
     if (!stunned) //Carsen & Mya
     {
+        // Speed change parameters — similar to player car
+        const float accelRate = 10.0f;       // Acceleration rate
+        const float decelRate = 5.0f;        // Deceleration rate
+
+        //========= Boundary Avoidance Logic --- Carsen =============
+        const float boundaryRadius = 28000.0f;
+        const float boundaryBuffer = 3500.0f; //How early we start avoiding
+        Vector3 pos = GetPosition();
+        Vector3 fromCenter = pos - Vector3(0, 0, 0);
+        float distFromCenter = fromCenter.Length();
+
+        //Check if we're getting too close to the boundary. Bots often get stuck on the edge.
+        if (distFromCenter >= boundaryRadius - boundaryBuffer)
+        {
+            //Compute a turn-away direction by steering toward the center (opposite of 'fromCenter')
+            Vector3 forward = GetForward();
+            Vector3 avoidDir = (-1 * (fromCenter));
+            avoidDir.Normalize();
+
+            float dot = Vector3::Dot(forward, avoidDir);
+            float angle = Math::Acos(dot);
+
+            float angularSpeed = 0.0f;
+            const float maxTurnSpeed = Math::Pi * 0.25f;
+
+            if (angle > 0.05f)
+            {
+                Vector3 cross = Vector3::Cross(forward, avoidDir);
+                float direction = (cross.z > 0 ? 1.0f : -1.0f);
+                angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
+            }
+
+            // Force turning, possibly slow down
+            mMoveComp->SetAngularSpeed(angularSpeed);
+            mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
+            return; //Skip rest of logic, just turn away this frame
+        }
+
         Vector3 forward = GetForward(); //Carson & Anand
         Vector3 toTarget = mTargetPosition - GetPosition(); //Carson & Anand
         float distanceSq = toTarget.LengthSq(); //Carson & Anand
@@ -171,7 +210,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         switch (currentBehavior) //Carsen Mendoza
         {
         case CPUBehavior::Chase:
-            mForwardSpeed = 2500.0f; //I think they should drive faster when they're chasing!
+            mForwardSpeed = 2750.0f; //I think they should drive faster when they're chasing!
             break;
         case CPUBehavior::Flee:
             mForwardSpeed = 2000.0f;
@@ -181,7 +220,21 @@ void CPUActor::ActorInput(const uint8_t* keys)
             break;
         }
 
-        mMoveComp->SetForwardSpeed(mForwardSpeed);
+        // Gradual acceleration/deceleration
+        if (mCurrentSpeed < mForwardSpeed)
+        {
+            mCurrentSpeed += accelRate * deltaTime;
+            if (mCurrentSpeed > mForwardSpeed)
+                mCurrentSpeed = mForwardSpeed;
+        }
+        else if (mCurrentSpeed > mForwardSpeed)
+        {
+            mCurrentSpeed -= decelRate * deltaTime;
+            if (mCurrentSpeed < mForwardSpeed)
+                mCurrentSpeed = mForwardSpeed;
+        }
+
+        mMoveComp->SetForwardSpeed(mCurrentSpeed);
 
         //Turning logic
         float angularSpeed = 0.0f;
@@ -204,6 +257,12 @@ void CPUActor::ActorInput(const uint8_t* keys)
     }
 
     collisionDetect(); //Carsen & Mya
+    if (HP < 1)
+    {
+        //if this sucker dies, he dies. -- CARSEN MENDOZA 
+        SetState(Actor::EDead);
+        GetGame()->removeCPU(this);
+    }
 }
 
 // Anand & Carson

@@ -24,7 +24,7 @@ class CPUActor : public AssimpActor
 {
 public:
     CPUActor(class Game* game);
-
+    ~CPUActor() = default;
     virtual void UpdateActor(float deltaTime) override;
     void SetTargetPosition(const Vector3& target);
     void ActorInput(const uint8_t* keys) override;

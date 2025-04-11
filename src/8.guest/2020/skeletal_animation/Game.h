@@ -71,6 +71,7 @@ public:
 	//I'm going to use these for scanning all objects that have a hitBox to do collisions
 	//and damage.
 	void addCPU(class CPUActor* cpu) { mCpuActors.push_back(cpu); } //Carsen Mendoza
+	void removeCPU(class CPUActor* cpu);
 	std::vector<class CPUActor*> GetCPUS() { return mCpuActors; } //Carsen Mendoza
 
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN

@@ -38,6 +38,7 @@ private:
 	void collisionDetect();
 	int HP;
 	float deltaTime;
+	float mAccelTimer = 0.0f;
 	float mCurrentSpeed;
 	float mSpeedIncrementTimer;
 	float mForwardSpeed = 0.0f;
@@ -56,8 +57,4 @@ private:
 	bool stunned = false; //Carsen & Mya
 	float stunTimer = 0.0f; //duration left for being stunned
 	float collisionCooldown = 0.0f; //This stops collisions from happening multiple times a frame. 
-
-	//For debugging hitboxes. -- Carsen & Mya
-	Actor* NewSphere;
-	Actor* NewSphere2;
 };

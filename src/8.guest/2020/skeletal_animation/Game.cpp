@@ -129,6 +129,12 @@ void Game::RemoveFloor(FloorActor* plane)
 	mFloors.erase(iter);
 }
 
+void Game::removeCPU(CPUActor* cpu)
+{
+	auto iter = std::find(mCpuActors.begin(), mCpuActors.end(), cpu);
+	mCpuActors.erase(iter);
+}
+
 void Game::ProcessInput()
 {
 	SDL_Event event;
@@ -397,19 +403,15 @@ void Game::LoadData()
 
 	CPUActor* cpu1 = new CPUActor(this);
 	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
-	AddActor(cpu1);
 
 	CPUActor* cpu2 = new CPUActor(this);
-	cpu2->SetPosition(Vector3(35000.0f, -5500, 0)); //Anand
-	AddActor(cpu2);
+	cpu2->SetPosition(Vector3(24000.0f, -15000, 0)); //Anand
 
 	CPUActor* cpu3 = new CPUActor(this);
-	cpu3->SetPosition(Vector3(0.0f, -5500, 0)); //Anand
-	AddActor(cpu3);
+	cpu3->SetPosition(Vector3(0.0f, -14000, 0)); //Anand
 
 	CPUActor* cpu4 = new CPUActor(this);
-	cpu4->SetPosition(Vector3(1500.0f, -5500, 0)); //Anand
-	AddActor(cpu4);
+	cpu4->SetPosition(Vector3(-1500.0f, -5500, 0)); //Anand
 
 }
 

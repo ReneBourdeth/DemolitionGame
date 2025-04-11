@@ -101,7 +101,7 @@ void AssimpActor::Load(const aiScene* scene, const std::string& path, Texture* t
 
 		return;
 	}
-	
+
 	// process ASSIMP's root node recursively
 	processNode(scene->mRootNode, scene, path.c_str(), t, hasAnimations);
 }
