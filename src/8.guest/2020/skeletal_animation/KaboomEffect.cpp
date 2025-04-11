@@ -1,0 +1,72 @@
+
+#pragma once
+
+#include "KaboomEffect.h"
+#include "Renderer.h"
+
+KaboomEffect::KaboomEffect(Game* game) : Actor(game)
+{
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom2.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom3.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom4.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom5.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom6.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom7.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom8.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom9.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom10.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom11.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom12.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom13.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom14.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom15.gpmesh"));
+	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom16.gpmesh"));
+	kaboomMeshes.push_back(nullptr);
+
+	mc = new MeshComponent(this);
+	mc->SetUsesLighting(false);
+	mc->SetTextureIndex(1);
+	SetScale(0.0f);
+}
+
+
+void KaboomEffect::UpdateActor(float deltaTime)
+{
+	if (play)
+	{
+		Quaternion rotation = Quaternion::Concatenate(
+			Quaternion::Concatenate(
+				Quaternion(-1 * (Vector3::UnitX), Math::PiOver2),
+				Quaternion(Vector3::UnitZ, Math::Pi * 0.5f)),
+			GetGame()->GetPlayerCar()->GetRotation()
+		);
+		SetRotation(rotation);
+
+		frameDelay -= deltaTime;
+
+		if (frameDelay <= 0.0f)
+		{
+			Mesh* currentMesh = kaboomMeshes.front();
+
+			kaboomMeshes.push_back(currentMesh);
+			kaboomMeshes.pop_front();
+
+			if (currentMesh != nullptr)
+			{
+				mc->SetMesh(currentMesh);
+				frameDelay = 0.125f;
+			}
+			else
+			{
+				play = false;
+				SetScale(0.0f);
+			}
+		}
+	}
+}
+
+void KaboomEffect::Kaboom()
+{
+	SetScale(20.0f);
+	play = true; 
+}

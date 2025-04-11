@@ -1,4 +1,4 @@
-// ----------------------------------------------------------------
+﻿// ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
 //
@@ -19,13 +19,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
-	//Had to fix some issues with git -- Carsen Mendoza
-	mHP = 500;
-	mGame = game;
-	//Quaternion q(Vector3::UnitY, -Math::Pi / 2); //Stands the model upright
-	//SetRotation(q);
-	//SetRotationOffset()
-
+	//SetPosition(Vector3(3000, 3000, 0));
 	SetScale(70.0);
 	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
 	SetRotationOffset(q);
@@ -38,122 +32,187 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 
 	mHitBox = new BoxComponent(this);
 	mHitBox->SetShouldRotate(true);
+	mGame = game;
+	HP = 500;
+}
+
+void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
+{
+	int damage = int(impactSpeed * 0.25f);
+	HP -= damage * 0.05; //further decrease the damage.
+                        //if speed = 2000, 25% = 500. 5% of 500 = 25
+
+	//Stun the car for a short period
+	stunned = true;
+	stunTimer = 1.5f; //stun duration in seconds
+
+	//Apply knockback even if stunned
+	mCurrentSpeed += impactSpeed;
+	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
 void CarActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
 
-
-	//============== Collision stuff --- Carsen Mendoza ===========================\\
-	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
-	float actorWidth = 1500.0f;
-	float actorHeight = 1500.0f;
-	float actorDepth = 1500.0f;
-	// Get the current position of the FPSActor
-	Vector3 actorPosition = GetPosition();
-	// Calculate the min and max points for the AABB based on the actor's position
-	Vector3 min = actorPosition - Vector3(actorWidth / 2, actorHeight / 2, actorDepth / 2);
-	Vector3 max = actorPosition + Vector3(actorWidth / 2, actorHeight / 2, actorDepth / 2);
-
-	// Update the AABB -- Carsen Mendoza
-	AABB actorBox(min, max);
-	mHitBox->SetObjectBox(actorBox);
-
-	for each (BoxComponent * OtherBox in mGame->GetHitBoxes())
+	if (stunned)
 	{
-		if (Intersect(mHitBox->GetWorldBox(), OtherBox->GetWorldBox()))
+		stunTimer -= deltaTime;
+		if (stunTimer <= 0.0f)
 		{
-			//Carsen Mendoza --- Commented out because just a test. It works.
-			//SetPosition(Vector3(1000000, 100000, 100000));
+			stunned = false;
+			stunTimer = 0.0f;
 		}
 	}
 
+	if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
+		collisionCooldown -= deltaTime;
+	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+	Vector3 playerPos = GetPosition();
+	const float maxDistance = 30000.0f;
+	Vector3 PLPos = Vector3(0, 0, 0);
+	static Vector3 lastValidPosition = GetPosition();
+	// Boundary Check: Allow smooth sliding along the max distance
+	Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
+	float distance = toCenter.Length();
+
+	if (distance > maxDistance)
+	{
+		//There is no scalar division?? Why not!?
+		Vector3 direction = toCenter / distance; //Normalize to get movement direction
+		playerPos = PLPos + direction * maxDistance; //player to boundary
+	}
+
+	// Update Position
+	SetPosition(playerPos);
+
 }
+
+void CarActor::collisionDetect()
+{
+	//============== Collision stuff --- Carsen & Mya ===========================\\
+	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
+	// Get current actor center position
+	Vector3 actorPosition = GetPosition();
+	Vector3 sizeOfBox = Vector3(150, 150, 150);
+	// Calculate AABB min/max based on center and extents
+	Vector3 min = actorPosition - sizeOfBox;
+	Vector3 max = actorPosition + sizeOfBox;
+
+	// Create and set AABB
+	AABB actorBox(min, max);
+	mHitBox->SetObjectBox(actorBox);
+
+	//NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
+	//NewSphere->SetScale(5.0f);
+	//MeshComponent* mc = new MeshComponent(NewSphere);
+	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+
+	//NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
+	//NewSphere2->SetScale(5.0f);
+	//mc = new MeshComponent(NewSphere2);
+	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+
+	for each (CPUActor * cpu in mGame->GetCPUS())
+	{
+		if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()) && (collisionCooldown <= 0.0f))
+		{
+			//Get the player speed and the CPU speed to determine who damages / pushes who.
+			float playerSpeed = getSpeed();
+			float cpuSpeed = cpu->getSpeed();
+
+			if (fabs(playerSpeed) > fabs(cpuSpeed))
+			{
+				//Player has more speed, transfer some speed or effect to CPU
+				cpu->applyImpact(playerSpeed);
+			}
+			else if (fabs(cpuSpeed) > fabs(playerSpeed))
+			{
+				//CPU has more speed, transfer some speed or effect to player
+				applyImpact(cpuSpeed);
+			}
+			else
+			{
+				//Equal speed — maybe bounce or apply minor effect to both?
+				applyImpact(cpuSpeed * 0.5f);
+				cpu->applyImpact(playerSpeed * 0.5f);
+			}
+			collisionCooldown = 0.5f;
+		}
+	}
+}
+
 
 void CarActor::ActorInput(const uint8_t* keys)
 {
-    // Speed parameters 
-    const float maxSpeed = 3000.0f;
-    const float lowestSpeed = -2500.0f;
-    const float speedIncrement = 400.0f;
-    const float decelerationRate = 300.0f;
-   
-    float forwardSpeed = 0.0f;
-    float angularSpeed = 0.0f;
-    //float mCurrentSpeed = 0.0f; //Mya: commented this out because it creates an issue where currentSpeed remains at 0.
+	//Still apply knockback speed no matter what -- Carsen & Mya
+	mMoveComp->SetForwardSpeed(mCurrentSpeed);
+	mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
 
-    //Mya: reimplemented the speed increment timer. without it, the speedometer jumps from 0 to max speed with no in between.
-    // Track time for acceleration
-    mSpeedIncrementTimer += deltaTime; //Anand & Rene & Justin
+	if (!stunned) //Carsen & Mya
+	{
+		// Speed parameters
+		const float maxSpeed = 5000.0f;
+		const float lowestSpeed = -2500.0f;
+		const float speedIncrement = 10.0f;
+		const float decelerationRate = 5.0f;
 
-    // Move forward when W is pressed
-    if (keys[SDL_SCANCODE_W]) //Anand & Rene & Justin
-    {
-        if (mSpeedIncrementTimer >= 0.2f) // Increase speed every 0.2s
-        {
-            mCurrentSpeed += speedIncrement;
-            if (mCurrentSpeed > maxSpeed)
-            {
-                mCurrentSpeed = maxSpeed;
-            }
-            mSpeedIncrementTimer = 0.0f; // Reset timer
-        }
-    }
-    // Reverse when S is pressed
-    else if (keys[SDL_SCANCODE_S]) //Anand & Rene & Justin
-    {
-        if (mSpeedIncrementTimer >= 0.2f)
-        {
-            mCurrentSpeed -= speedIncrement;
-            if (mCurrentSpeed < lowestSpeed)
-            {
-                mCurrentSpeed = lowestSpeed;
-            }
-            mSpeedIncrementTimer = 0.0f; // Reset timer
-        }
-    }
-    else //Anand & Rene & Justin
-    {
-        if (mCurrentSpeed > 0)
-        {
-            mCurrentSpeed -= decelerationRate * deltaTime;
-            if (mCurrentSpeed < 0)
-                mCurrentSpeed = 0; //Stop
-        }
-        else if (mCurrentSpeed < 0)
-        {
-            mCurrentSpeed += decelerationRate * deltaTime;
-            if (mCurrentSpeed > 0)
-                mCurrentSpeed = 0; // Stop
-        }
-    }
+		float angularSpeed = 0.0f;
 
-    forwardSpeed = mCurrentSpeed;
+		// Movement controls
+		if (keys[SDL_SCANCODE_W])
+		{
+			mCurrentSpeed += speedIncrement * deltaTime;
+			if (mCurrentSpeed > maxSpeed)
+				mCurrentSpeed = maxSpeed;
+		}
+		else if (keys[SDL_SCANCODE_S])
+		{
+			mCurrentSpeed -= speedIncrement * deltaTime;
+			if (mCurrentSpeed < lowestSpeed)
+				mCurrentSpeed = lowestSpeed;
+		}
+		else
+		{
+			if (mCurrentSpeed > 0)
+			{
+				mCurrentSpeed -= decelerationRate * deltaTime;
+				if (mCurrentSpeed < 0)
+					mCurrentSpeed = 0;
+			}
+			else if (mCurrentSpeed < 0)
+			{
+				mCurrentSpeed += decelerationRate * deltaTime;
+				if (mCurrentSpeed > 0)
+					mCurrentSpeed = 0;
+			}
+		}
 
-    // Turning left/right 
-    if (keys[SDL_SCANCODE_A])
-    {
-        angularSpeed = -Math::Pi;
-    }
-    if (keys[SDL_SCANCODE_D])
-    {
-        angularSpeed = Math::Pi;
-    }
+		if (keys[SDL_SCANCODE_A])
+		{
+			angularSpeed = -Math::Pi;
+		}
+		if (keys[SDL_SCANCODE_D])
+		{
+			angularSpeed = Math::Pi;
+		}
 
-    // Apply movement 
-    mMoveComp->SetForwardSpeed(forwardSpeed);
-    mMoveComp->SetAngularSpeed(angularSpeed); //Rene && Justin && Anand
+		mMoveComp->SetForwardSpeed(mCurrentSpeed);
+		mMoveComp->SetAngularSpeed(angularSpeed);
 
-    // Camera distance adjustment 
-    if (!Math::NearZero(forwardSpeed))
-    {
-        mCameraComp->SetHorzDist(400.0f);
-    }
-    else
-    {
-        mCameraComp->SetHorzDist(350.0f);
-    }
+		// Adjust camera based on movement
+		if (!Math::NearZero(mCurrentSpeed))
+		{
+			mCameraComp->SetHorzDist(400.0f);
+		}
+		else
+		{
+			mCameraComp->SetHorzDist(350.0f);
+		}
+	}
+
+	// Always check collisions (even when stunned)
+	collisionDetect();
 }
 
 void CarActor::SetVisible(bool visible)

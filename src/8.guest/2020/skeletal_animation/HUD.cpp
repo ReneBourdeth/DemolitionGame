@@ -45,6 +45,7 @@ void HUD::Update(float deltaTime)
 {
     UIScreen::Update(deltaTime);
     UpdateSpeedometer(deltaTime);
+    UpdateHealthBar(deltaTime);
 }
 
 void HUD::UpdateSpeedometer(float deltaTime)
@@ -53,7 +54,7 @@ void HUD::UpdateSpeedometer(float deltaTime)
     if (mCar)
     {
         //get raw speed from CarActor (-2500 to 3000)
-        float rawSpeed = mCar->GetCurrentSpeed();
+        float rawSpeed = mCar->GetCurrentSpeed(); //Just merged, leaving a comment to push -- Carsen Mendoza
 
         //scale to reasonable display speed (0-100)
         float displaySpeed = fabsf(rawSpeed) * (100.0f / 3000.0f);

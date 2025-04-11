@@ -129,6 +129,12 @@ void Game::RemoveFloor(FloorActor* plane)
 	mFloors.erase(iter);
 }
 
+void Game::removeCPU(CPUActor* cpu)
+{
+	auto iter = std::find(mCpuActors.begin(), mCpuActors.end(), cpu);
+	mCpuActors.erase(iter);
+}
+
 void Game::ProcessInput()
 {
 	SDL_Event event;
@@ -321,6 +327,19 @@ void Game::UpdateGame()
 	//dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
 	//dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
 
+	//for each (CPUActor* cpu in mCpuActors) //Carsen Mendoza 4/9/25 --- used to see box boundaries.
+	//{
+	//	NewSphere->SetPosition(cpu->getHitBox()->GetObjectBox().mMin);
+	//	NewSphere->SetScale(5.0f);
+	//	MeshComponent* mc = new MeshComponent(NewSphere);
+	//	mc->SetMesh(GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+
+	//	NewSphere2->SetPosition(cpu->getHitBox()->GetObjectBox().mMax);
+	//	NewSphere2->SetScale(5.0f);
+	//	mc = new MeshComponent(NewSphere2);
+	//	mc->SetMesh(GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	//}
+
 }
 
 void Game::GenerateOutput()
@@ -341,7 +360,7 @@ void Game::LoadData()
 	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this);
-	a->SetPosition(Vector3(65000.0f, 65000.0f, -500));
+	a->SetPosition(Vector3(80000.0f, 80000.0f, -500));
 
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));
@@ -383,20 +402,16 @@ void Game::LoadData()
 	SDL_GetRelativeMouseState(nullptr, nullptr);
 
 	CPUActor* cpu1 = new CPUActor(this);
-	cpu1->SetPosition(Vector3(14500.0f, -5500, 250)); //Anand
-	AddActor(cpu1);
+	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
 
 	CPUActor* cpu2 = new CPUActor(this);
-	cpu2->SetPosition(Vector3(35000.0f, -5500, 250)); //Anand
-	AddActor(cpu2);
+	cpu2->SetPosition(Vector3(-10000.0f, -15000, 0)); //Anand
 
 	CPUActor* cpu3 = new CPUActor(this);
-	cpu3->SetPosition(Vector3(0.0f, -5500, 250)); //Anand
-	AddActor(cpu3);
+	cpu3->SetPosition(Vector3(0.0f, -14000, 0)); //Anand
 
 	CPUActor* cpu4 = new CPUActor(this);
-	cpu4->SetPosition(Vector3(1500.0f, -5500, 250)); //Anand
-	AddActor(cpu4);
+	cpu4->SetPosition(Vector3(-1500.0f, -5500, 0)); //Anand
 
 }
 
