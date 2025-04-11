@@ -12,9 +12,9 @@
 
 CarCamera::CarCamera(Actor* owner) //Rene && Justin && Anand
 	:CameraComponent(owner)
-	, mHorzDist(450.0f)
-	, mVertDist(250.0f)
-	, mTargetDist(100.0f)
+	, mHorzDist(650.0f)
+	, mVertDist(450.0f)
+	, mTargetDist(400.0f)
 	, mSpringConstant(64.0f)
 {
 }

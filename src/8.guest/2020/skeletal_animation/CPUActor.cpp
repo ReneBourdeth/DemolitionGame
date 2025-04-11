@@ -21,11 +21,11 @@ CPUActor::CPUActor(Game* game)
 {
     Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
     SetRotationOffset(q);
-    SetScale(70.0f);
+    SetScale(140.0f);
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
-    HP = 2;
+    HP = 200;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
 }
@@ -49,6 +49,18 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CPUActor::UpdateActor(float deltaTime)
 {
     AssimpActor::UpdateActor(deltaTime);
+    //============== Collision stuff --- Carsen & Mya ===========================\\
+	// Create and update the AABB for the FPSActor (camera)
+    // Get current actor center position
+    Vector3 actorPosition = GetPosition();
+    Vector3 sizeOfBox = Vector3(250, 250, 300);
+    // Calculate AABB min/max based on center and extents
+    Vector3 min = actorPosition - sizeOfBox;
+    Vector3 max = actorPosition + sizeOfBox;
+
+    // Create and set AABB
+    AABB actorBox(min, max);
+    mHitBox->SetObjectBox(actorBox);
 
     // Update decision timer and decide new target if needed
     mDecisionTimer += deltaTime;
@@ -80,7 +92,7 @@ void CPUActor::UpdateActor(float deltaTime)
 
     //==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
     Vector3 playerPos = GetPosition();
-    const float maxDistance = 30000.0f;
+    const float maxDistance = 35000.0f;
     Vector3 PLPos = Vector3(0, 0, 0);
     static Vector3 lastValidPosition = GetPosition();
     // Boundary Check: Allow smooth sliding along the max distance
@@ -105,19 +117,6 @@ void CPUActor::UpdateActor(float deltaTime)
 
 void CPUActor::collisionDetect()
 {
-    //============== Collision stuff --- Carsen & Mya ===========================\\
-	// Create and update the AABB for the FPSActor (camera)
-    // Get current actor center position
-    Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(200, 200, 200);
-    // Calculate AABB min/max based on center and extents
-    Vector3 min = actorPosition - sizeOfBox;
-    Vector3 max = actorPosition + sizeOfBox;
-
-    // Create and set AABB
-    AABB actorBox(min, max);
-    mHitBox->SetObjectBox(actorBox);
-
     //CarActor handles collisions with CPUs and player. CPUS need to collide with each other.
     //Copy and pasted this from CarActor to let CPU's bump each other.
     for each (CPUActor * cpu in GetGame()->GetCPUS())
@@ -152,9 +151,6 @@ void CPUActor::collisionDetect()
 //Anand & Carson, reworked by Carsen.
 void CPUActor::ActorInput(const uint8_t* keys)
 {
-    ////UpdateActor(keys);
-    //DecideNewTarget();
-    //UpdateMovement();
     //Like in car actor, we want the CPU to be able to take knockback --Carsen & Mya
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
     mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
@@ -193,7 +189,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
                 angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
             }
 
-            // Force turning and slow down when turning.
+            // Force turning and slow down a little when turning.
             mMoveComp->SetAngularSpeed(angularSpeed);
             mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
             return; //Skip rest of logic, just turn away this frame
@@ -212,10 +208,10 @@ void CPUActor::ActorInput(const uint8_t* keys)
         switch (currentBehavior) //Carsen Mendoza
         {
         case CPUBehavior::Chase:
-            mForwardSpeed = 2750.0f; //I think they should drive faster when they're chasing!
+            mForwardSpeed = 6500.0f; //Drive faster when they chase so they can come kill you.
             break;
         case CPUBehavior::Flee:
-            mForwardSpeed = 2000.0f;
+            mForwardSpeed = 4750.0f;
             break;
         default:
             mForwardSpeed = 0.0f;
@@ -262,7 +258,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
     if (HP < 1)
     {
         BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 500));
-        if (mDeathFrames == 40)
+        if (mDeathFrames == 16)
         {
             BlowUp->Kaboom();
         }
@@ -305,10 +301,13 @@ void CPUActor::DecideNewTarget()
 
     if (facingDot > 0.5f)
     {
-        //Player is generally looking toward CPU => FLEE!!
-        Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
-        SetTargetPosition(fleeTarget);
-        currentBehavior = CPUBehavior::Flee;
+        if (fabs(playerCar->GetCurrentSpeed()) < fabs(mCurrentSpeed)) //commit to ramming if speed is higher. Why change when about to get a hit? -- Carsen Mendoza
+        {
+            //Player is generally looking toward CPU => FLEE!!
+            Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
+            SetTargetPosition(fleeTarget);
+            currentBehavior = CPUBehavior::Flee;
+        }
     }
     else
     {

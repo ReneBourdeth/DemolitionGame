@@ -20,7 +20,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mSpeedIncrementTimer(0.0f)
 {
 	//SetPosition(Vector3(3000, 3000, 0));
-	SetScale(70.0);
+	SetScale(140.0);
 	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
 	SetRotationOffset(q);
 
@@ -34,6 +34,8 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mHitBox->SetShouldRotate(true);
 	mGame = game;
 	HP = 500;
+	/*NewSphere = new Actor(game);
+	NewSphere2 = new Actor(game);*/
 }
 
 void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -78,7 +80,7 @@ void CarActor::UpdateActor(float deltaTime)
 		collisionCooldown -= deltaTime;
 	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
 	Vector3 playerPos = GetPosition();
-	const float maxDistance = 30000.0f;
+	const float maxDistance = 35000.0f;
 	Vector3 PLPos = Vector3(0, 0, 0);
 	static Vector3 lastValidPosition = GetPosition();
 	// Boundary Check: Allow smooth sliding along the max distance
@@ -103,7 +105,7 @@ void CarActor::collisionDetect()
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
 	// Get current actor center position
 	Vector3 actorPosition = GetPosition();
-	Vector3 sizeOfBox = Vector3(200, 200, 200);
+	Vector3 sizeOfBox = Vector3(250, 250, 300);
 	// Calculate AABB min/max based on center and extents
 	Vector3 min = actorPosition - sizeOfBox;
 	Vector3 max = actorPosition + sizeOfBox;
