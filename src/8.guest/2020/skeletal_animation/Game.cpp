@@ -405,7 +405,7 @@ void Game::LoadData()
 	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
 
 	CPUActor* cpu2 = new CPUActor(this);
-	cpu2->SetPosition(Vector3(24000.0f, -15000, 0)); //Anand
+	cpu2->SetPosition(Vector3(-10000.0f, -15000, 0)); //Anand
 
 	CPUActor* cpu3 = new CPUActor(this);
 	cpu3->SetPosition(Vector3(0.0f, -14000, 0)); //Anand

@@ -94,7 +94,7 @@ void CarActor::collisionDetect()
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
 	// Get current actor center position
 	Vector3 actorPosition = GetPosition();
-	Vector3 sizeOfBox = Vector3(200, 200, 200);
+	Vector3 sizeOfBox = Vector3(150, 150, 150);
 	// Calculate AABB min/max based on center and extents
 	Vector3 min = actorPosition - sizeOfBox;
 	Vector3 max = actorPosition + sizeOfBox;

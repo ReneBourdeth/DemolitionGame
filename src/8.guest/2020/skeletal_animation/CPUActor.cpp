@@ -110,7 +110,7 @@ void CPUActor::collisionDetect()
 	// Create and update the AABB for the FPSActor (camera)
     // Get current actor center position
     Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(200, 200, 200);
+    Vector3 sizeOfBox = Vector3(150, 150, 150);
     // Calculate AABB min/max based on center and extents
     Vector3 min = actorPosition - sizeOfBox;
     Vector3 max = actorPosition + sizeOfBox;
@@ -168,7 +168,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
         //========= Boundary Avoidance Logic --- Carsen =============
         const float boundaryRadius = 28000.0f;
-        const float boundaryBuffer = 3500.0f; //How early we start avoiding
+        const float boundaryBuffer = 5500.0f; //How early we start avoiding
         Vector3 pos = GetPosition();
         Vector3 fromCenter = pos - Vector3(0, 0, 0);
         float distFromCenter = fromCenter.Length();
@@ -185,7 +185,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
             float angle = Math::Acos(dot);
 
             float angularSpeed = 0.0f;
-            const float maxTurnSpeed = Math::Pi * 0.25f;
+            const float maxTurnSpeed = Math::Pi * 0.50f;
 
             if (angle > 0.05f)
             {
@@ -213,10 +213,10 @@ void CPUActor::ActorInput(const uint8_t* keys)
         switch (currentBehavior) //Carsen Mendoza
         {
         case CPUBehavior::Chase:
-            mForwardSpeed = 2750.0f; //I think they should drive faster when they're chasing!
+            mForwardSpeed = 8500.0f; //I think they should drive faster when they're chasing! They should WANT to get you so bad!!
             break;
         case CPUBehavior::Flee:
-            mForwardSpeed = 2000.0f;
+            mForwardSpeed = 4250.0f;
             break;
         default:
             mForwardSpeed = 0.0f;
