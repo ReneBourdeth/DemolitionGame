@@ -88,28 +88,34 @@ void HUD::UpdateHealthBar(float deltaTime)
         int hp = mCar->GetHP();
         Renderer* r = mGame->GetRenderer();
 
-        const char* healthTexturePath;
-        if (hp <= 0) {
+        const char* healthTexturePath; //Mya
+        if (hp <= 0) 
+        {
             healthTexturePath = "Assets/0HealthBar.png";
             mHealthState = 0;
         }
-        else if (hp <= 100) {
+        else if (hp <= 100) 
+        {
             healthTexturePath = "Assets/1HealthBar.png";
             mHealthState = 1;
         }
-        else if (hp <= 200) {
+        else if (hp <= 200) 
+        {
             healthTexturePath = "Assets/2HealthBar.png";
             mHealthState = 2;
         }
-        else if (hp <= 300) {
+        else if (hp <= 300) 
+        {
             healthTexturePath = "Assets/3HealthBar.png";
             mHealthState = 3;
         }
-        else if (hp <= 400) {
+        else if (hp <= 400) 
+        {
             healthTexturePath = "Assets/4HealthBar.png";
             mHealthState = 4;
         }
-        else {
+        else 
+        {
             healthTexturePath = "Assets/5HealthBar.png";
             mHealthState = 5;
         }
@@ -145,21 +151,6 @@ void HUD::Draw(Shader* shader)
             delete speedTexture;
         }
     }
-
-    //if (mFont)
-    //{
-    //    //render the speed text (white color, 32-point size)
-    //    Texture* speedTexture = mFont->RenderText(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 32);
-    //    if (speedTexture)
-    //    {
-    //        //draw the texture
-    //        DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
-
-    //        //clean up the texture after rendering
-    //        speedTexture->Unload();
-    //        delete speedTexture;
-    //    }
-    //}
 }
 
 
