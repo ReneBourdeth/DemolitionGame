@@ -54,7 +54,7 @@ void KaboomEffect::UpdateActor(float deltaTime)
 			if (currentMesh != nullptr)
 			{
 				mc->SetMesh(currentMesh);
-				frameDelay = 0.125f;
+				frameDelay = 0.05f;
 			}
 			else
 			{

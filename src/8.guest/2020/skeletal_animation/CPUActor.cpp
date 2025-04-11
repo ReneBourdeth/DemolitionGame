@@ -61,14 +61,15 @@ void CPUActor::UpdateActor(float deltaTime)
     if (stunned)
     {
         //while stunned, brake. 
-        if (mCurrentSpeed > 0.0f)
+        if (mCurrentSpeed > 0)
         {
-            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 5 * deltaTime);
+            mCurrentSpeed -= 50;
         }
-        else if (mCurrentSpeed < 0.0f)
+        if (mCurrentSpeed < 0)
         {
-            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 5 * deltaTime);
+            mCurrentSpeed += 50;
         }
+
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
@@ -260,7 +261,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
     collisionDetect(); //Carsen & Mya
     if (HP < 1)
     {
-        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 100));
+        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 500));
         if (mDeathFrames == 40)
         {
             BlowUp->Kaboom();

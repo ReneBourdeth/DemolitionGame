@@ -57,6 +57,15 @@ void CarActor::UpdateActor(float deltaTime)
 
 	if (stunned)
 	{
+		if (mCurrentSpeed > 0)
+		{
+			mCurrentSpeed -= 100;
+		}
+		if (mCurrentSpeed < 0)
+		{
+			mCurrentSpeed += 100;
+		}
+
 		stunTimer -= deltaTime;
 		if (stunTimer <= 0.0f)
 		{
