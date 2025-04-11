@@ -134,7 +134,12 @@ void Renderer::Draw()
 	// Draw mesh components
 	// Enable depth buffering/disable alpha blend
 	glEnable(GL_DEPTH_TEST);
-	glDisable(GL_BLEND);
+	// Enable alpha blending on the color buffer
+	glEnable(GL_BLEND);
+	glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
+	glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ZERO);
+
+	//glDisable(GL_BLEND);
 	// Set the mesh shader active
 	mMeshShader->SetActive();
 	// Update view-projection matrix

@@ -34,6 +34,9 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mHitBox->SetShouldRotate(true);
 	mGame = game;
 	HP = 500;
+	NewSphere = new Actor(game);
+	NewSphere2 = new Actor(game);
+
 }
 
 void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -57,6 +60,16 @@ void CarActor::UpdateActor(float deltaTime)
 
 	if (stunned)
 	{
+		//while stunned, brake. 
+		if (mCurrentSpeed > 0.0f)
+		{
+			mCurrentSpeed -= 100;
+		}
+		else if (mCurrentSpeed < 0.0f)
+		{
+			mCurrentSpeed += 100;
+		}
+
 		stunTimer -= deltaTime;
 		if (stunTimer <= 0.0f)
 		{
@@ -67,7 +80,7 @@ void CarActor::UpdateActor(float deltaTime)
 
 	if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
 		collisionCooldown -= deltaTime;
-	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdwa
 	Vector3 playerPos = GetPosition();
 	const float maxDistance = 30000.0f;
 	Vector3 PLPos = Vector3(0, 0, 0);
@@ -94,7 +107,7 @@ void CarActor::collisionDetect()
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
 	// Get current actor center position
 	Vector3 actorPosition = GetPosition();
-	Vector3 sizeOfBox = Vector3(150, 150, 150);
+	Vector3 sizeOfBox = Vector3(20, 20, 50);
 	// Calculate AABB min/max based on center and extents
 	Vector3 min = actorPosition - sizeOfBox;
 	Vector3 max = actorPosition + sizeOfBox;
@@ -103,15 +116,15 @@ void CarActor::collisionDetect()
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-	//NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
-	//NewSphere->SetScale(5.0f);
-	//MeshComponent* mc = new MeshComponent(NewSphere);
-	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
+	NewSphere->SetScale(5.0f);
+	MeshComponent* mc = new MeshComponent(NewSphere);
+	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
 
-	//NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
-	//NewSphere2->SetScale(5.0f);
-	//mc = new MeshComponent(NewSphere2);
-	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
+	NewSphere2->SetScale(5.0f);
+	mc = new MeshComponent(NewSphere2);
+	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
 
 	for each (CPUActor * cpu in mGame->GetCPUS())
 	{
@@ -152,10 +165,10 @@ void CarActor::ActorInput(const uint8_t* keys)
 	if (!stunned) //Carsen & Mya
 	{
 		// Speed parameters
-		const float maxSpeed = 5000.0f;
+		const float maxSpeed = 5500.0f;
 		const float lowestSpeed = -2500.0f;
-		const float speedIncrement = 10.0f;
-		const float decelerationRate = 5.0f;
+		const float speedIncrement = 2.0f;
+		const float decelerationRate = 2.0f;
 
 		float angularSpeed = 0.0f;
 

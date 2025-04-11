@@ -52,6 +52,20 @@ void CPUActor::UpdateActor(float deltaTime)
 {
     AssimpActor::UpdateActor(deltaTime);
 
+    //============== Collision stuff --- Carsen & Mya ===========================\\
+	// Create and update the AABB for the FPSActor (camera)
+    // Get current actor center position
+    Vector3 actorPosition = GetPosition();
+    Vector3 sizeOfBox = Vector3(150, 150, 150);
+    // Calculate AABB min/max based on center and extents
+    Vector3 min = actorPosition - sizeOfBox;
+    Vector3 max = actorPosition + sizeOfBox;
+
+    // Create and set AABB
+    AABB actorBox(min, max);
+    mHitBox->SetObjectBox(actorBox);
+
+
     // Update decision timer and decide new target if needed
     mDecisionTimer += deltaTime;
     if (mDecisionTimer >= mMaxDecisionTime || !mHasTarget)
@@ -65,11 +79,11 @@ void CPUActor::UpdateActor(float deltaTime)
         //while stunned, brake. 
         if (mCurrentSpeed > 0.0f)
         {
-            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 5 * deltaTime);
+            mCurrentSpeed -= 50;
         }
         else if (mCurrentSpeed < 0.0f)
         {
-            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 5 * deltaTime);
+            mCurrentSpeed += 50;
         }
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
@@ -98,7 +112,6 @@ void CPUActor::UpdateActor(float deltaTime)
     // Update Position
     SetPosition(playerPos);
 
-
     if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
         collisionCooldown -= deltaTime;
 
@@ -106,19 +119,6 @@ void CPUActor::UpdateActor(float deltaTime)
 
 void CPUActor::collisionDetect()
 {
-    //============== Collision stuff --- Carsen & Mya ===========================\\
-	// Create and update the AABB for the FPSActor (camera)
-    // Get current actor center position
-    Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(150, 150, 150);
-    // Calculate AABB min/max based on center and extents
-    Vector3 min = actorPosition - sizeOfBox;
-    Vector3 max = actorPosition + sizeOfBox;
-
-    // Create and set AABB
-    AABB actorBox(min, max);
-    mHitBox->SetObjectBox(actorBox);
-
     //CarActor handles collisions with CPUs and player. CPUS need to collide with each other.
     //Copy and pasted this from CarActor to let CPU's bump each other.
     for each (CPUActor * cpu in GetGame()->GetCPUS())
@@ -258,7 +258,6 @@ void CPUActor::ActorInput(const uint8_t* keys)
         }
         mCurrentSpeed = mForwardSpeed;
     }
-
     collisionDetect(); //Carsen & Mya
     if (HP < 1)
     {
