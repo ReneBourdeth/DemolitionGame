@@ -25,7 +25,7 @@ CPUActor::CPUActor(Game* game)
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
-    HP = 2;
+    HP = 200;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
 }
@@ -41,7 +41,9 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
     stunTimer = 1.5f; //stun duration in seconds
 
     //Apply knockback even if stunned
-    mCurrentSpeed += impactSpeed;
+    mCurrentSpeed += impactSpeed; //There is no way to give it a strafe speed; so you better pray the car is
+                                  //looking in the same way as you or else it'll ZOOM to the
+                                  //left or right of you. Nothing I can do right now.
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
