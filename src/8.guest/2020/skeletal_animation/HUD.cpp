@@ -87,47 +87,49 @@ void HUD::UpdateHealthBar(float deltaTime)
         int hp = mCar->GetHP();
         Renderer* r = mGame->GetRenderer();
 
-        const char* texturePath;
-
-        if (hp <= 0) 
-        {
-            texturePath = "Assets/0HealthBar.png";
+        const char* healthTexturePath;
+        if (hp <= 0) {
+            healthTexturePath = "Assets/0HealthBar.png";
+            mHealthState = 0;
+        }
+        else if (hp <= 100) {
+            healthTexturePath = "Assets/1HealthBar.png";
+            mHealthState = 1;
+        }
+        else if (hp <= 200) {
+            healthTexturePath = "Assets/2HealthBar.png";
+            mHealthState = 2;
+        }
+        else if (hp <= 300) {
+            healthTexturePath = "Assets/3HealthBar.png";
+            mHealthState = 3;
+        }
+        else if (hp <= 400) {
+            healthTexturePath = "Assets/4HealthBar.png";
+            mHealthState = 4;
+        }
+        else {
+            healthTexturePath = "Assets/5HealthBar.png";
+            mHealthState = 5;
         }
 
-        else if (hp <= 100) 
+        //Mya: load the appropriate texture if it's not already loaded
+        if (mCurrentHealthTexturePath != healthTexturePath)
         {
-            texturePath = "Assets/1HealthBar.png";
+            mHealthBar = r->GetTexture(healthTexturePath);
+            mCurrentHealthTexturePath = healthTexturePath;
         }
-
-        else if (hp <= 200) 
-        {
-            texturePath = "Assets/2HealthBar.png";
-        }
-
-        else if (hp <= 300) 
-        {
-            texturePath = "Assets/3HealthBar.png";
-        }
-
-        else if (hp <= 400) 
-        {
-            texturePath = "Assets/4HealthBar.png";
-        }
-
-        else 
-        {
-            texturePath = "Assets/5HealthBar.png";
-        }
-
-        mHealthBar = r->GetTexture(texturePath);
     }
 }
 
 void HUD::Draw(Shader* shader)
 {
+    //Mya: draw the health bar with the appropriate texture
     if (mHealthBar)
     {
-        DrawTexture(shader, mHealthBar, Vector2(-300.0f, -350.0f));
+        Vector2 healthBarPos(-300.0f, -350.0f);
+
+        DrawTexture(shader, mHealthBar, healthBarPos);
     }
 
     if (mFont)

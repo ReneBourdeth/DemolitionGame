@@ -39,6 +39,10 @@ protected:
     std::string mSpeedText; 
     Vector2 mSpeedTextPos;   
     CarActor* mCar = nullptr;
+
+    //Mya: healthbar data
+    int mHealthState;  
+    std::string mCurrentHealthTexturePath; 
 };
 
 
