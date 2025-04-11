@@ -45,6 +45,7 @@ void HUD::Update(float deltaTime)
 {
     UIScreen::Update(deltaTime);
     UpdateSpeedometer(deltaTime);
+    UpdateHealthBar(deltaTime);
 }
 
 void HUD::UpdateSpeedometer(float deltaTime)
@@ -93,27 +94,22 @@ void HUD::UpdateHealthBar(float deltaTime)
         {
             texturePath = "Assets/0HealthBar.png";
         }
-
-        else if (hp <= 100) 
+        else if (hp <= 100)
         {
             texturePath = "Assets/1HealthBar.png";
         }
-
         else if (hp <= 200) 
         {
             texturePath = "Assets/2HealthBar.png";
         }
-
         else if (hp <= 300) 
         {
             texturePath = "Assets/3HealthBar.png";
         }
-
         else if (hp <= 400) 
         {
             texturePath = "Assets/4HealthBar.png";
         }
-
         else 
         {
             texturePath = "Assets/5HealthBar.png";

@@ -16,6 +16,7 @@
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
 #include "CarCamera.h"
+#include "KaboomEffect.h"
 
 
 class Game
@@ -70,10 +71,12 @@ public:
 
 	//I'm going to use these for scanning all objects that have a hitBox to do collisions
 	//and damage.
-	void AddHitBox(class BoxComponent* hitBox) { mHitBoxes.push_back(hitBox); } //Carsen Mendoza
-	std::vector<BoxComponent*> GetHitBoxes() { return mHitBoxes; } //Carsen Mendoza
+	void addCPU(class CPUActor* cpu) { mCpuActors.push_back(cpu); } //Carsen Mendoza
+	void removeCPU(class CPUActor* cpu);
+	std::vector<class CPUActor*> GetCPUS() { return mCpuActors; } //Carsen Mendoza
 
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
+
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
@@ -103,9 +106,6 @@ private:
 	class AudioSystem* mAudioSystem;
 	class PhysWorld* mPhysWorld;
 	class HUD* mHUD;
-
-	//I did NOT want to figure out PhysWorld. -- Carsen Mendoza
-	std::vector<class BoxComponent*> mHitBoxes;
 	
 	GameState mGameState;
 	// Track if we're updating actors right now
@@ -114,10 +114,15 @@ private:
 	// Game-specific code
 	std::vector<class PlaneActor*> mPlanes;
 	std::vector<class FloorActor*> mFloors;
+	//need a vector for CPUActors
+	std::vector<class CPUActor*> mCpuActors;
 	class SpriteComponent* mCrosshair;
 	SoundEvent mMusicEvent;
 
 	// Skybox pointer
 	class SkyBox* mySkyBox;
 	class CameraActor* mCameraActor;
+
+	Actor* NewSphere = new Actor(this);
+	Actor* NewSphere2 = new Actor(this);
 };

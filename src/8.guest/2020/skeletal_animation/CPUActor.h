@@ -2,31 +2,72 @@
 ================================================
 CPUActor which inherits from CarActor
 
-Implemented by Anand-Ochir Amartuvshin
+Implemented by Anand-Ochir Amartuvshin and Carson Smith
 ================================================
 */
 #pragma once
+#include "AssimpActor.h"
 #include "CarActor.h"
 #include "CarCamera.h"
+#include "BoxComponent.h"
+#include "KaboomEffect.h"
 
-class CPUActor : public CarActor
+
+enum class CPUBehavior
+{
+    Idle,
+    Chase,
+    Flee
+};
+
+// Anand & Carson
+class CPUActor : public AssimpActor
 {
 public:
     CPUActor(class Game* game);
-
+    ~CPUActor() = default;
     virtual void UpdateActor(float deltaTime) override;
     void SetTargetPosition(const Vector3& target);
+    void ActorInput(const uint8_t* keys) override;
+    void applyImpact(float impactSpeed);
+
+    int getSpeed() { return mCurrentSpeed; }
+
+    class MoveComponent* mMoveComp;
+    BoxComponent* getHitBox() { return mHitBox; }
 
 private:
+    void collisionDetect();
+    int HP;
+    BoxComponent* mHitBox;
+
+    CPUBehavior currentBehavior = CPUBehavior::Idle;
     Vector3 mTargetPosition;
     float mDecisionTimer;
     float mMaxDecisionTime;
     bool mHasTarget;
 
-    // Detection radius for finding targets
-    static constexpr float DETECTION_RADIUS = 10.0f;
+    float deltaTime;
+    float mCurrentSpeed;
+    float mSpeedIncrementTimer;
+    float mForwardSpeed = 0.0f;
+    float mTimeSinceLastIncrease = 0.0f;
+    //class CarCamera* mCameraComp;
+    class MeshComponent* mMeshComp;
+
+    //Detection radius for finding targets -- Carson & ANAND
+    static constexpr float DETECTION_RADIUS = 2500.0f; //Carsen changed it from 10 -> 2500
 
     //Helper functions for bot's decision
-    void UpdateMovement(float deltaTime);
-    void DecideNewTarget();
+    void DecideNewTarget(); //Carson and Anand --> Reworked by Carsen
+
+    //For crashouts.
+    bool stunned = false; //Carsen & Mya
+    float stunTimer = 0.0f; //duration left for being stunned
+    float collisionCooldown = 0.0f; //bots get stuck. This stops collisions from happening so often.
+
+    //for dying.
+    class KaboomEffect* BlowUp;
+    int mDeathFrames = 50;
+    bool mIsDying = false; //is enemy dying?
 };

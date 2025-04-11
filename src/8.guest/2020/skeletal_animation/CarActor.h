@@ -11,6 +11,9 @@
 #include "AssimpActor.h"
 #include "BoxComponent.h"
 #include "Game.h"
+#include "CPUActor.h"
+
+
 
 class CarActor : public AssimpActor //Renee
 {
@@ -19,16 +22,24 @@ public:
 
 	void ActorInput(const uint8_t* keys) override;
 	void UpdateActor(float deltaTime) override;
+	void applyImpact(float impactSpeed); //Carsen / Mya
+
+	int getSpeed() { return mCurrentSpeed; }
 
 	void SetVisible(bool visible);
+	BoxComponent* getHitBox() { return mHitBox; }
 
-	int GetHP() const { return mHP; }//sameen
+	int GetHP() const { return HP; }//sameen
 	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
+	CarCamera* getCamera() const { return mCameraComp; }
 
 	class MoveComponent* mMoveComp;
 
 private:
+	void collisionDetect();
+	int HP;
 	float deltaTime;
+	float mAccelTimer = 0.0f;
 	float mCurrentSpeed;
 	float mSpeedIncrementTimer;
 	float mForwardSpeed = 0.0f;
@@ -42,5 +53,9 @@ private:
 	//unless that object is inanimate. 
 	BoxComponent* mHitBox;
 	Game* mGame;
-	int mHP;
+
+	//For crashouts.
+	bool stunned = false; //Carsen & Mya
+	float stunTimer = 0.0f; //duration left for being stunned
+	float collisionCooldown = 0.0f; //This stops collisions from happening multiple times a frame. 
 };

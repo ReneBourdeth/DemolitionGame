@@ -1,7 +1,7 @@
 /*
 ================================================
 Implementation of CPUActor
-Implemented by Anand-Ochir Amartuvshin
+Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 ================================================
 */
 #include "CPUActor.h"
@@ -9,21 +9,46 @@ Implemented by Anand-Ochir Amartuvshin
 #include "Game.h"
 #include "Math.h"
 #include <cstdlib>
+#include <iostream>
 
+// Anand & Carson
 CPUActor::CPUActor(Game* game)
-    : CarActor(game),
+    : AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
     mTargetPosition(Vector3::Zero),
     mDecisionTimer(0.0f),
     mMaxDecisionTime(1.5f),
     mHasTarget(false)
 {
+    Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
+    SetRotationOffset(q);
     SetScale(70.0f);
     mMoveComp = new MoveComponent(this);
+    mHitBox = new BoxComponent(this);
+    mHitBox->SetShouldRotate(true);
+    HP = 2;
+    game->addCPU(this);
+    BlowUp = new KaboomEffect(game);
 }
 
+void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
+{
+    int damage = int(impactSpeed * 0.25f);
+    HP -= damage * 0.05; //further decrease the damage.
+    //if speed = 2000, 25% = 500. 5% of 500 = 25
+
+    //Stun the car for a short period
+    stunned = true;
+    stunTimer = 1.5f; //stun duration in seconds
+
+    //Apply knockback even if stunned
+    mCurrentSpeed += impactSpeed;
+    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+}
+
+// Anand & Carson
 void CPUActor::UpdateActor(float deltaTime)
 {
-    CarActor::UpdateActor(deltaTime);
+    AssimpActor::UpdateActor(deltaTime);
 
     // Update decision timer and decide new target if needed
     mDecisionTimer += deltaTime;
@@ -33,75 +58,261 @@ void CPUActor::UpdateActor(float deltaTime)
         mDecisionTimer = 0.0f; // Reset timer after decision
     }
 
-    // Update movement every frame
-    UpdateMovement(deltaTime);
+    if (stunned)
+    {
+        //while stunned, brake. 
+        if (mCurrentSpeed > 0.0f)
+        {
+            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 5 * deltaTime);
+        }
+        else if (mCurrentSpeed < 0.0f)
+        {
+            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 5 * deltaTime);
+        }
+        stunTimer -= deltaTime;
+        if (stunTimer <= 0.0f)
+        {
+            stunned = false;
+            stunTimer = 0.0f;
+        }
+    }
+
+    //==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+    Vector3 playerPos = GetPosition();
+    const float maxDistance = 30000.0f;
+    Vector3 PLPos = Vector3(0, 0, 0);
+    static Vector3 lastValidPosition = GetPosition();
+    // Boundary Check: Allow smooth sliding along the max distance
+    Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
+    float distance = toCenter.Length();
+
+    if (distance > maxDistance)
+    {
+        //There is no scalar division?? Why not!?
+        Vector3 direction = toCenter / distance; //Normalize to get movement direction
+        playerPos = PLPos + direction * maxDistance; //player to boundary
+    }
+
+    // Update Position
+    SetPosition(playerPos);
+
+
+    if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
+        collisionCooldown -= deltaTime;
+
 }
 
+void CPUActor::collisionDetect()
+{
+    //============== Collision stuff --- Carsen & Mya ===========================\\
+	// Create and update the AABB for the FPSActor (camera)
+    // Get current actor center position
+    Vector3 actorPosition = GetPosition();
+    Vector3 sizeOfBox = Vector3(200, 200, 200);
+    // Calculate AABB min/max based on center and extents
+    Vector3 min = actorPosition - sizeOfBox;
+    Vector3 max = actorPosition + sizeOfBox;
+
+    // Create and set AABB
+    AABB actorBox(min, max);
+    mHitBox->SetObjectBox(actorBox);
+
+    //CarActor handles collisions with CPUs and player. CPUS need to collide with each other.
+    //Copy and pasted this from CarActor to let CPU's bump each other.
+    for each (CPUActor * cpu in GetGame()->GetCPUS())
+    {
+        if (mHitBox != cpu->getHitBox() && (collisionCooldown <= 0.0f))
+        {
+            if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox())) //It can't collide with it's own hitbox! THATS CRAZY -- Carsen & Mya
+            {
+                //Get the player speed and the CPU speed to determine who damages / pushes who.
+                float thisSpeed = getSpeed();
+                float otherSpeed = cpu->getSpeed();
+                if (fabs(thisSpeed) > fabs(otherSpeed)) //get absolute values of speeds. Negative direction technically less speed - Carsen
+                {
+                    //Let others figure out if they've been hit.
+                }
+                else if (fabs(otherSpeed) > fabs(thisSpeed))
+                {
+                    //applyImpact.
+                    applyImpact(thisSpeed);
+                }
+                else
+                {
+                    //Equal speed. They'll both applyImpact themselves.
+                    applyImpact(otherSpeed * 0.5f);
+                }
+                collisionCooldown = 0.5f; // Set cooldown to avoid infinite re-hits
+            }
+        }
+    }
+}
+
+//Anand & Carson, reworked by Carsen.
+void CPUActor::ActorInput(const uint8_t* keys)
+{
+    ////UpdateActor(keys);
+    //DecideNewTarget();
+    //UpdateMovement();
+    //Like in car actor, we want the CPU to be able to take knockback --Carsen & Mya
+    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+    mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
+
+    if (!stunned) //Carsen & Mya
+    {
+        // Speed change parameters — similar to player car
+        const float accelRate = 10.0f;       // Acceleration rate
+        const float decelRate = 5.0f;        // Deceleration rate
+
+        //========= Boundary Avoidance Logic --- Carsen =============
+        const float boundaryRadius = 28000.0f;
+        const float boundaryBuffer = 3500.0f; //How early we start avoiding
+        Vector3 pos = GetPosition();
+        Vector3 fromCenter = pos - Vector3(0, 0, 0);
+        float distFromCenter = fromCenter.Length();
+
+        //Check if we're getting too close to the boundary. Bots often get stuck on the edge.
+        if (distFromCenter >= boundaryRadius - boundaryBuffer)
+        {
+            //Compute a turn-away direction by steering toward the center (opposite of 'fromCenter')
+            Vector3 forward = GetForward();
+            Vector3 avoidDir = (-1 * (fromCenter));
+            avoidDir.Normalize();
+
+            float dot = Vector3::Dot(forward, avoidDir);
+            float angle = Math::Acos(dot);
+
+            float angularSpeed = 0.0f;
+            const float maxTurnSpeed = Math::Pi * 0.25f;
+
+            if (angle > 0.05f)
+            {
+                Vector3 cross = Vector3::Cross(forward, avoidDir);
+                float direction = (cross.z > 0 ? 1.0f : -1.0f);
+                angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
+            }
+
+            // Force turning and slow down when turning.
+            mMoveComp->SetAngularSpeed(angularSpeed);
+            mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
+            return; //Skip rest of logic, just turn away this frame
+        }
+
+        Vector3 forward = GetForward(); //Carson & Anand
+        Vector3 toTarget = mTargetPosition - GetPosition(); //Carson & Anand
+        float distanceSq = toTarget.LengthSq(); //Carson & Anand
+        toTarget.Normalize(); //Carson & Anand
+
+        //Angle to target
+        float dot = Vector3::Dot(forward, toTarget); //Carson & Anand
+        float angle = Math::Acos(dot); //Carson & Anand
+
+        // Adjust speed based on behavior -- Carsen Mendoza 
+        switch (currentBehavior) //Carsen Mendoza
+        {
+        case CPUBehavior::Chase:
+            mForwardSpeed = 2750.0f; //I think they should drive faster when they're chasing!
+            break;
+        case CPUBehavior::Flee:
+            mForwardSpeed = 2000.0f;
+            break;
+        default:
+            mForwardSpeed = 0.0f;
+            break;
+        }
+
+        // Gradual acceleration/deceleration
+        if (mCurrentSpeed < mForwardSpeed)
+        {
+            mCurrentSpeed += accelRate * deltaTime;
+            if (mCurrentSpeed > mForwardSpeed)
+                mCurrentSpeed = mForwardSpeed;
+        }
+        else if (mCurrentSpeed > mForwardSpeed)
+        {
+            mCurrentSpeed -= decelRate * deltaTime;
+            if (mCurrentSpeed < mForwardSpeed)
+                mCurrentSpeed = mForwardSpeed;
+        }
+
+        mMoveComp->SetForwardSpeed(mCurrentSpeed);
+
+        //Turning logic
+        float angularSpeed = 0.0f;
+        const float maxTurnSpeed = Math::Pi * 0.25f;
+        if (angle > 0.05f)
+        {
+            Vector3 cross = Vector3::Cross(forward, toTarget);
+            float direction = (cross.z > 0 ? 1.0f : -1.0f);
+            angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
+        }
+        mMoveComp->SetAngularSpeed(angularSpeed);
+
+        //Target reached?
+        if (distanceSq <= 100.0f)
+        {
+            mHasTarget = false;
+            currentBehavior = CPUBehavior::Idle;
+        }
+        mCurrentSpeed = mForwardSpeed;
+    }
+
+    collisionDetect(); //Carsen & Mya
+    if (HP < 1)
+    {
+        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 100));
+        if (mDeathFrames == 40)
+        {
+            BlowUp->Kaboom();
+        }
+        mDeathFrames--;
+        if (mDeathFrames <= 0)
+        {
+            SetState(Actor::EDead);
+            GetGame()->removeCPU(this);
+        }
+    }
+}
+
+// Anand & Carson
 void CPUActor::SetTargetPosition(const Vector3& target)
 {
     mTargetPosition = target;
     mHasTarget = true;
 }
 
-void CPUActor::UpdateMovement(float deltaTime)
+// Anand & Carson, reworked by Carsen.
+void CPUActor::DecideNewTarget()
 {
-    if (!mHasTarget)
+    CarActor* playerCar = GetGame()->GetPlayerCar(); //Anand / Carson
+    Vector3 myPos = GetPosition(); //Anand / Carson
+    Vector3 playerPos = playerCar->GetPosition(); //Anand / Carson
+    Vector3 toCPU = myPos - playerPos; //Carsen
+    float distanceSq = toCPU.Length(); //Carsen
+
+    if (distanceSq > DETECTION_RADIUS * DETECTION_RADIUS) //Carsen Mendoza
     {
-        mMoveComp->SetForwardSpeed(0.0f);
-        mMoveComp->SetAngularSpeed(0.0f);
+        mHasTarget = false;
+        currentBehavior = CPUBehavior::Idle;
         return;
     }
 
-    // Calculate direction to target
-    Vector3 forward = GetForward();
-    Vector3 toTarget = mTargetPosition - GetPosition();
-    float distanceSq = toTarget.LengthSq();
-    toTarget.Normalize();
+    // Normalize direction vectors
+    toCPU.Normalize();
+    Vector3 playerForward = playerCar->GetForward(); //Carson and Anand
+    float facingDot = Vector3::Dot(playerForward, toCPU); //How much the player is facing the CPU
 
-    // Calculate angle between forward direction and target
-    float dot = Vector3::Dot(forward, toTarget);
-    float angle = Math::Acos(dot);
-
-    // Set forward speed for chasing
-    float forwardSpeed = 2800.0f; // Slightly slower than player
-    mMoveComp->SetForwardSpeed(forwardSpeed);
-
-    float angularSpeed = 0.0f;
-    if (!Math::NearZero(angle, 0.01f)) 
+    if (facingDot > 0.5f)
     {
-        Vector3 cross = Vector3::Cross(forward, toTarget);
-        angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
-        mMoveComp->SetAngularSpeed(angularSpeed);
+        //Player is generally looking toward CPU => FLEE!!
+        Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
+        SetTargetPosition(fleeTarget);
+        currentBehavior = CPUBehavior::Flee;
     }
     else
     {
-        mMoveComp->SetAngularSpeed(0.0f);
-    }
-
-    // Check if close enough to target
-    if (distanceSq <= 100.0f) 
-    {
-        mHasTarget = false; 
-    }
-}
-
-void CPUActor::DecideNewTarget()
-{
-    CarActor* playerCar = GetGame()->GetPlayerCar();
-
-    Vector3 myPos = GetPosition();
-    Vector3 playerPos = playerCar->GetPosition();
-    float distanceSq = (myPos - playerPos).LengthSq();
-
-    if (distanceSq < DETECTION_RADIUS * DETECTION_RADIUS)
-    {
-        // Player in range, chase their current position
+        //Player is facing away => CHASE
         SetTargetPosition(playerPos);
-    }
-    else
-    {
-        // Player out of range, stop moving
-        mHasTarget = false;
-        mTargetPosition = myPos; 
+        currentBehavior = CPUBehavior::Chase;
     }
 }
