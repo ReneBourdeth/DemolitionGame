@@ -16,6 +16,7 @@
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
 #include "CarCamera.h"
+#include "KaboomEffect.h"
 
 
 class Game

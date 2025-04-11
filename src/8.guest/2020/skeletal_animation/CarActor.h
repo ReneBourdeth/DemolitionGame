@@ -31,6 +31,7 @@ public:
 
 	int GetHP() const { return HP; }//sameen
 	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
+	CarCamera* getCamera() const { return mCameraComp; }
 
 	class MoveComponent* mMoveComp;
 

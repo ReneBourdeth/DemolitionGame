@@ -27,6 +27,7 @@ CPUActor::CPUActor(Game* game)
     mHitBox->SetShouldRotate(true);
     HP = 2;
     game->addCPU(this);
+    BlowUp = new KaboomEffect(game);
 }
 
 void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -62,11 +63,11 @@ void CPUActor::UpdateActor(float deltaTime)
         //while stunned, brake. 
         if (mCurrentSpeed > 0.0f)
         {
-            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 50);
+            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 5 * deltaTime);
         }
         else if (mCurrentSpeed < 0.0f)
         {
-            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 50);
+            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 5 * deltaTime);
         }
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
@@ -191,7 +192,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
                 angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
             }
 
-            // Force turning, possibly slow down
+            // Force turning and slow down when turning.
             mMoveComp->SetAngularSpeed(angularSpeed);
             mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
             return; //Skip rest of logic, just turn away this frame
@@ -259,9 +260,17 @@ void CPUActor::ActorInput(const uint8_t* keys)
     collisionDetect(); //Carsen & Mya
     if (HP < 1)
     {
-        //if this sucker dies, he dies. -- CARSEN MENDOZA 
-        SetState(Actor::EDead);
-        GetGame()->removeCPU(this);
+        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 100));
+        if (mDeathFrames == 40)
+        {
+            BlowUp->Kaboom();
+        }
+        mDeathFrames--;
+        if (mDeathFrames <= 0)
+        {
+            SetState(Actor::EDead);
+            GetGame()->removeCPU(this);
+        }
     }
 }
 
