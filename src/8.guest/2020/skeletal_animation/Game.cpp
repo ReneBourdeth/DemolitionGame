@@ -409,8 +409,8 @@ void Game::LoadData()
 		CPUActor* cpu = new CPUActor(this);
 
 		// Generate a random position in a specified range
-		float x = -20000.0f + static_cast<float>(rand() % 40000); // Range: [-20000, 20000]
-		float y = -20000.0f + static_cast<float>(rand() % 20000); // Range: [-20000, 0]
+		float x = -20000.0f + static_cast<float>(rand() % 30000); // Range: [-20000, 20000]
+		float y = -20000.0f + static_cast<float>(rand() % 30000); // Range: [-20000, 20000]
 
 		cpu->SetPosition(Vector3(x, y, 0.0f));
 	}
