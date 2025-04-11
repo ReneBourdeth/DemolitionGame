@@ -49,7 +49,7 @@ void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 	stunTimer = 1.5f; //stun duration in seconds
 
 	//Apply knockback even if stunned
-	mCurrentSpeed -= 0.25 * impactSpeed;
+	mCurrentSpeed += impactSpeed;
 	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
@@ -66,6 +66,9 @@ void CarActor::UpdateActor(float deltaTime)
 			stunTimer = 0.0f;
 		}
 	}
+
+	if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
+		collisionCooldown -= deltaTime;
 }
 
 void CarActor::collisionDetect()
@@ -83,30 +86,30 @@ void CarActor::collisionDetect()
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-	NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug
-	NewSphere->SetScale(5.0f);
-	MeshComponent* mc = new MeshComponent(NewSphere);
-	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	//NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
+	//NewSphere->SetScale(5.0f);
+	//MeshComponent* mc = new MeshComponent(NewSphere);
+	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
 
-	NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
-	NewSphere2->SetScale(5.0f);
-	mc = new MeshComponent(NewSphere2);
-	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	//NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
+	//NewSphere2->SetScale(5.0f);
+	//mc = new MeshComponent(NewSphere2);
+	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
 
 	for each (CPUActor * cpu in mGame->GetCPUS())
 	{
-		if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()))
+		if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()) && (collisionCooldown <= 0.0f))
 		{
 			//Get the player speed and the CPU speed to determine who damages / pushes who.
 			float playerSpeed = getSpeed();
 			float cpuSpeed = cpu->getSpeed();
 
-			if (playerSpeed > cpuSpeed)
+			if (fabs(playerSpeed) > fabs(cpuSpeed))
 			{
 				//Player has more speed, transfer some speed or effect to CPU
 				cpu->applyImpact(playerSpeed);
 			}
-			else if (cpuSpeed > playerSpeed)
+			else if (fabs(cpuSpeed) > fabs(playerSpeed))
 			{
 				//CPU has more speed, transfer some speed or effect to player
 				applyImpact(cpuSpeed);
@@ -117,6 +120,7 @@ void CarActor::collisionDetect()
 				applyImpact(cpuSpeed * 0.5f);
 				cpu->applyImpact(playerSpeed * 0.5f);
 			}
+			collisionCooldown = 0.5f;
 		}
 	}
 }

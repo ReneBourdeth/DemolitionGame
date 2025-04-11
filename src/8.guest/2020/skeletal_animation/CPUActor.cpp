@@ -19,6 +19,8 @@ CPUActor::CPUActor(Game* game)
     mMaxDecisionTime(1.5f),
     mHasTarget(false)
 {
+    Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
+    SetRotationOffset(q);
     SetScale(70.0f);
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
@@ -31,14 +33,14 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 {
     int damage = int(impactSpeed * 0.25f);
     HP -= damage * 0.05; //further decrease the damage.
-                        //if speed = 2000, 25% = 500. 5% of 500 = 25
+    //if speed = 2000, 25% = 500. 5% of 500 = 25
 
     //Stun the car for a short period
     stunned = true;
     stunTimer = 1.5f; //stun duration in seconds
 
     //Apply knockback even if stunned
-    mCurrentSpeed -= 0.25*impactSpeed;
+    mCurrentSpeed += impactSpeed;
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
 }
 
@@ -57,6 +59,15 @@ void CPUActor::UpdateActor(float deltaTime)
 
     if (stunned)
     {
+        //while stunned, brake. 
+        if (mCurrentSpeed > 0.0f)
+        {
+            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 50);
+        }
+        else if (mCurrentSpeed < 0.0f)
+        {
+            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 50);
+        }
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
@@ -95,11 +106,11 @@ void CPUActor::collisionDetect()
                 //Get the player speed and the CPU speed to determine who damages / pushes who.
                 float thisSpeed = getSpeed();
                 float otherSpeed = cpu->getSpeed();
-                if (thisSpeed > otherSpeed)
+                if (fabs(thisSpeed) > fabs(otherSpeed)) //get absolute values of speeds. Negative direction technically less speed - Carsen
                 {
                     //Let others figure out if they've been hit.
                 }
-                else if (otherSpeed > thisSpeed)
+                else if (fabs(otherSpeed) > fabs(thisSpeed))
                 {
                     //applyImpact.
                     applyImpact(thisSpeed);
@@ -127,13 +138,6 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
     if (!stunned) //Carsen & Mya
     {
-        //if (!mHasTarget) //Carson & Anand
-        //{
-        //    mMoveComp->SetForwardSpeed(0.0f);
-        //    mMoveComp->SetAngularSpeed(0.0f);
-        //    return;
-        //}
-
         Vector3 forward = GetForward(); //Carson & Anand
         Vector3 toTarget = mTargetPosition - GetPosition(); //Carson & Anand
         float distanceSq = toTarget.LengthSq(); //Carson & Anand
@@ -147,10 +151,10 @@ void CPUActor::ActorInput(const uint8_t* keys)
         switch (currentBehavior) //Carsen Mendoza
         {
         case CPUBehavior::Chase:
-            mForwardSpeed = 2000.0f;
+            mForwardSpeed = 2500.0f; //I think they should drive faster when they're chasing!
             break;
         case CPUBehavior::Flee:
-            mForwardSpeed = 2200.0f; //Maybe drive a little faster when "scared?"
+            mForwardSpeed = 2000.0f;
             break;
         default:
             mForwardSpeed = 0.0f;
@@ -161,10 +165,12 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
         //Turning logic
         float angularSpeed = 0.0f;
-        if (!Math::NearZero(angle, 0.01f))
+        const float maxTurnSpeed = Math::Pi * 0.25f;
+        if (angle > 0.05f)
         {
             Vector3 cross = Vector3::Cross(forward, toTarget);
-            angularSpeed = (cross.z > 0 ? 1.0f : -1.0f) * Math::Pi * 0.5f;
+            float direction = (cross.z > 0 ? 1.0f : -1.0f);
+            angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
         }
         mMoveComp->SetAngularSpeed(angularSpeed);
 
