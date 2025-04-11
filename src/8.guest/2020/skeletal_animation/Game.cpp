@@ -48,7 +48,7 @@ Game::Game()
 	, mGameState(EGameplay)
 	, mUpdatingActors(false)
 {
-
+	srand(static_cast<unsigned int>(time(nullptr)));
 }
 
 bool Game::Initialize()
@@ -359,18 +359,17 @@ void Game::LoadData()
 	//a = new FloorActor(this);
 	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
-	a = new WorldActor(this);
-	a->SetPosition(Vector3(80000.0f, 80000.0f, -500));
+	a = new WorldActor(this); //Caden & Carsen & Carson
+	a->SetPosition(Vector3(80000.0f, 80000.0f, -300));
 
-	a = new TrackActor(this);
-	a->SetPosition(Vector3(0, -5500, -500));
-	AddActor(a);
+	a = new TrackActor(this); //Caden
+	a->SetPosition(Vector3(0, -5500, -300));
 
-	a = new Traficcone(this); //Caden, Carsen, Carson
-	a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
+	//a = new Traficcone(this); //Caden, Carsen, Carson
+	//a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
 
-	a = new Barrarerer(this); //Caden, Carsen, Carson
-	a->SetPosition(Vector3(-2000, 00, -250)); //Caden, Carsen, Carson
+	//a = new Barrarerer(this); //Caden, Carsen, Carson
+	//a->SetPosition(Vector3(-2000, 00, -250)); //Caden, Carsen, Carson
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);
@@ -401,17 +400,20 @@ void Game::LoadData()
 	// Make an initial call to get relative to clear out
 	SDL_GetRelativeMouseState(nullptr, nullptr);
 
-	CPUActor* cpu1 = new CPUActor(this);
-	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
+	int numCPUs = 5 + rand() % 6; // Random number between 5 and 10 ! >:) -- Carsen Mendoza
 
-	CPUActor* cpu2 = new CPUActor(this);
-	cpu2->SetPosition(Vector3(-10000.0f, -15000, 0)); //Anand
+	std::vector<CPUActor*> cpuActors;
 
-	CPUActor* cpu3 = new CPUActor(this);
-	cpu3->SetPosition(Vector3(0.0f, -14000, 0)); //Anand
+	for (int i = 0; i < numCPUs; ++i)
+	{
+		CPUActor* cpu = new CPUActor(this);
 
-	CPUActor* cpu4 = new CPUActor(this);
-	cpu4->SetPosition(Vector3(-1500.0f, -5500, 0)); //Anand
+		// Generate a random position in a specified range
+		float x = -20000.0f + static_cast<float>(rand() % 40000); // Range: [-20000, 20000]
+		float y = -20000.0f + static_cast<float>(rand() % 20000); // Range: [-20000, 0]
+
+		cpu->SetPosition(Vector3(x, y, 0.0f));
+	}
 
 }
 

@@ -17,6 +17,9 @@
 #include "CameraActor.h" //Carsen Mendoza
 #include "CarCamera.h"
 #include "KaboomEffect.h"
+#include <cstdlib>  // For rand()
+#include <ctime>    // For time()
+#include <vector>
 
 
 class Game

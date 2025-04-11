@@ -170,6 +170,10 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CarPhysics.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\KaboomEffect.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\CarActor.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -314,6 +318,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\CarActor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\KaboomEffect.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

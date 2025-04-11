@@ -56,7 +56,7 @@ private:
     class MeshComponent* mMeshComp;
 
     //Detection radius for finding targets -- Carson & ANAND
-    static constexpr float DETECTION_RADIUS = 2500.0f; //Carsen changed it from 10 -> 2500
+    static constexpr float DETECTION_RADIUS = 3500.0f; //Carsen changed it from 10 -> 2500
 
     //Helper functions for bot's decision
     void DecideNewTarget(); //Carson and Anand --> Reworked by Carsen
@@ -68,6 +68,6 @@ private:
 
     //for dying.
     class KaboomEffect* BlowUp;
-    int mDeathFrames = 50;
+    int mDeathFrames = 20;
     bool mIsDying = false; //is enemy dying?
 };
