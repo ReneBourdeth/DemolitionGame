@@ -354,7 +354,7 @@ void Game::LoadData()
 	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this);
-	a->SetPosition(Vector3(65000.0f, 65000.0f, -500));
+	a->SetPosition(Vector3(80000.0f, 80000.0f, -500));
 
 	a = new TrackActor(this);
 	a->SetPosition(Vector3(0, -5500, -500));

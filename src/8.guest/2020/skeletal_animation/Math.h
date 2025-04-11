@@ -317,6 +317,18 @@ public:
 		return Vector3(vec.x * scalar, vec.y * scalar, vec.z * scalar);
 	}
 
+	//scalar divison -- Carsen Mendoza 4/10
+	//used to make a smooth boundary for the player to slide off of.
+	Vector3 operator/(float scalar) const
+	{
+		if (scalar == 0.0f)
+		{
+			// Prevent division by zero (return zero vector or handle appropriately)
+			return Vector3(0.0f, 0.0f, 0.0f);
+		}
+		return Vector3(x / scalar, y / scalar, z / scalar);
+	}
+
 	// Scalar *=
 	Vector3& operator*=(float scalar)
 	{

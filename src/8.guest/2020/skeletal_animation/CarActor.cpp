@@ -19,7 +19,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
-	SetPosition(Vector3(3000, 3000, 0));
+	//SetPosition(Vector3(3000, 3000, 0));
 	SetScale(70.0);
 	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
 	SetRotationOffset(q);
@@ -69,6 +69,25 @@ void CarActor::UpdateActor(float deltaTime)
 
 	if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
 		collisionCooldown -= deltaTime;
+	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+	Vector3 playerPos = GetPosition();
+	const float maxDistance = 30000.0f;
+	Vector3 PLPos = Vector3(0, 0, 0);
+	static Vector3 lastValidPosition = GetPosition();
+	// Boundary Check: Allow smooth sliding along the max distance
+	Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
+	float distance = toCenter.Length();
+
+	if (distance > maxDistance)
+	{
+		//There is no scalar division?? Why not!?
+		Vector3 direction = toCenter / distance; //Normalize to get movement direction
+		playerPos = PLPos + direction * maxDistance; //player to boundary
+	}
+
+	// Update Position
+	SetPosition(playerPos);
+
 }
 
 void CarActor::collisionDetect()

@@ -76,6 +76,26 @@ void CPUActor::UpdateActor(float deltaTime)
         }
     }
 
+    //==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+    Vector3 playerPos = GetPosition();
+    const float maxDistance = 30000.0f;
+    Vector3 PLPos = Vector3(0, 0, 0);
+    static Vector3 lastValidPosition = GetPosition();
+    // Boundary Check: Allow smooth sliding along the max distance
+    Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
+    float distance = toCenter.Length();
+
+    if (distance > maxDistance)
+    {
+        //There is no scalar division?? Why not!?
+        Vector3 direction = toCenter / distance; //Normalize to get movement direction
+        playerPos = PLPos + direction * maxDistance; //player to boundary
+    }
+
+    // Update Position
+    SetPosition(playerPos);
+
+
     if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
         collisionCooldown -= deltaTime;
 }
@@ -126,7 +146,7 @@ void CPUActor::collisionDetect()
     }
 }
 
-// Anand & Carson
+//Anand & Carson, reworked by Carsen.
 void CPUActor::ActorInput(const uint8_t* keys)
 {
     ////UpdateActor(keys);
