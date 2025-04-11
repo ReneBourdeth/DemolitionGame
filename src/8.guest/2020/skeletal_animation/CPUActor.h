@@ -11,6 +11,7 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 #include "CarCamera.h"
 #include "BoxComponent.h"
 #include "KaboomEffect.h"
+#include "HPEffect.h"
 
 
 enum class CPUBehavior
@@ -32,6 +33,7 @@ public:
     void applyImpact(float impactSpeed);
 
     int getSpeed() { return mCurrentSpeed; }
+    int getHp() { return HP;  }
 
     class MoveComponent* mMoveComp;
     BoxComponent* getHitBox() { return mHitBox; }
@@ -67,6 +69,7 @@ private:
     float collisionCooldown = 0.0f; //bots get stuck. This stops collisions from happening so often.
 
     //for dying.
+    class HPEffect* healthBar;
     class KaboomEffect* BlowUp;
     int mDeathFrames = 20;
     bool mIsDying = false; //is enemy dying?

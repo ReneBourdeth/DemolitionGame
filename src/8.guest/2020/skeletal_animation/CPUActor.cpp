@@ -28,6 +28,8 @@ CPUActor::CPUActor(Game* game)
     HP = 200;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
+    healthBar = new HPEffect(game);
+    healthBar->Display(this);
 }
 
 void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -51,6 +53,7 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CPUActor::UpdateActor(float deltaTime)
 {
     AssimpActor::UpdateActor(deltaTime);
+    healthBar->UpdateActor(deltaTime);
     //============== Collision stuff --- Carsen & Mya ===========================\\
 	// Create and update the AABB for the FPSActor (camera)
     // Get current actor center position

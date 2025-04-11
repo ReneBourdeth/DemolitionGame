@@ -46,6 +46,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Game.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\GPAnimation.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\GPAnimator.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\HPEffect.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\HUD.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\KaboomEffect.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Math.h" />
@@ -97,6 +98,7 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\GPAnimation.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\GPAnimator.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\GPSkeleton.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\HPEffect.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\HUD.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\KaboomEffect.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Main.cpp" />
