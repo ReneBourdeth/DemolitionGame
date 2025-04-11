@@ -7,13 +7,17 @@
 // ----------------------------------------------------------------
 
 #include "Game.h"
-
+#include <iostream>//Caden
+#include <cstdlib>//Caden
+#include <ctime>//Caden
 int main(int argc, char** argv)
 {
 	Game game;
 	bool success = game.Initialize();
+	srand(time(0));//Caden
 	if (success)
 	{
+		srand(time(0));//Caden
 		game.RunLoop();
 	}
 	game.Shutdown();

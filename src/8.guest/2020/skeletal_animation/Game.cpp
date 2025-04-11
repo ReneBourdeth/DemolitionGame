@@ -40,7 +40,9 @@
 #include "WorldActor.h"
 #include "CarActor.h"
 #include "CPUActor.h" //Anand
-
+#include <iostream>//Caden
+#include <cstdlib>//Caden
+#include <ctime>//Caden
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -99,9 +101,13 @@ bool Game::Initialize()
 
 void Game::RunLoop()
 {
+	srand(time(0));//Caden
+	setRandom();//Caden
 	while (mGameState != EQuit)
 	{
 		ProcessInput();
+		srand(time(0));//Caden
+
 		UpdateGame();
 		GenerateOutput();
 	}
@@ -319,13 +325,17 @@ void Game::UpdateGame()
 		}
 	}
 
-	//in the future, lets make this a 1/1000 chance or something.
-	//DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
-	////make and changes the lighting color and direction and brightness through time
-	//float time = SDL_GetTicks() * 0.001;//caden
-	//dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
-	//dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
-	//dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+
+	if (getRandom() == 1) {
+		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+		//make and changes the lighting color and direction and brightness through time
+		float time = SDL_GetTicks() * 0.001;//caden
+		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	}
+
+
 
 	//for each (CPUActor* cpu in mCpuActors) //Carsen Mendoza 4/9/25 --- used to see box boundaries.
 	//{
