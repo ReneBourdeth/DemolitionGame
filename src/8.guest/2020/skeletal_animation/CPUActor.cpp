@@ -25,7 +25,7 @@ CPUActor::CPUActor(Game* game)
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
-    HP = 500;
+    HP = 200;
     game->addCPU(this);
 }
 
