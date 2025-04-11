@@ -200,10 +200,12 @@ void CarActor::ActorInput(const uint8_t* keys)
 		mMoveComp->SetForwardSpeed(mCurrentSpeed);
 		mMoveComp->SetAngularSpeed(angularSpeed);
 
-		// Adjust camera based on movement
+		// Adjust horizontal distance of camera based on speed
 		if (!Math::NearZero(mCurrentSpeed))
 		{
-			mCameraComp->SetHorzDist(400.0f);
+			float time = SDL_GetTicks() * 0.1;
+			mCameraComp->SetHorzDist(tanf(time));
+
 		}
 		else
 		{
