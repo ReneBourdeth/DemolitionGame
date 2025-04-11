@@ -115,15 +115,15 @@ void CarActor::collisionDetect()
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
 
-	NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
-	NewSphere->SetScale(5.0f);
-	MeshComponent* mc = new MeshComponent(NewSphere);
-	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	//NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
+	//NewSphere->SetScale(5.0f);
+	//MeshComponent* mc = new MeshComponent(NewSphere);
+	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
 
-	NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
-	NewSphere2->SetScale(5.0f);
-	mc = new MeshComponent(NewSphere2);
-	mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+	//NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
+	//NewSphere2->SetScale(5.0f);
+	//mc = new MeshComponent(NewSphere2);
+	//mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
 
 	for each (CPUActor * cpu in mGame->GetCPUS())
 	{
@@ -166,8 +166,8 @@ void CarActor::ActorInput(const uint8_t* keys)
 		// Speed parameters
 		const float maxSpeed = 5500.0f;
 		const float lowestSpeed = -2500.0f;
-		const float speedIncrement = 2.0f;
-		const float decelerationRate = 2.0f;
+		const float speedIncrement = 5.0f;
+		const float decelerationRate = 5.0f;
 
 		float angularSpeed = 0.0f;
 
