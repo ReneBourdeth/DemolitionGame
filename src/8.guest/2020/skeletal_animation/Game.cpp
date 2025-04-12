@@ -334,7 +334,7 @@ void Game::UpdateGame()
 		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
 		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
 	}
-
+	//fix
 
 
 	//for each (CPUActor* cpu in mCpuActors) //Carsen Mendoza 4/9/25 --- used to see box boundaries.
