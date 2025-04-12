@@ -9,7 +9,7 @@ edited and implemented by Caden Honea
 
 
 #include <SDL/SDL.h> //for SDL scancodes
-#include "Barrarerer.h"
+#include "Barrarerer.h"//fix
 #include "MoveComponent.h"
 #include "AssimpAnimation.h"
 
