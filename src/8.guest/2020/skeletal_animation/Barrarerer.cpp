@@ -3,7 +3,7 @@
 Barrier model by AndrijaAlp on turbosquid:
 https://www.turbosquid.com/3d-models/mini-road-assets-1125322
 
-implemented by Caden Honea
+edited and implemented by Caden Honea
 ================================================
 */
 
@@ -14,9 +14,12 @@ implemented by Caden Honea
 #include "AssimpAnimation.h"
 
 Barrarerer::Barrarerer(::Game* game)
-	: AssimpActor(game, "Assets/Track/road_barrier_hp.fbx", 30000.0, "Assets/Track/road_01 - Default_AlbedoTransparency.png")
+	: AssimpActor(game, "Assets/Track/Barraraer.obj", 30000.0, "Assets/Track/road_01 - Default_AlbedoTransparency.png")
 {
-	SetScale(50.0);
+	SetScale(150.0);
+	SetScale(200.0);
+	Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
+	SetRotation(q);
 	
 }
 
