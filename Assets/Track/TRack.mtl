@@ -1,7 +1,7 @@
-# Blender 4.4.0 MTL File: 'None'
+# Blender 4.4.0 MTL File: 'Untitled.blend'
 # www.blender.org
 
-newmtl color_palette.010
+newmtl color_palette.113
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -11,7 +11,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.011
+newmtl color_palette.114
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -21,7 +21,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.014
+newmtl color_palette.115
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -31,7 +31,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.015
+newmtl color_palette.116
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -41,7 +41,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.016
+newmtl color_palette.117
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -51,7 +51,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.018
+newmtl color_palette.118
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -61,7 +61,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.019
+newmtl color_palette.119
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -71,7 +71,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.020
+newmtl color_palette.120
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -81,7 +81,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.021
+newmtl color_palette.121
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -91,7 +91,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.022
+newmtl color_palette.122
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -101,7 +101,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.023
+newmtl color_palette.123
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -111,7 +111,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.024
+newmtl color_palette.124
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -121,7 +121,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.025
+newmtl color_palette.125
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -131,7 +131,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.026
+newmtl color_palette.126
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -141,7 +141,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.027
+newmtl color_palette.127
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -151,7 +151,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.028
+newmtl color_palette.128
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -161,7 +161,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.030
+newmtl color_palette.129
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -171,7 +171,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.031
+newmtl color_palette.130
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -181,7 +181,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.032
+newmtl color_palette.131
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000
@@ -191,7 +191,7 @@ d 1.000000
 illum 2
 map_Kd texture.png
 
-newmtl color_palette.033
+newmtl color_palette.132
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
 Ks 0.500000 0.500000 0.500000

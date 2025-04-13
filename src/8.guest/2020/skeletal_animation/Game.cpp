@@ -43,6 +43,7 @@
 #include <iostream>//Caden
 #include <cstdlib>//Caden
 #include <ctime>//Caden
+#include "TrackActorSQUARE.h"//caden
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -372,14 +373,28 @@ void Game::LoadData()
 	a = new WorldActor(this); //Caden & Carsen & Carson
 	a->SetPosition(Vector3(80000.0f, 80000.0f, -300));
 
-	a = new TrackActor(this); //Caden
-	a->SetPosition(Vector3(0, -5500, -400));//Caden
-
+	srand(time(0));
+	int map = rand() % 10;
+	if (map <= 5) {
+		a = new TrackActor(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Barrarerer(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+	}
+	if (map > 5) {
+		a = new TrackActorSQUARE(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Barrarerer(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+	}
 	//a = new Traficcone(this); //Caden, Carsen, Carson
 	//a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
 
-	a = new Barrarerer(this); //Caden
-	a->SetPosition(Vector3(0, -5500, -300)); //Caden
+	
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);
