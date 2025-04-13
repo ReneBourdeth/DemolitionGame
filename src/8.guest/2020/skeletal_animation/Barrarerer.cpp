@@ -14,10 +14,10 @@ edited and implemented by Caden Honea
 #include "AssimpAnimation.h"
 
 Barrarerer::Barrarerer(::Game* game)
-	: AssimpActor(game, "Assets/Track/Barraraer.obj", 30000.0, "Assets/Track/road_01 - Default_AlbedoTransparency.png")
+	: AssimpActor(game, "Assets/Track/barrier.fbx", 30000.0, "Assets/Track/road_01 - Default_AlbedoTransparency.png")
 {
-	SetScale(150.0);
-	SetScale(200.0);
+	SetScale(1);
+	SetScale(1);
 	Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
 	SetRotation(q);
 	
