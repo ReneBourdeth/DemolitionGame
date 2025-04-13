@@ -374,8 +374,8 @@ void Game::LoadData()
 	a = new WorldActor(this); //Caden & Carsen & Carson
 	a->SetPosition(Vector3(80000.0f, 80000.0f, -300));
 
-	srand(time(0));
-	int map = rand() % 16;
+	srand(time(0));//Caden
+	int map = rand() % 16;//Caden
 	if (map < 5) {
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
@@ -400,8 +400,7 @@ void Game::LoadData()
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 	}
-	//a = new Traficcone(this); //Caden, Carsen, Carson
-	//a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
+	
 
 	
 
