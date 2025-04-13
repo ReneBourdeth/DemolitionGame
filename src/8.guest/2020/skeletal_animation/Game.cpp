@@ -44,6 +44,7 @@
 #include <cstdlib>//Caden
 #include <ctime>//Caden
 #include "TrackActorSQUARE.h"//caden
+#include "TrackActorU.h"
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -374,8 +375,8 @@ void Game::LoadData()
 	a->SetPosition(Vector3(80000.0f, 80000.0f, -300));
 
 	srand(time(0));
-	int map = rand() % 10;
-	if (map <= 5) {
+	int map = rand() % 16;
+	if (map < 5) {
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Barrarerer(this); //Caden
@@ -383,8 +384,16 @@ void Game::LoadData()
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 	}
-	if (map > 5) {
+	if (5 < map && map <= 10) {
 		a = new TrackActorSQUARE(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Barrarerer(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+	}
+	if (10 < map && map <= 16) {
+		a = new TrackActorU(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Barrarerer(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
