@@ -59,6 +59,6 @@ private:
 	float stunTimer = 0.0f; //duration left for being stunned
 	float collisionCooldown = 0.0f; //This stops collisions from happening multiple times a frame.
 
-	/*Actor* NewSphere;
-	Actor* NewSphere2;*/
+	Actor* Shadow;
+	//Actor* NewSphere2;
 };

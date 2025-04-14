@@ -10,6 +10,7 @@ Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 #include "Math.h"
 #include <cstdlib>
 #include <iostream>
+#include "Renderer.h"
 
 // Anand & Carson
 CPUActor::CPUActor(Game* game)
@@ -30,6 +31,11 @@ CPUActor::CPUActor(Game* game)
     BlowUp = new KaboomEffect(game);
     healthBar = new HPEffect(game);
     healthBar->Display(this);
+
+    Shadow = new Actor(game);
+    Shadow->SetScale(18.0f);
+    MeshComponent* mc = new MeshComponent(Shadow);
+    mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
 
 void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -53,6 +59,7 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CPUActor::UpdateActor(float deltaTime)
 {
     AssimpActor::UpdateActor(deltaTime);
+    Shadow->SetPosition(GetPosition() - Vector3(0, 0, 255));
     healthBar->UpdateActor(deltaTime);
     //============== Collision stuff --- Carsen & Mya ===========================\\
 	// Create and update the AABB for the FPSActor (camera)
@@ -270,6 +277,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         if (mDeathFrames <= 0)
         {
             SetState(Actor::EDead);
+            Shadow->SetState(Actor::EDead);
             GetGame()->removeCPU(this);
         }
     }

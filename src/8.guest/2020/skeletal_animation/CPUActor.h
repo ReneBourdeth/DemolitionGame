@@ -12,6 +12,7 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 #include "BoxComponent.h"
 #include "KaboomEffect.h"
 #include "HPEffect.h"
+#include "Game.h"
 
 
 enum class CPUBehavior
@@ -73,4 +74,5 @@ private:
     class KaboomEffect* BlowUp;
     int mDeathFrames = 20;
     bool mIsDying = false; //is enemy dying?
+    Actor* Shadow;
 };

@@ -34,8 +34,12 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mHitBox->SetShouldRotate(true);
 	mGame = game;
 	HP = 500;
-	/*NewSphere = new Actor(game);
-	NewSphere2 = new Actor(game);*/
+
+
+	Shadow = new Actor(game);
+	Shadow->SetScale(18.0f);
+	MeshComponent* mc = new MeshComponent(Shadow);
+	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
 
 void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -56,6 +60,7 @@ void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CarActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
+	Shadow->SetPosition(GetPosition()-Vector3(0,0,255));
 
 	if (stunned)
 	{

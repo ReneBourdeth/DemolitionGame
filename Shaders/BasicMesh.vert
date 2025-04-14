@@ -20,6 +20,8 @@ layout(location = 2) in vec2 inTexCoord;
 
 // Any vertex outputs (other than position)
 out vec2 fragTexCoord;
+out vec4 outColor; //Carsen Mendoza
+uniform sampler2D uTexture;
 
 void main()
 {
@@ -30,4 +32,12 @@ void main()
 
 	// Pass along the texture coordinate to frag shader
 	fragTexCoord = inTexCoord;
+	// Sample color from texture
+    	vec4 texColor = texture(uTexture, fragTexCoord);
+
+    	// Alpha clip (discard fully or mostly transparent fragments)
+    	if (texColor.a < 0.1)
+        	discard;
+
+    	outColor = texColor;
 }
