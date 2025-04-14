@@ -420,7 +420,7 @@ void Game::LoadData()
 
 	/*a = new CPUActor(this);
 	a->SetPosition(Vector3(14500.0f, -5500, 250));*/
-
+	//24
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
 	DirectionalLight& dir = mRenderer->GetDirectionalLight();
