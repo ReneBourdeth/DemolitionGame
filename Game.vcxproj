@@ -68,6 +68,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActor.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActorSQUARE.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActorU.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActorY.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Traficcone.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Traficcone2.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\UIScreen.h" />
@@ -122,6 +123,7 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActor.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActorSQUARE.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActorU.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActorY.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Traficcone.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Traficcone2.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\UIScreen.cpp" />
