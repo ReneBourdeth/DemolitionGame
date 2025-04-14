@@ -52,7 +52,7 @@ public:
 	}
 	void setRandom() {//Caden
 		srand(time(0));//Caden
-		_random = rand() % 11;//Caden
+		_random = rand() % 21;//Caden
 	}//Caden
 	enum GameState
 	{

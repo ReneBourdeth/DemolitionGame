@@ -330,13 +330,22 @@ void Game::UpdateGame()
 	}
 
 
+	
 	if (getRandom() == 1) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
 		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mDirection = Vector3(cosf(time), tanf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
+	}
+	if (getRandom() == 2) {
+		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+		//make and changes the lighting color and direction and brightness through time
+		float time = SDL_GetTicks() * 0.001;//caden
+		dir.mDirection = Vector3(tanf(time), tanf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
 	}
 	//fix
 
