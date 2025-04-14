@@ -181,6 +181,9 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Grandstand.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActorY.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -337,6 +340,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Grandstand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActorY.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

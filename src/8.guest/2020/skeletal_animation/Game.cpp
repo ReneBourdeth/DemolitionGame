@@ -46,6 +46,7 @@
 #include "TrackActorSQUARE.h"//caden
 #include "TrackActorU.h"//caden
 #include "Grandstand.h"//caden
+#include "TrackActorY.h"//cADEN
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -375,8 +376,9 @@ void Game::LoadData()
 	a = new WorldActor(this); //Caden & Carsen & Carson
 	a->SetPosition(Vector3(80000.0f, 80000.0f, -300));
 
+
 	srand(time(0));//Caden
-	int map = rand() % 16;//Caden
+	int map = rand() % 18;//Caden
 	if (map <= 5) {
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
@@ -406,6 +408,17 @@ void Game::LoadData()
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
+	if (16 < map && map <= 17) {
+		a = new TrackActorY(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Barrarerer(this); //Caden
+		a->SetPosition(Vector3(0, -5000, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+		
 	}
 	
 

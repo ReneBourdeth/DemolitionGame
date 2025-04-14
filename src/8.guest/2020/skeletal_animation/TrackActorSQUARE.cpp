@@ -9,7 +9,7 @@
 
 //comment so we can push
 TrackActorSQUARE::TrackActorSQUARE(::Game* game)
-	: AssimpActor(game, "Assets/Track/TRack2.obj", 30000.0, "Assets/Track/TrackTexture.png")
+	: AssimpActor(game, "Assets/Track/TRack3.obj", 30000.0, "Assets/Track/TrackTexture.png")
 {
 	SetScale(350.0);//new //Caden
 	Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
