@@ -90,7 +90,7 @@ void CarActor::UpdateActor(float deltaTime)
 
 	//Clamp X and Y to square bounds
 	offset.x = std::clamp(offset.x, -maxDistanceX+50, maxDistanceX-2350);
-	offset.y = std::clamp(offset.y, -maxDistanceY-100, maxDistanceY-1550);
+	offset.y = std::clamp(offset.y, -maxDistanceY+350, maxDistanceY-1050);
 
 	//Set new position within square bounds
 	playerPos = spawnPos + offset;

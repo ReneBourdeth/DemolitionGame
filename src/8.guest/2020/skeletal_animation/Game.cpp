@@ -382,8 +382,6 @@ void Game::LoadData()
 	if (map <= 5) {
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Barrarerer(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300));
 		//a = new Grandstand(this); //Caden
@@ -392,8 +390,6 @@ void Game::LoadData()
 	if (5 < map && map <= 10) {
 		a = new TrackActorSQUARE(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Barrarerer(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		//a = new Grandstand(this); //Caden
@@ -402,8 +398,6 @@ void Game::LoadData()
 	if (10 < map && map <= 16) {
 		a = new TrackActorU(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Barrarerer(this); //Caden
-		a->SetPosition(Vector3(0, -5000, -300)); //Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		//a = new Grandstand(this); //Caden
@@ -412,15 +406,13 @@ void Game::LoadData()
 	if (16 < map && map <= 17) {
 		a = new TrackActorY(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Barrarerer(this); //Caden
-		a->SetPosition(Vector3(0, -5000, -300)); //Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
-		
 	}
-	
+	a = new Barrarerer(this); //Caden
+	a->SetPosition(Vector3(0, -5000, -300)); //Caden
 
 	
 
