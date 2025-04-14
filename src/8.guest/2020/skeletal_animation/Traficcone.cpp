@@ -16,7 +16,7 @@ Traficcone::Traficcone(::Game* game)
 	: AssimpActor(game, "Assets/Track/traffic_cone_hp.fbx", 30000.0, "Assets/Track/traffic_cone_lp_01 - Default_AlbedoTransparency.png")
 {
 	mGame = game;
-	SetScale(100.0);
+	SetScale(50.0);
 	mHitBox = new BoxComponent(this);
 }
 
