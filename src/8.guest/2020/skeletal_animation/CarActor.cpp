@@ -79,21 +79,21 @@ void CarActor::UpdateActor(float deltaTime)
 
 	if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
 		collisionCooldown -= deltaTime;
-	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdwa
+	//==================== boundary stuff. Modified for square bounds -- Carsen ===============
 	Vector3 playerPos = GetPosition();
-	const float maxDistance = 35000.0f;
-	Vector3 PLPos = Vector3(0, 0, 0);
-	static Vector3 lastValidPosition = GetPosition();
-	// Boundary Check: Allow smooth sliding along the max distance
-	Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
-	float distance = toCenter.Length();
+	const float maxDistanceX = 28250.0f; // Half-width of the square
+	const float maxDistanceY = 27500.0f; // Half-width of the square
+	Vector3 spawnPos = Vector3(1000, -5000, 0);
 
-	if (distance > maxDistance)
-	{
-		//There is no scalar division?? Why not!?
-		Vector3 direction = toCenter / distance; //Normalize to get movement direction
-		playerPos = PLPos + direction * maxDistance; //player to boundary
-	}
+	// Calculate relative position from center
+	Vector3 offset = playerPos - spawnPos;
+
+	//Clamp X and Y to square bounds
+	offset.x = std::clamp(offset.x, -maxDistanceX+50, maxDistanceX-2350);
+	offset.y = std::clamp(offset.y, -maxDistanceY+350, maxDistanceY-1050);
+
+	//Set new position within square bounds
+	playerPos = spawnPos + offset;
 
 	// Update Position
 	SetPosition(playerPos);
