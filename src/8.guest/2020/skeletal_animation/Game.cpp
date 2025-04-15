@@ -391,8 +391,9 @@ void Game::LoadData()
 	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
 	a = new WorldActor(this); //Caden & Carsen & Carson
-	a->SetPosition(Vector3(80000.0f, 80000.0f, -300));
-
+	a->SetPosition(Vector3(100000.0f, 90000.0f, -300));
+	a = new WorldActor(this); //Caden & Carsen & Carson
+	a->SetPosition(Vector3(85000.0f, 85000.0f, -300));
 
 	srand(time(0));//Caden
 	int map = rand() % 32;//Caden
