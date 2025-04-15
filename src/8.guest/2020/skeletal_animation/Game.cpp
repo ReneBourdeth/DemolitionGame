@@ -347,6 +347,14 @@ void Game::UpdateGame()
 		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
 		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
 	}
+	if (getRandom() == 3) {
+		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+		//make and changes the lighting color and direction and brightness through time
+		float time = SDL_GetTicks() * 0.001;//caden
+		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	}
 	//fix
 
 
@@ -387,8 +395,8 @@ void Game::LoadData()
 
 
 	srand(time(0));//Caden
-	int map = rand() % 18;//Caden
-	if (map <= 5) {
+	int map = rand() % 32;//Caden
+	if (map <= 10) {
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
@@ -396,7 +404,7 @@ void Game::LoadData()
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (5 < map && map <= 10) {
+	if (10 < map && map <= 20) {
 		a = new TrackActorSQUARE(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
@@ -404,7 +412,7 @@ void Game::LoadData()
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (10 < map && map <= 16) {
+	if (20 < map && map <= 30) {
 		a = new TrackActorU(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
@@ -412,7 +420,7 @@ void Game::LoadData()
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (16 < map && map <= 17) {
+	if (map == 31) {
 		a = new TrackActorY(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
