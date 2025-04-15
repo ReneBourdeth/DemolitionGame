@@ -12,6 +12,7 @@
 #include "BoxComponent.h"
 #include "Game.h"
 #include "CPUActor.h"
+#include "Texture.h"
 
 
 
@@ -60,5 +61,5 @@ private:
 	float collisionCooldown = 0.0f; //This stops collisions from happening multiple times a frame.
 
 	Actor* Shadow;
-	//Actor* NewSphere2;
+	Texture* ShadowTexture;
 };
