@@ -20,7 +20,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mSpeedIncrementTimer(0.0f)
 {
 	//SetPosition(Vector3(3000, 3000, 0));
-	SetScale(70.0);
+	SetScale(140.0);
 	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
 	SetRotationOffset(q);
 
@@ -34,6 +34,12 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mHitBox->SetShouldRotate(true);
 	mGame = game;
 	HP = 500;
+
+
+	Shadow = new Actor(game);
+	Shadow->SetScale(18.0f);
+	MeshComponent* mc = new MeshComponent(Shadow);
+	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
 
 void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -54,9 +60,20 @@ void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CarActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
+	Shadow->SetPosition(GetPosition()-Vector3(0,0,250));
 
 	if (stunned)
 	{
+		//while stunned, brake. 
+		if (mCurrentSpeed > 0.0f)
+		{
+			mCurrentSpeed -= 100;
+		}
+		else if (mCurrentSpeed < 0.0f)
+		{
+			mCurrentSpeed += 100;
+		}
+
 		stunTimer -= deltaTime;
 		if (stunTimer <= 0.0f)
 		{
@@ -67,21 +84,21 @@ void CarActor::UpdateActor(float deltaTime)
 
 	if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
 		collisionCooldown -= deltaTime;
-	//==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+	//==================== boundary stuff. Modified for square bounds -- Carsen ===============
 	Vector3 playerPos = GetPosition();
-	const float maxDistance = 30000.0f;
-	Vector3 PLPos = Vector3(0, 0, 0);
-	static Vector3 lastValidPosition = GetPosition();
-	// Boundary Check: Allow smooth sliding along the max distance
-	Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
-	float distance = toCenter.Length();
+	const float maxDistanceX = 28250.0f; // Half-width of the square
+	const float maxDistanceY = 27500.0f; // Half-width of the square
+	Vector3 spawnPos = Vector3(1000, -5000, 0);
 
-	if (distance > maxDistance)
-	{
-		//There is no scalar division?? Why not!?
-		Vector3 direction = toCenter / distance; //Normalize to get movement direction
-		playerPos = PLPos + direction * maxDistance; //player to boundary
-	}
+	// Calculate relative position from center
+	Vector3 offset = playerPos - spawnPos;
+
+	//Clamp X and Y to square bounds
+	offset.x = std::clamp(offset.x, -maxDistanceX+50, maxDistanceX-2350);
+	offset.y = std::clamp(offset.y, -maxDistanceY+350, maxDistanceY-1050);
+
+	//Set new position within square bounds
+	playerPos = spawnPos + offset;
 
 	// Update Position
 	SetPosition(playerPos);
@@ -94,7 +111,7 @@ void CarActor::collisionDetect()
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
 	// Get current actor center position
 	Vector3 actorPosition = GetPosition();
-	Vector3 sizeOfBox = Vector3(150, 150, 150);
+	Vector3 sizeOfBox = Vector3(250, 250, 300);
 	// Calculate AABB min/max based on center and extents
 	Vector3 min = actorPosition - sizeOfBox;
 	Vector3 max = actorPosition + sizeOfBox;
@@ -152,9 +169,9 @@ void CarActor::ActorInput(const uint8_t* keys)
 	if (!stunned) //Carsen & Mya
 	{
 		// Speed parameters
-		const float maxSpeed = 5000.0f;
+		const float maxSpeed = 5500.0f;
 		const float lowestSpeed = -2500.0f;
-		const float speedIncrement = 10.0f;
+		const float speedIncrement = 5.0f;
 		const float decelerationRate = 5.0f;
 
 		float angularSpeed = 0.0f;
@@ -200,10 +217,12 @@ void CarActor::ActorInput(const uint8_t* keys)
 		mMoveComp->SetForwardSpeed(mCurrentSpeed);
 		mMoveComp->SetAngularSpeed(angularSpeed);
 
-		// Adjust camera based on movement
+		// Adjust horizontal distance of camera based on speed
 		if (!Math::NearZero(mCurrentSpeed))
 		{
-			mCameraComp->SetHorzDist(400.0f);
+			float time = SDL_GetTicks() * 0.1;
+			mCameraComp->SetHorzDist(tanf(time));
+
 		}
 		else
 		{

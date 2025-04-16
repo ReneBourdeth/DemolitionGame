@@ -17,7 +17,12 @@
 #include "CameraActor.h" //Carsen Mendoza
 #include "CarCamera.h"
 #include "KaboomEffect.h"
-
+#include <cstdlib>  // For rand()
+#include <ctime>    // For time()
+#include <vector>
+#include <iostream>//Caden
+#include <cstdlib>//Caden
+#include <ctime>//Caden
 
 class Game
 {
@@ -41,6 +46,14 @@ public:
 	
 	Uint32 mTicksCount;
 
+	int getRandom() {//Caden
+
+		return _random;//Caden
+	}
+	void setRandom() {//Caden
+		srand(time(0));//Caden
+		_random = rand() % 25;//Caden
+	}//Caden
 	enum GameState
 	{
 		EGameplay,
@@ -125,4 +138,5 @@ private:
 
 	Actor* NewSphere = new Actor(this);
 	Actor* NewSphere2 = new Actor(this);
+	int _random;
 };

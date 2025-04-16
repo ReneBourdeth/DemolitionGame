@@ -11,6 +11,8 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 #include "CarCamera.h"
 #include "BoxComponent.h"
 #include "KaboomEffect.h"
+#include "HPEffect.h"
+#include "Game.h"
 
 
 enum class CPUBehavior
@@ -32,6 +34,7 @@ public:
     void applyImpact(float impactSpeed);
 
     int getSpeed() { return mCurrentSpeed; }
+    int getHp() { return HP;  }
 
     class MoveComponent* mMoveComp;
     BoxComponent* getHitBox() { return mHitBox; }
@@ -56,7 +59,7 @@ private:
     class MeshComponent* mMeshComp;
 
     //Detection radius for finding targets -- Carson & ANAND
-    static constexpr float DETECTION_RADIUS = 2500.0f; //Carsen changed it from 10 -> 2500
+    static constexpr float DETECTION_RADIUS = 3500.0f; //Carsen changed it from 10 -> 2500
 
     //Helper functions for bot's decision
     void DecideNewTarget(); //Carson and Anand --> Reworked by Carsen
@@ -67,7 +70,9 @@ private:
     float collisionCooldown = 0.0f; //bots get stuck. This stops collisions from happening so often.
 
     //for dying.
+    class HPEffect* healthBar;
     class KaboomEffect* BlowUp;
-    int mDeathFrames = 50;
+    int mDeathFrames = 20;
     bool mIsDying = false; //is enemy dying?
+    Actor* Shadow;
 };

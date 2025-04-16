@@ -10,6 +10,7 @@ Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 #include "Math.h"
 #include <cstdlib>
 #include <iostream>
+#include "Renderer.h"
 
 // Anand & Carson
 CPUActor::CPUActor(Game* game)
@@ -21,13 +22,20 @@ CPUActor::CPUActor(Game* game)
 {
     Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
     SetRotationOffset(q);
-    SetScale(70.0f);
+    SetScale(140.0f);
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
     HP = 200;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
+    healthBar = new HPEffect(game);
+    healthBar->Display(this);
+
+    Shadow = new Actor(game);
+    Shadow->SetScale(18.0f);
+    MeshComponent* mc = new MeshComponent(Shadow);
+    mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
 
 void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -51,6 +59,21 @@ void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CPUActor::UpdateActor(float deltaTime)
 {
     AssimpActor::UpdateActor(deltaTime);
+    Shadow->SetPosition(GetPosition() - Vector3(0, 0, 255));
+    healthBar->UpdateActor(deltaTime);
+    //============== Collision stuff --- Carsen & Mya ===========================\\
+	// Create and update the AABB for the FPSActor (camera)
+    // Get current actor center position
+    Vector3 actorPosition = GetPosition();
+    Vector3 sizeOfBox = Vector3(250, 250, 300);
+    // Calculate AABB min/max based on center and extents
+    Vector3 min = actorPosition - sizeOfBox;
+    Vector3 max = actorPosition + sizeOfBox;
+
+    // Create and set AABB
+    AABB actorBox(min, max);
+    mHitBox->SetObjectBox(actorBox);
+
 
     // Update decision timer and decide new target if needed
     mDecisionTimer += deltaTime;
@@ -63,14 +86,15 @@ void CPUActor::UpdateActor(float deltaTime)
     if (stunned)
     {
         //while stunned, brake. 
-        if (mCurrentSpeed > 0.0f)
+        if (mCurrentSpeed > 0)
         {
-            mCurrentSpeed = std::max(0.0f, mCurrentSpeed - 5 * deltaTime);
+            mCurrentSpeed -= 50;
         }
-        else if (mCurrentSpeed < 0.0f)
+        if (mCurrentSpeed < 0)
         {
-            mCurrentSpeed = std::min(0.0f, mCurrentSpeed + 5 * deltaTime);
+            mCurrentSpeed += 50;
         }
+
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
@@ -79,25 +103,24 @@ void CPUActor::UpdateActor(float deltaTime)
         }
     }
 
-    //==================== boundary stuff. Taken from my Senior Project Game -- Carsen ===============
+    //==================== boundary stuff. Modified for square bounds -- Carsen ===============
     Vector3 playerPos = GetPosition();
-    const float maxDistance = 30000.0f;
-    Vector3 PLPos = Vector3(0, 0, 0);
-    static Vector3 lastValidPosition = GetPosition();
-    // Boundary Check: Allow smooth sliding along the max distance
-    Vector3 toCenter = playerPos - PLPos;  // Vector from payload to player
-    float distance = toCenter.Length();
+    const float maxDistanceX = 28250.0f; // Half-width of the square
+    const float maxDistanceY = 27500.0f; // Half-width of the square
+    Vector3 spawnPos = Vector3(1000, -5000, 0);
 
-    if (distance > maxDistance)
-    {
-        //There is no scalar division?? Why not!?
-        Vector3 direction = toCenter / distance; //Normalize to get movement direction
-        playerPos = PLPos + direction * maxDistance; //player to boundary
-    }
+    // Calculate relative position from center
+    Vector3 offset = playerPos - spawnPos;
+
+    //Clamp X and Y to square bounds
+    offset.x = std::clamp(offset.x, -maxDistanceX + 50, maxDistanceX - 2350);
+    offset.y = std::clamp(offset.y, -maxDistanceY - 100, maxDistanceY - 1550);
+
+    //Set new position within square bounds
+    playerPos = spawnPos + offset;
 
     // Update Position
     SetPosition(playerPos);
-
 
     if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
         collisionCooldown -= deltaTime;
@@ -106,19 +129,6 @@ void CPUActor::UpdateActor(float deltaTime)
 
 void CPUActor::collisionDetect()
 {
-    //============== Collision stuff --- Carsen & Mya ===========================\\
-	// Create and update the AABB for the FPSActor (camera)
-    // Get current actor center position
-    Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(150, 150, 150);
-    // Calculate AABB min/max based on center and extents
-    Vector3 min = actorPosition - sizeOfBox;
-    Vector3 max = actorPosition + sizeOfBox;
-
-    // Create and set AABB
-    AABB actorBox(min, max);
-    mHitBox->SetObjectBox(actorBox);
-
     //CarActor handles collisions with CPUs and player. CPUS need to collide with each other.
     //Copy and pasted this from CarActor to let CPU's bump each other.
     for each (CPUActor * cpu in GetGame()->GetCPUS())
@@ -153,9 +163,6 @@ void CPUActor::collisionDetect()
 //Anand & Carson, reworked by Carsen.
 void CPUActor::ActorInput(const uint8_t* keys)
 {
-    ////UpdateActor(keys);
-    //DecideNewTarget();
-    //UpdateMovement();
     //Like in car actor, we want the CPU to be able to take knockback --Carsen & Mya
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
     mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
@@ -167,8 +174,8 @@ void CPUActor::ActorInput(const uint8_t* keys)
         const float decelRate = 5.0f;        // Deceleration rate
 
         //========= Boundary Avoidance Logic --- Carsen =============
-        const float boundaryRadius = 28000.0f;
-        const float boundaryBuffer = 5500.0f; //How early we start avoiding
+        const float boundaryRadius = 25000.0f;
+        const float boundaryBuffer = 2000.0f; //How early we start avoiding
         Vector3 pos = GetPosition();
         Vector3 fromCenter = pos - Vector3(0, 0, 0);
         float distFromCenter = fromCenter.Length();
@@ -194,7 +201,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
                 angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
             }
 
-            // Force turning and slow down when turning.
+            // Force turning and slow down a little when turning.
             mMoveComp->SetAngularSpeed(angularSpeed);
             mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
             return; //Skip rest of logic, just turn away this frame
@@ -251,19 +258,18 @@ void CPUActor::ActorInput(const uint8_t* keys)
         mMoveComp->SetAngularSpeed(angularSpeed);
 
         //Target reached?
-        if (distanceSq <= 100.0f)
+        if (distanceSq <= 1.0f)
         {
             mHasTarget = false;
             currentBehavior = CPUBehavior::Idle;
         }
         mCurrentSpeed = mForwardSpeed;
     }
-
     collisionDetect(); //Carsen & Mya
     if (HP < 1)
     {
-        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 100));
-        if (mDeathFrames == 40)
+        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 500));
+        if (mDeathFrames == 16)
         {
             BlowUp->Kaboom();
         }
@@ -271,6 +277,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         if (mDeathFrames <= 0)
         {
             SetState(Actor::EDead);
+            Shadow->SetState(Actor::EDead);
             GetGame()->removeCPU(this);
         }
     }
@@ -306,10 +313,13 @@ void CPUActor::DecideNewTarget()
 
     if (facingDot > 0.5f)
     {
-        //Player is generally looking toward CPU => FLEE!!
-        Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
-        SetTargetPosition(fleeTarget);
-        currentBehavior = CPUBehavior::Flee;
+        if (fabs(playerCar->GetCurrentSpeed()) < fabs(mCurrentSpeed)) //commit to ramming if speed is higher. Why change when about to get a hit? -- Carsen Mendoza
+        {
+            //Player is generally looking toward CPU => FLEE!!
+            Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
+            SetTargetPosition(fleeTarget);
+            currentBehavior = CPUBehavior::Flee;
+        }
     }
     else
     {

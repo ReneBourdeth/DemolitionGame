@@ -40,7 +40,13 @@
 #include "WorldActor.h"
 #include "CarActor.h"
 #include "CPUActor.h" //Anand
-
+#include <iostream>//Caden
+#include <cstdlib>//Caden
+#include <ctime>//Caden
+#include "TrackActorSQUARE.h"//caden
+#include "TrackActorU.h"//caden
+#include "Grandstand.h"//caden
+#include "TrackActorY.h"//cADEN
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -48,7 +54,7 @@ Game::Game()
 	, mGameState(EGameplay)
 	, mUpdatingActors(false)
 {
-
+	srand(static_cast<unsigned int>(time(nullptr)));
 }
 
 bool Game::Initialize()
@@ -99,9 +105,13 @@ bool Game::Initialize()
 
 void Game::RunLoop()
 {
+	srand(time(0));//Caden
+	setRandom();//Caden
 	while (mGameState != EQuit)
 	{
 		ProcessInput();
+		srand(time(0));//Caden
+
 		UpdateGame();
 		GenerateOutput();
 	}
@@ -319,13 +329,34 @@ void Game::UpdateGame()
 		}
 	}
 
-	//in the future, lets make this a 1/1000 chance or something.
-	//DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
-	////make and changes the lighting color and direction and brightness through time
-	//float time = SDL_GetTicks() * 0.001;//caden
-	//dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
-	//dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
-	//dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+
+	
+	if (getRandom() == 1) {
+		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+		//make and changes the lighting color and direction and brightness through time
+		float time = SDL_GetTicks() * 0.001;//caden
+		dir.mDirection = Vector3(cosf(time), tanf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
+	}
+	if (getRandom() == 2) {
+		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+		//make and changes the lighting color and direction and brightness through time
+		float time = SDL_GetTicks() * 0.001;//caden
+		dir.mDirection = Vector3(tanf(time), tanf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
+	}
+	if (getRandom() == 3) {
+		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
+		//make and changes the lighting color and direction and brightness through time
+		float time = SDL_GetTicks() * 0.001;//caden
+		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+	}
+	//fix
+
 
 	//for each (CPUActor* cpu in mCpuActors) //Carsen Mendoza 4/9/25 --- used to see box boundaries.
 	//{
@@ -359,18 +390,54 @@ void Game::LoadData()
 	//a = new FloorActor(this);
 	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
 
-	a = new WorldActor(this);
-	a->SetPosition(Vector3(80000.0f, 80000.0f, -500));
+	a = new WorldActor(this); //Caden & Carsen & Carson
+	a->SetPosition(Vector3(100000.0f, 90000.0f, -300));
+	//a = new WorldActor(this); //Caden & Carsen & Carson
+	//a->SetPosition(Vector3(85000.0f, 85000.0f, -300));
 
-	a = new TrackActor(this);
-	a->SetPosition(Vector3(0, -5500, -500));
-	AddActor(a);
+	srand(time(0));//Caden
+	int map = rand() % 32;//Caden
+	
+	if (map <= 10) {
+		a = new TrackActor(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300));
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
+	if (10 < map && map <= 20) {
+		a = new TrackActorSQUARE(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
+	if (20 < map && map <= 30) {
+		a = new TrackActorU(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(4000, -5500, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
+	if (map == 31) {
+		a = new TrackActorY(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
+	a = new Barrarerer(this); //Caden
+	a->SetPosition(Vector3(0, -5000, -300)); //Caden
 
-	a = new Traficcone(this); //Caden, Carsen, Carson
-	a->SetPosition(Vector3(100, 00, -250)); //Caden, Carsen, Carson
-
-	a = new Barrarerer(this); //Caden, Carsen, Carson
-	a->SetPosition(Vector3(-2000, 00, -250)); //Caden, Carsen, Carson
+	
 
 	//setup skybox
 	mySkyBox = new SkyBox(this);
@@ -381,7 +448,7 @@ void Game::LoadData()
 
 	/*a = new CPUActor(this);
 	a->SetPosition(Vector3(14500.0f, -5500, 250));*/
-
+	//24
 	// Setup lights
 	mRenderer->SetAmbientLight(Vector3(0.2f, 0.2f, 0.2f));
 	DirectionalLight& dir = mRenderer->GetDirectionalLight();
@@ -401,17 +468,20 @@ void Game::LoadData()
 	// Make an initial call to get relative to clear out
 	SDL_GetRelativeMouseState(nullptr, nullptr);
 
-	CPUActor* cpu1 = new CPUActor(this);
-	cpu1->SetPosition(Vector3(14500.0f, -5500, 0)); //Anand
+	int numCPUs = 5 + rand() % 6; // Random number between 5 and 10 ! >:) -- Carsen Mendoza
 
-	CPUActor* cpu2 = new CPUActor(this);
-	cpu2->SetPosition(Vector3(-10000.0f, -15000, 0)); //Anand
+	std::vector<CPUActor*> cpuActors;
 
-	CPUActor* cpu3 = new CPUActor(this);
-	cpu3->SetPosition(Vector3(0.0f, -14000, 0)); //Anand
+	for (int i = 0; i < numCPUs; ++i)
+	{
+		CPUActor* cpu = new CPUActor(this);
 
-	CPUActor* cpu4 = new CPUActor(this);
-	cpu4->SetPosition(Vector3(-1500.0f, -5500, 0)); //Anand
+		// Generate a random position in a specified range
+		float x = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
+		float y = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
+
+		cpu->SetPosition(Vector3(x, y, 0.0f));
+	}
 
 }
 

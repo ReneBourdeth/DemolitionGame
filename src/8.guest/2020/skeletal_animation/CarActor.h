@@ -12,6 +12,7 @@
 #include "BoxComponent.h"
 #include "Game.h"
 #include "CPUActor.h"
+#include "Texture.h"
 
 
 
@@ -57,5 +58,8 @@ private:
 	//For crashouts.
 	bool stunned = false; //Carsen & Mya
 	float stunTimer = 0.0f; //duration left for being stunned
-	float collisionCooldown = 0.0f; //This stops collisions from happening multiple times a frame. 
+	float collisionCooldown = 0.0f; //This stops collisions from happening multiple times a frame.
+
+	Actor* Shadow;
+	Texture* ShadowTexture;
 };

@@ -61,10 +61,10 @@ void HUD::UpdateSpeedometer(float deltaTime)
         float rawSpeed = mCar->GetCurrentSpeed(); //Just merged, leaving a comment to push -- Carsen Mendoza
 
         //scale to reasonable display speed (0-100)
-        float displaySpeed = fabsf(rawSpeed) * (100.0f / 3000.0f);
+        float displaySpeed = mCar->GetCurrentSpeed() / 20;
 
         //clamp to 0-100 range
-        displaySpeed = Math::Clamp(displaySpeed, 0.0f, 100.0f);
+        displaySpeed = Math::Clamp(displaySpeed, 0.0f, mCar->GetCurrentSpeed());
 
         if (rawSpeed < -1.0f) 
         {//display (R) if moving backwards
