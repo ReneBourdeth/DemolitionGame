@@ -55,16 +55,18 @@ void HUD::Update(float deltaTime)
 void HUD::UpdateSpeedometer(float deltaTime)
 {
     //Mya: based on data from CarActor.cpp 
+    //const float maxSpeed = 5500.0f;
+    //const float lowestSpeed = -2500.0f;
     if (mCar)
     {
-        //get raw speed from CarActor (-2500 to 3000)
-        float rawSpeed = mCar->GetCurrentSpeed(); //Just merged, leaving a comment to push -- Carsen Mendoza
+        //get raw speed from CarActor (-2500 to 5500)
+        float rawSpeed = mCar->GetCurrentSpeed(); 
 
-        //scale to reasonable display speed (0-100)
-        float displaySpeed = mCar->GetCurrentSpeed() / 20;
+        //scale to display speed (0-275)
+        float displaySpeed = fabsf(rawSpeed) * (275.0f / 5500.0f);
 
-        //clamp to 0-100 range
-        displaySpeed = Math::Clamp(displaySpeed, 0.0f, mCar->GetCurrentSpeed());
+        //clamp to 0-275 range
+        displaySpeed = Math::Clamp(displaySpeed, 0.0f, 275.0f);
 
         if (rawSpeed < -1.0f) 
         {//display (R) if moving backwards
@@ -82,7 +84,6 @@ void HUD::UpdateSpeedometer(float deltaTime)
         mSpeedText = "0 mph";
     }
 }
-
 
 //sameen
 void HUD::UpdateHealthBar(float deltaTime)
