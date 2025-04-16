@@ -174,7 +174,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         const float decelRate = 5.0f;        // Deceleration rate
 
         //========= Boundary Avoidance Logic --- Carsen =============
-        const float boundaryRadius = 20000.0f;
+        const float boundaryRadius = 25000.0f;
         const float boundaryBuffer = 2000.0f; //How early we start avoiding
         Vector3 pos = GetPosition();
         Vector3 fromCenter = pos - Vector3(0, 0, 0);
@@ -258,7 +258,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         mMoveComp->SetAngularSpeed(angularSpeed);
 
         //Target reached?
-        if (distanceSq <= 100.0f)
+        if (distanceSq <= 1.0f)
         {
             mHasTarget = false;
             currentBehavior = CPUBehavior::Idle;
