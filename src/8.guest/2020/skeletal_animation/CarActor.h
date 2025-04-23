@@ -36,7 +36,8 @@ public:
 
 	class MoveComponent* mMoveComp;
 
-	struct RewindState {//sameen
+	struct RewindState
+	{					  //sameen
 		Vector3 position;//sameen
 		Quaternion rotation;//sameen
 		float speed;//sameen
@@ -44,7 +45,7 @@ public:
 
 	// rewind code
 	//static const int kMaxRewindFrames = 180; // 3 seconds at 60fps //sameen
-	static const int kMaxRewindFrames = 300; //5 seconds at 60fps //sameen
+	static const int kMaxRewindFrames = 180; //5 seconds at 60fps //sameen
 
 	std::vector<RewindState> mRewindBuffer; //sameen
 	bool isRewinding = false;//sameen
