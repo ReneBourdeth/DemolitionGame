@@ -20,6 +20,23 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mCurrentSpeed(0.0f),
 	mSpeedIncrementTimer(0.0f)
 {
+	//Added audio components
+	mAudioComp = new AudioComponent(this); //Rene
+
+	mAudioComp->PlayEvent("event:/CarAcceleration");
+
+	mCarAcceleration = mAudioComp->PlayEvent("event:/CarAcceleration");
+	mCarAcceleration.SetPaused(true);
+
+	mCarStarting = mAudioComp->PlayEvent("event:/CarStarting");
+	mCarStarting.SetPaused(true);
+
+	mCarHorn = mAudioComp->PlayEvent("event:/CarHorn");
+	mCarHorn.SetPaused(true);
+
+	mCarDrift = mAudioComp->PlayEvent("event:/CarDrift");
+	mCarDrift.SetPaused(true);
+
 	//SetPosition(Vector3(3000, 3000, 0));
 	SetScale(140.0);
 	Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
@@ -41,23 +58,6 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	Shadow->SetScale(18.0f);
 	MeshComponent* mc = new MeshComponent(Shadow);
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
-
-	//Added audio components
-	mAudioComp = new AudioComponent(this); //Rene
-
-	mAudioComp->PlayEvent("event:/CarAcceleration");
-
-	mCarAcceleration = mAudioComp->PlayEvent("event:/CarAcceleration");
-	mCarAcceleration.SetPaused(true);
-
-	mCarStarting = mAudioComp->PlayEvent("event:/CarStarting");
-	mCarStarting.SetPaused(true);
-
-	mCarHorn = mAudioComp->PlayEvent("event:/CarHorn");
-	mCarHorn.SetPaused(true);
-
-	mCarDrift = mAudioComp->PlayEvent("event:/CarDrift");
-	mCarDrift.SetPaused(true);
 
 }
 
