@@ -1,7 +1,7 @@
 // ----------------------------------------------------------------
 // From Game Programming in C++ by Sanjay Madhav
 // Copyright (C) 2017 Sanjay Madhav. All rights reserved.
-// 
+//
 // Released under the BSD License
 // See LICENSE in root directory for full details.
 // ----------------------------------------------------------------
@@ -36,6 +36,20 @@ public:
 
 	class MoveComponent* mMoveComp;
 
+	struct RewindState {//sameen
+		Vector3 position;//sameen
+		Quaternion rotation;//sameen
+		float speed;//sameen
+	};
+
+	// rewind code
+	//static const int kMaxRewindFrames = 180; // 3 seconds at 60fps //sameen
+	static const int kMaxRewindFrames = 300; //5 seconds at 60fps //sameen
+
+	std::vector<RewindState> mRewindBuffer; //sameen
+	bool isRewinding = false;//sameen
+	int rewindFrame = 0;//sameen
+
 private:
 	void collisionDetect();
 	int HP;
@@ -47,11 +61,14 @@ private:
 	float mTimeSinceLastIncrease = 0.0f;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
+	//Carson
+	// Sets the total amount of boost
+	int boost = 500;
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1
 	//and just look at the speed. Whatever object has the higher speed deals damage
-	//unless that object is inanimate. 
+	//unless that object is inanimate.
 	BoxComponent* mHitBox;
 	Game* mGame;
 
