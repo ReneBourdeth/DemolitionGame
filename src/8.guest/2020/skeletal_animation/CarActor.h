@@ -13,6 +13,7 @@
 #include "Game.h"
 #include "CPUActor.h"
 #include "Texture.h"
+#include "SoundEvent.h"
 
 
 
@@ -47,6 +48,11 @@ private:
 	float mTimeSinceLastIncrease = 0.0f;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
+	class AudioComponent* mAudioComp;
+	SoundEvent mCarDrift;
+	SoundEvent mCarStarting;
+	SoundEvent mCarAcceleration;
+	SoundEvent mCarHorn;
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1

@@ -29,6 +29,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpAnimation.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpAnimator.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AssimpVertex.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AudioComponent.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\AudioSystem.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Barrarerer.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\boneTransform.h" />
@@ -83,6 +84,7 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpActor.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpAnimation.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AssimpAnimator.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AudioComponent.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\AudioSystem.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Barrarerer.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp" />

@@ -12,6 +12,7 @@
 #include <algorithm>
 #include "Renderer.h"
 #include "AudioSystem.h"
+#include "AudioComponent.h"
 #include "PhysWorld.h"
 #include "Actor.h"
 #include "UIScreen.h"

@@ -12,6 +12,7 @@
 #include "Renderer.h"
 #include "CarCamera.h"
 #include "MoveComponent.h"
+#include "AudioComponent.h"
 #include "AssimpAnimation.h"
 
 CarActor::CarActor(::Game* game) //Rene && Justin && Anand
@@ -40,6 +41,24 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	Shadow->SetScale(18.0f);
 	MeshComponent* mc = new MeshComponent(Shadow);
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
+
+	//Added audio components
+	mAudioComp = new AudioComponent(this); //Rene
+
+	mAudioComp->PlayEvent("event:/CarAcceleration");
+
+	mCarAcceleration = mAudioComp->PlayEvent("event:/CarAcceleration");
+	mCarAcceleration.SetPaused(true);
+
+	mCarStarting = mAudioComp->PlayEvent("event:/CarStarting");
+	mCarStarting.SetPaused(true);
+
+	mCarHorn = mAudioComp->PlayEvent("event:/CarHorn");
+	mCarHorn.SetPaused(true);
+
+	mCarDrift = mAudioComp->PlayEvent("event:/CarDrift");
+	mCarDrift.SetPaused(true);
+
 }
 
 void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
@@ -176,18 +195,55 @@ void CarActor::ActorInput(const uint8_t* keys)
 
 		float angularSpeed = 0.0f;
 
+		//Keys for sound
+		bool noDrivingKeys = !keys[SDL_SCANCODE_W] && !keys[SDL_SCANCODE_S]; //Rene
+		bool noDriftKeys = !keys[SDL_SCANCODE_D] && !keys[SDL_SCANCODE_A];
+		bool noHornKeys = !keys[SDL_SCANCODE_SPACE];
+
+		mCarStarting.SetPaused(false);
+
+		//Car sounds
+		if (noDrivingKeys && mCarAcceleration.IsValid())//Rene
+		{
+			mCarAcceleration.SetPaused(true);
+			mCarAcceleration.Restart();
+		}
+
+		if (noDriftKeys && mCarDrift.IsValid())//Rene
+		{
+			mCarDrift.SetPaused(true);
+			mCarDrift.Restart();
+		}
+
+		if (noHornKeys && mCarHorn.IsValid())//Rene
+		{
+			mCarHorn.SetPaused(true);
+			mCarHorn.Restart();
+		}
+
+		if (keys[SDL_SCANCODE_SPACE])//Rene
+		{
+			mCarHorn.SetPaused(false);
+		}
+
+
 		// Movement controls
 		if (keys[SDL_SCANCODE_W])
 		{
 			mCurrentSpeed += speedIncrement * deltaTime;
 			if (mCurrentSpeed > maxSpeed)
 				mCurrentSpeed = maxSpeed;
+			mCarAcceleration.SetPaused(false);
+			mCarStarting.SetPaused(true);
 		}
 		else if (keys[SDL_SCANCODE_S])
 		{
 			mCurrentSpeed -= speedIncrement * deltaTime;
 			if (mCurrentSpeed < lowestSpeed)
 				mCurrentSpeed = lowestSpeed;
+
+			mCarAcceleration.SetPaused(false);
+			mCarStarting.SetPaused(true);
 		}
 		else
 		{
@@ -208,10 +264,12 @@ void CarActor::ActorInput(const uint8_t* keys)
 		if (keys[SDL_SCANCODE_A])
 		{
 			angularSpeed = -Math::Pi;
+			mCarDrift.SetPaused(false);
 		}
 		if (keys[SDL_SCANCODE_D])
 		{
 			angularSpeed = Math::Pi;
+			mCarDrift.SetPaused(false);
 		}
 
 		mMoveComp->SetForwardSpeed(mCurrentSpeed);
