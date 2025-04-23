@@ -64,12 +64,12 @@ void HUD::UpdateSpeedometer(float deltaTime)
 
         if (rawSpeed < -1.0f) 
         {//display (R) if moving backwards
-            mSpeedText = std::to_string((int)displaySpeed) + " mph (R)";
+            mSpeedText = std::to_string((int)displaySpeed / 5) + " mph (R)";
         }
 
         else 
         {
-            mSpeedText = std::to_string((int)displaySpeed) + " mph";
+            mSpeedText = std::to_string((int)displaySpeed / 5) + " mph";
         }
     }
 

@@ -33,7 +33,7 @@ CPUActor::CPUActor(Game* game)
     healthBar->Display(this);
 
     Shadow = new Actor(game);
-    Shadow->SetScale(18.0f);
+    Shadow->SetScale(35.0f);
     MeshComponent* mc = new MeshComponent(Shadow);
     mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
