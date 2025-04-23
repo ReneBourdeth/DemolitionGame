@@ -419,28 +419,28 @@ void Game::LoadData()
 	if (10 < map && map <= 20) {
 		a = new TrackActorSQUARE(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
 	if (20 < map && map <= 30) {
 		a = new TrackActorU(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(4000, -5500, -300)); //Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(4000, -5500, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
 	if (map == 31) {
 		a = new TrackActorY(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		//a = new Traficcone(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
@@ -487,8 +487,8 @@ void Game::LoadData()
 		CPUActor* cpu = new CPUActor(this);
 
 		// Generate a random position in a specified range
-		float x = -20000.0f + static_cast<float>(rand() % 30000); // Range: [-20000, 20000]
-		float y = -20000.0f + static_cast<float>(rand() % 30000); // Range: [-20000, 20000]
+		float x = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
+		float y = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
 
 		cpu->SetPosition(Vector3(x, y, 0.0f));
 	}

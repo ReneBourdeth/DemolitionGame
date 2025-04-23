@@ -66,7 +66,7 @@ void HPEffect::UpdateActor(float deltaTime)
 			}
 		}
 		// Follow owner position
-		Vector3 pos = owner->GetPosition() + Vector3(0, 0, 300); // Adjust offset as needed
+		Vector3 pos = owner->GetPosition() + Vector3(0, 0, 900); // Adjust offset as needed
 		SetPosition(pos);
 	}
 }

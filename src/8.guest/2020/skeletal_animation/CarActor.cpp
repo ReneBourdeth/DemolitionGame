@@ -60,7 +60,7 @@ void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
 void CarActor::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
-	Shadow->SetPosition(GetPosition()-Vector3(0,0,255));
+	Shadow->SetPosition(GetPosition()-Vector3(0,0,250));
 
 	if (stunned)
 	{
