@@ -184,6 +184,37 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActorY.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\HPEffect.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack1A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack5B.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack1B.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack2A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack2B.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack3A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack3B.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack4A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack4B.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack5A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -343,6 +374,39 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActorY.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\HPEffect.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack1A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack1B.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack2A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack2B.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack3A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack3B.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack4A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack4B.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack5A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack5B.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

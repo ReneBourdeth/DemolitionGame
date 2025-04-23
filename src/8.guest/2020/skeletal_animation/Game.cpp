@@ -47,6 +47,16 @@
 #include "TrackActorU.h"//caden
 #include "Grandstand.h"//caden
 #include "TrackActorY.h"//cADEN
+#include "RockTrack1A.h"//caden
+#include "RockTrack1B.h"//caden
+#include "RockTrack2A.h"//caden
+#include "RockTrack2B.h"//caden
+#include "RockTrack3A.h"//caden
+#include "RockTrack3B.h"//caden
+#include "RockTrack4A.h"//caden
+#include "RockTrack4B.h"//caden
+#include "RockTrack5A.h"//caden
+#include "RockTrack5B.h"//caden
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
