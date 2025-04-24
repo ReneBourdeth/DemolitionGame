@@ -23,8 +23,6 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	//Added audio components
 	mAudioComp = new AudioComponent(this); //Rene
 
-	mAudioComp->PlayEvent("event:/CarAcceleration");
-
 	mCarAcceleration = mAudioComp->PlayEvent("event:/CarAcceleration");
 	mCarAcceleration.SetPaused(true);
 
@@ -185,6 +183,37 @@ void CarActor::ActorInput(const uint8_t* keys)
 	mMoveComp->SetForwardSpeed(mCurrentSpeed);
 	mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
 
+	//Keys for sound
+	bool noDrivingKeys = !keys[SDL_SCANCODE_W] && !keys[SDL_SCANCODE_S]; //Rene
+	bool noDriftKeys = !keys[SDL_SCANCODE_D] && !keys[SDL_SCANCODE_A];
+	bool noHornKeys = !keys[SDL_SCANCODE_SPACE];
+
+	mCarStarting.SetPaused(false);
+
+	//Car sounds
+	if (noDrivingKeys && mCarAcceleration.IsValid())//Rene
+	{
+		mCarAcceleration.SetPaused(true);
+		mCarAcceleration.Restart();
+	}
+
+	if (noDriftKeys && mCarDrift.IsValid())//Rene
+	{
+		mCarDrift.SetPaused(true);
+		mCarDrift.Restart();
+	}
+
+	if (noHornKeys && mCarHorn.IsValid())//Rene
+	{
+		mCarHorn.SetPaused(true);
+		mCarHorn.Restart();
+	}
+
+	if (keys[SDL_SCANCODE_SPACE])//Rene
+	{
+		mCarHorn.SetPaused(false);
+	}
+
 	if (!stunned) //Carsen & Mya
 	{
 		// Speed parameters
@@ -194,38 +223,6 @@ void CarActor::ActorInput(const uint8_t* keys)
 		const float decelerationRate = 5.0f;
 
 		float angularSpeed = 0.0f;
-
-		//Keys for sound
-		bool noDrivingKeys = !keys[SDL_SCANCODE_W] && !keys[SDL_SCANCODE_S]; //Rene
-		bool noDriftKeys = !keys[SDL_SCANCODE_D] && !keys[SDL_SCANCODE_A];
-		bool noHornKeys = !keys[SDL_SCANCODE_SPACE];
-
-		mCarStarting.SetPaused(false);
-
-		//Car sounds
-		if (noDrivingKeys && mCarAcceleration.IsValid())//Rene
-		{
-			mCarAcceleration.SetPaused(true);
-			mCarAcceleration.Restart();
-		}
-
-		if (noDriftKeys && mCarDrift.IsValid())//Rene
-		{
-			mCarDrift.SetPaused(true);
-			mCarDrift.Restart();
-		}
-
-		if (noHornKeys && mCarHorn.IsValid())//Rene
-		{
-			mCarHorn.SetPaused(true);
-			mCarHorn.Restart();
-		}
-
-		if (keys[SDL_SCANCODE_SPACE])//Rene
-		{
-			mCarHorn.SetPaused(false);
-		}
-
 
 		// Movement controls
 		if (keys[SDL_SCANCODE_W])
