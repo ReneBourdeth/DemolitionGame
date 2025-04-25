@@ -417,11 +417,11 @@ void Game::LoadData()
 		a->SetPosition(Vector3(0, -5500, -300));
 		if (rand() % 1 == 1) {
 			a = new RockTrack1A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else{
 			a = new RockTrack1B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
@@ -433,11 +433,11 @@ void Game::LoadData()
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		if (rand() % 1 == 1) {
 			a = new RockTrack2A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else {
 			a = new RockTrack2B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
@@ -453,11 +453,11 @@ void Game::LoadData()
 		a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
 		if (rand() % 1 == 1) {
 			a = new RockTrack3A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else {
 			a = new RockTrack3B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
@@ -469,11 +469,11 @@ void Game::LoadData()
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		if (rand() % 1 == 1) {
 			a = new RockTrack4A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else {
 			a = new RockTrack4B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
