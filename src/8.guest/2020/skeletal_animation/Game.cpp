@@ -464,6 +464,8 @@ void Game::LoadData()
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");
 
+	mAudioSystem->PlayEvent("event:/StartEngines");
+
 	// Enable relative mouse mode for camera look
 	SDL_SetRelativeMouseMode(SDL_TRUE);
 	// Make an initial call to get relative to clear out

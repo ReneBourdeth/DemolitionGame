@@ -11,6 +11,7 @@
 #include "Mesh.h"
 #include "MeshComponent.h"
 #include "CarActor.h"
+#include "SoundEvent.h"
 
 class MeshComponent;
 class Mesh;
@@ -32,4 +33,5 @@ protected:
 	std::list<Mesh*> kaboomMeshes;
 	bool play;
 	float frameDelay;
+	class AudioComponent* mAudioComp;
 };

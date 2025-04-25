@@ -15,8 +15,6 @@
 #include "Texture.h"
 #include "SoundEvent.h"
 
-
-
 class CarActor : public AssimpActor //Renee
 {
 public:
@@ -48,11 +46,6 @@ private:
 	float mTimeSinceLastIncrease = 0.0f;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
-	class AudioComponent* mAudioComp;
-	SoundEvent mCarDrift;
-	SoundEvent mCarStarting;
-	SoundEvent mCarAcceleration;
-	SoundEvent mCarHorn;
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1
@@ -68,4 +61,11 @@ private:
 
 	Actor* Shadow;
 	Texture* ShadowTexture;
+
+	//Audio components by Rene
+	class AudioComponent* mAudioComp;
+	SoundEvent mCarDrift;
+	SoundEvent mCarStarting;
+	SoundEvent mCarAcceleration;
+	SoundEvent mCarHorn;
 };

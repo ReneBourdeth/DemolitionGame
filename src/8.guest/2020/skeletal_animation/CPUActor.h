@@ -13,6 +13,7 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 #include "KaboomEffect.h"
 #include "HPEffect.h"
 #include "Game.h"
+#include "SoundEvent.h"
 
 
 enum class CPUBehavior
@@ -40,6 +41,8 @@ public:
     BoxComponent* getHitBox() { return mHitBox; }
 
 private:
+    class AudioComponent* mAudioComp;
+
     void collisionDetect();
     int HP;
     BoxComponent* mHitBox;

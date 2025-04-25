@@ -151,6 +151,7 @@ void CarActor::collisionDetect()
 	{
 		if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()) && (collisionCooldown <= 0.0f))
 		{
+			mAudioComp->PlayEvent("event:/CarCrash");
 			//Get the player speed and the CPU speed to determine who damages / pushes who.
 			float playerSpeed = getSpeed();
 			float cpuSpeed = cpu->getSpeed();

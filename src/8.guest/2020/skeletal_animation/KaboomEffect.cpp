@@ -3,9 +3,13 @@
 
 #include "KaboomEffect.h"
 #include "Renderer.h"
+#include "AudioComponent.h"
 
 KaboomEffect::KaboomEffect(Game* game) : Actor(game)
 {
+	//Added audio components
+	mAudioComp = new AudioComponent(this); //Rene
+
 	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom2.gpmesh"));
 	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom3.gpmesh"));
 	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom4.gpmesh"));
@@ -67,6 +71,7 @@ void KaboomEffect::UpdateActor(float deltaTime)
 
 void KaboomEffect::Kaboom()
 {
+	mAudioComp->PlayEvent("event:/Explosion");
 	SetScale(20.0f);
 	play = true; 
 }
