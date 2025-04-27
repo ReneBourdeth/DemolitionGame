@@ -42,19 +42,25 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
 
-void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
+void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
     int damage = int(impactSpeed * 0.25f);
-    HP -= damage * 0.05; //further decrease the damage.
-    //if speed = 2000, 25% = 500. 5% of 500 = 25
+    HP -= damage * 0.05f;
 
-//Stun the car for a short period
     stunned = true;
-    stunTimer = 1.5f; //stun duration in seconds
+    stunTimer = 1.5f;
 
-    //Apply knockback even if stunned
-    mCurrentSpeed += impactSpeed;
-    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+    //Get the car's forward and right directions for better collisions
+    Vector3 forward = GetForward(); //Added by Carsen
+    Vector3 right = GetRight();
+
+    //Project impact direction onto car's forward and right vectors
+    float forwardImpact = Vector3::Dot(ImpactDirection, forward); //How much the impact pushes forward/backward?
+    float strafeImpact = Vector3::Dot(ImpactDirection, right);    //How much the impact pushes sideways?
+
+    //Apply scaled impacts
+    mMoveComp->SetForwardSpeed(mMoveComp->GetForwardSpeed() + forwardImpact * (1.5*impactSpeed));
+    mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + strafeImpact * (1.5*impactSpeed));
 }
 
 void CarActor::UpdateActor(float deltaTime)
@@ -73,7 +79,6 @@ void CarActor::UpdateActor(float deltaTime)
         {
             mCurrentSpeed += 100;
         }
-
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
@@ -129,6 +134,24 @@ void CarActor::UpdateActor(float deltaTime)
     {
         isRewinding = false; //stop if buffer ends
     }//sameen's code till here
+
+    //===================================== Carsen ================================
+        //Noticed that the new collision, after sending a car / you in a direction, never STOPS sending
+        //you in that direction. So, this is to help brake the cars in a particular direction too.
+    if (mMoveComp->GetStrafeSpeed() > 0.0f)
+    {
+        mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - 55.0f);
+        if (mMoveComp->GetStrafeSpeed() < 0.0f)
+            mMoveComp->SetStrafeSpeed(0.0f);
+    }
+    else if (mMoveComp->GetStrafeSpeed() < 0.0f)
+    {
+        mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + 55.0f);
+        if (mMoveComp->GetStrafeSpeed() > 0.0f)
+            mMoveComp->SetStrafeSpeed(0.0f);
+    }
+    //================================================================================
+
 }
 
 void CarActor::collisionDetect()
@@ -146,16 +169,6 @@ void CarActor::collisionDetect()
     AABB actorBox(min, max);
     mHitBox->SetObjectBox(actorBox);
 
-    //NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
-    //NewSphere->SetScale(5.0f);
-    //MeshComponent* mc = new MeshComponent(NewSphere);
-    //mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
-
-    //NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
-    //NewSphere2->SetScale(5.0f);
-    //mc = new MeshComponent(NewSphere2);
-    //mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
-
     for each (CPUActor * cpu in mGame->GetCPUS())
     {
         if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()) && (collisionCooldown <= 0.0f))
@@ -164,21 +177,24 @@ void CarActor::collisionDetect()
             float playerSpeed = getSpeed();
             float cpuSpeed = cpu->getSpeed();
 
+            Vector3 impactDirection = cpu->GetPosition() - GetPosition();
+            impactDirection.Normalize();
+
             if (fabs(playerSpeed) > fabs(cpuSpeed))
             {
                 //Player has more speed, transfer some speed or effect to CPU
-                cpu->applyImpact(playerSpeed);
+                cpu->applyImpact(playerSpeed, impactDirection);
             }
             else if (fabs(cpuSpeed) > fabs(playerSpeed))
             {
                 //CPU has more speed, transfer some speed or effect to player
-                applyImpact(cpuSpeed);
+                applyImpact(cpuSpeed, impactDirection);
             }
             else
             {
                 //Equal speed — maybe bounce or apply minor effect to both?
-                applyImpact(cpuSpeed * 0.5f);
-                cpu->applyImpact(playerSpeed * 0.5f);
+                applyImpact(cpuSpeed * 0.5f, impactDirection);
+                cpu->applyImpact(playerSpeed * 0.5f, impactDirection);
             }
             collisionCooldown = 0.5f;
         }

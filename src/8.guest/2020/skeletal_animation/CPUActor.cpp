@@ -38,22 +38,27 @@ CPUActor::CPUActor(Game* game)
     mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
 }
 
-void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
+void CPUActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
     int damage = int(impactSpeed * 0.25f);
-    HP -= damage * 0.05; //further decrease the damage.
-    //if speed = 2000, 25% = 500. 5% of 500 = 25
+    HP -= damage * 0.05f;
 
-    //Stun the car for a short period
     stunned = true;
-    stunTimer = 1.5f; //stun duration in seconds
+    stunTimer = 1.5f;
 
-    //Apply knockback even if stunned
-    mCurrentSpeed += impactSpeed; //There is no way to give it a strafe speed; so you better pray the car is
-                                  //looking in the same way as you or else it'll ZOOM to the
-                                  //left or right of you. Nothing I can do right now.
-    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+    // Get the car's forward and right directions
+    Vector3 forward = GetForward(); //Added by Carsen to get better collisions.
+    Vector3 right = GetRight();
+
+    // Project impact direction onto car's forward and right vectors
+    float forwardImpact = Vector3::Dot(ImpactDirection, forward); //How much the impact pushes forward/backward?
+    float strafeImpact = Vector3::Dot(ImpactDirection, right);    //How much the impact pushes sideways?
+
+    // Apply scaled impacts
+    mMoveComp->SetForwardSpeed(mMoveComp->GetForwardSpeed() + forwardImpact * (1.5*impactSpeed));
+    mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + strafeImpact * (1.5*impactSpeed));
 }
+
 
 // Anand & Carson
 void CPUActor::UpdateActor(float deltaTime)
@@ -125,6 +130,24 @@ void CPUActor::UpdateActor(float deltaTime)
     if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
         collisionCooldown -= deltaTime;
 
+
+    //===================================== Carsen ================================
+        //Noticed that the new collision, after sending a car / you in a direction, never STOPS sending
+        //you in that direction. So, this is to help brake the cars in a particular direction too.
+    if (mMoveComp->GetStrafeSpeed() > 0.0f)
+    {
+        mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - 55.0f);
+        if (mMoveComp->GetStrafeSpeed() < 0.0f)
+            mMoveComp->SetStrafeSpeed(0.0f);
+    }
+    else if (mMoveComp->GetStrafeSpeed() < 0.0f)
+    {
+        mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + 55.0f);
+        if (mMoveComp->GetStrafeSpeed() > 0.0f)
+            mMoveComp->SetStrafeSpeed(0.0f);
+    }
+    //================================================================================
+
 }
 
 void CPUActor::collisionDetect()
@@ -140,6 +163,10 @@ void CPUActor::collisionDetect()
                 //Get the player speed and the CPU speed to determine who damages / pushes who.
                 float thisSpeed = getSpeed();
                 float otherSpeed = cpu->getSpeed();
+
+                Vector3 impactDirection = cpu->GetPosition() - GetPosition();
+                impactDirection.Normalize();
+
                 if (fabs(thisSpeed) > fabs(otherSpeed)) //get absolute values of speeds. Negative direction technically less speed - Carsen
                 {
                     //Let others figure out if they've been hit.
@@ -147,12 +174,12 @@ void CPUActor::collisionDetect()
                 else if (fabs(otherSpeed) > fabs(thisSpeed))
                 {
                     //applyImpact.
-                    applyImpact(thisSpeed);
+                    applyImpact(thisSpeed, impactDirection);
                 }
                 else
                 {
                     //Equal speed. They'll both applyImpact themselves.
-                    applyImpact(otherSpeed * 0.5f);
+                    applyImpact(otherSpeed * 0.5f, impactDirection);
                 }
                 collisionCooldown = 0.5f; // Set cooldown to avoid infinite re-hits
             }

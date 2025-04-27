@@ -31,7 +31,7 @@ public:
     virtual void UpdateActor(float deltaTime) override;
     void SetTargetPosition(const Vector3& target);
     void ActorInput(const uint8_t* keys) override;
-    void applyImpact(float impactSpeed);
+    void applyImpact(float impactSpeed, const Vector3& impactDirection);
 
     int getSpeed() { return mCurrentSpeed; }
     int getHp() { return HP;  }

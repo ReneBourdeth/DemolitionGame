@@ -23,7 +23,7 @@ public:
 
 	void ActorInput(const uint8_t* keys) override;
 	void UpdateActor(float deltaTime) override;
-	void applyImpact(float impactSpeed); //Carsen / Mya
+	void applyImpact(float impactSpeed, const Vector3& ImpactDirection); //Carsen / Mya
 
 	int getSpeed() { return mCurrentSpeed; }
 
