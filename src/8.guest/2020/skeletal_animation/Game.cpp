@@ -406,8 +406,9 @@ void Game::LoadData()
 	//a = new WorldActor(this); //Caden & Carsen & Carson
 	//a->SetPosition(Vector3(85000.0f, 85000.0f, -300));
 
+	//leaving a comment to push a merge to main. -- Carsen Mendoza
 	srand(time(0));//Caden
-	int map = rand() % 43;//Caden
+	int map = rand() % 32;//Caden
 	
 	if (map <= 10) {
 		a = new TrackActor(this); //Caden
@@ -416,11 +417,11 @@ void Game::LoadData()
 		a->SetPosition(Vector3(0, -5500, -300));
 		if (rand() % 1 == 1) {
 			a = new RockTrack1A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else{
 			a = new RockTrack1B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
@@ -432,11 +433,11 @@ void Game::LoadData()
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		if (rand() % 1 == 1) {
 			a = new RockTrack2A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else {
 			a = new RockTrack2B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
@@ -452,47 +453,47 @@ void Game::LoadData()
 		a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
 		if (rand() % 1 == 1) {
 			a = new RockTrack3A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else {
 			a = new RockTrack3B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (map > 40) {
+	if (map > 31) {
 		a = new TrackActorY(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300)); //Caden
 		if (rand() % 1 == 1) {
 			a = new RockTrack4A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		else {
 			a = new RockTrack4B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
+			a->SetPosition(Vector3(0, -5500, -500));
 		}
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (30 < map && map <= 40) {
-		a = new TrackActor8(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300)); //Caden
-		if (rand() % 1 == 1) {
-			a = new RockTrack5A(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
-		}
-		else {
-			a = new RockTrack5B(this); //Caden
-			a->SetPosition(Vector3(0, -5500, -400));
-		}
-		//a = new Grandstand(this); //Caden
-		//a->SetPosition(Vector3(0, -5500, -300));//Caden
-	}
+	//if (30 < map && map <= 40) {
+	//	a = new TrackActor8(this); //Caden
+	//	a->SetPosition(Vector3(0, -5500, -400));//Caden
+	//	a = new Traficcone(this); //Caden
+	//	a->SetPosition(Vector3(0, -5500, -300)); //Caden
+	//	if (rand() % 1 == 1) {
+	//		a = new RockTrack5A(this); //Caden
+	//		a->SetPosition(Vector3(0, -5500, -400));
+	//	}
+	//	else {
+	//		a = new RockTrack5B(this); //Caden
+	//		a->SetPosition(Vector3(0, -5500, -400));
+	//	}
+	//	//a = new Grandstand(this); //Caden
+	//	//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	//}
 	a = new Barrarerer(this); //Caden
 	a->SetPosition(Vector3(0, -5000, -300)); //Caden
 
