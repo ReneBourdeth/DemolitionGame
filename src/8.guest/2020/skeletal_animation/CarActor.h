@@ -36,6 +36,20 @@ public:
 
 	class MoveComponent* mMoveComp;
 
+	struct RewindState {//sameen
+		Vector3 position;//sameen
+		Quaternion rotation;//sameen
+		float speed;//sameen
+	};
+
+
+	//static const int kMaxRewindFrames = 180; // 3 seconds at 60fps //sameen
+	static const int kMaxRewindFrames = 300; //5 seconds at 60fps //sameen
+
+	std::vector<RewindState> mRewindBuffer; //sameen
+	bool isRewinding = false;//sameen
+	int rewindFrame = 0;//sameen
+
 private:
 	void collisionDetect();
 	int HP;
@@ -47,6 +61,9 @@ private:
 	float mTimeSinceLastIncrease = 0.0f;
 	class CarCamera* mCameraComp;
 	class MeshComponent* mMeshComp;
+	//Carson
+	// Sets the total amount of boost
+	int boost = 500;
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1

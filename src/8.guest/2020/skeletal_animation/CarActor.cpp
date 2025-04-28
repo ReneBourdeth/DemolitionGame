@@ -103,6 +103,32 @@ void CarActor::UpdateActor(float deltaTime)
 	// Update Position
 	SetPosition(playerPos);
 
+
+	if (!isRewinding)//sameen
+	{
+		if (mRewindBuffer.size() >= kMaxRewindFrames)
+		{
+			mRewindBuffer.erase(mRewindBuffer.begin()); //remove oldest
+		}
+
+		RewindState state;
+		state.position = GetPosition();
+		state.rotation = GetRotation();
+		state.speed = mCurrentSpeed;
+		mRewindBuffer.push_back(state);
+	}
+	else if (rewindFrame >= 0 && rewindFrame < mRewindBuffer.size())
+	{
+		RewindState state = mRewindBuffer[rewindFrame];
+		SetPosition(state.position);
+		SetRotation(state.rotation);
+		mCurrentSpeed = state.speed;
+		rewindFrame--;
+	}
+	else
+	{
+		isRewinding = false; //stop if buffer ends
+	}//sameen's code till here
 }
 
 void CarActor::collisionDetect()
@@ -176,6 +202,7 @@ void CarActor::ActorInput(const uint8_t* keys)
 
 		float angularSpeed = 0.0f;
 
+
 		// Movement controls
 		if (keys[SDL_SCANCODE_W])
 		{
@@ -213,6 +240,32 @@ void CarActor::ActorInput(const uint8_t* keys)
 		{
 			angularSpeed = Math::Pi;
 		}
+
+		// rewind with R key
+		if (keys[SDL_SCANCODE_R])//sameen
+		{
+			if (!isRewinding && mRewindBuffer.size() > 0)//sameen
+			{
+				isRewinding = true;//sameen
+				rewindFrame = static_cast<int>(mRewindBuffer.size()) - 1;//sameen
+			}
+		}
+
+		// Carson
+		// Gives the user the power to increase base speed
+		if (keys[SDL_SCANCODE_LSHIFT])
+		{
+			if (boost > 10)
+			{
+				mCurrentSpeed += 3500;
+				// Reduces from the total boost amount per frame when used
+				boost -= 10;
+			}
+		}
+		// Carson
+		// Regenerates the boost amount per frame when not
+		// using boost
+		boost += 2;
 
 		mMoveComp->SetForwardSpeed(mCurrentSpeed);
 		mMoveComp->SetAngularSpeed(angularSpeed);
