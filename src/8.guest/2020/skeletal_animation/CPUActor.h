@@ -75,4 +75,5 @@ private:
     int mDeathFrames = 20;
     bool mIsDying = false; //is enemy dying?
     Actor* Shadow;
+    //Actor* ForwardBall;
 };

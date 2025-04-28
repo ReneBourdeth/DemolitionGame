@@ -80,4 +80,6 @@ private:
 
 	Actor* Shadow;
 	Texture* ShadowTexture;
+
+	//Actor* ForwardBall;
 };

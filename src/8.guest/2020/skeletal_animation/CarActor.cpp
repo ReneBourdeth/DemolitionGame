@@ -35,11 +35,15 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     mGame = game;
     HP = 500;
 
-
 	Shadow = new Actor(game);
 	Shadow->SetScale(35.0f);
 	MeshComponent* mc = new MeshComponent(Shadow);
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
+
+    /*ForwardBall = new Actor(game);
+    mc = new MeshComponent(ForwardBall);
+    mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+    ForwardBall->SetScale(10.0f);*/
 }
 
 void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
@@ -48,7 +52,7 @@ void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //
     HP -= damage * 0.05f;
 
     stunned = true;
-    stunTimer = 1.5f;
+    stunTimer = 0.75f;
 
     //Get the car's forward and right directions for better collisions
     Vector3 forward = GetForward(); //Added by Carsen
@@ -70,20 +74,44 @@ void CarActor::UpdateActor(float deltaTime)
 
     if (stunned)
     {
-        //while stunned, brake.
-        if (mCurrentSpeed > 0.0f)
-        {
-            mCurrentSpeed -= 100;
-        }
-        else if (mCurrentSpeed < 0.0f)
-        {
-            mCurrentSpeed += 100;
-        }
+        // No braking manually -- just let stun slow naturally
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
             stunned = false;
             stunTimer = 0.0f;
+        }
+    }
+
+    if (!stunned)
+    {
+        float decelerationRate = 65.0f;
+        // Brake forward speed
+        if (mCurrentSpeed > 0)
+        {
+            mCurrentSpeed -= decelerationRate * deltaTime;
+            if (mCurrentSpeed < 0)
+                mCurrentSpeed = 0;
+        }
+        else if (mCurrentSpeed < 0)
+        {
+            mCurrentSpeed += decelerationRate * deltaTime;
+            if (mCurrentSpeed > 0)
+                mCurrentSpeed = 0;
+        }
+
+        // Brake strafe speed
+        if (mMoveComp->GetStrafeSpeed() > 0)
+        {
+            mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - decelerationRate);
+            if (mMoveComp->GetStrafeSpeed() < 0)
+                mMoveComp->SetStrafeSpeed(0);
+        }
+        else if (mMoveComp->GetStrafeSpeed() < 0)
+        {
+            mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + decelerationRate);
+            if (mMoveComp->GetStrafeSpeed() > 0)
+                mMoveComp->SetStrafeSpeed(0);
         }
     }
 
@@ -135,23 +163,13 @@ void CarActor::UpdateActor(float deltaTime)
         isRewinding = false; //stop if buffer ends
     }//sameen's code till here
 
-    //===================================== Carsen ================================
-        //Noticed that the new collision, after sending a car / you in a direction, never STOPS sending
-        //you in that direction. So, this is to help brake the cars in a particular direction too.
-    if (mMoveComp->GetStrafeSpeed() > 0.0f)
-    {
-        mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - 55.0f);
-        if (mMoveComp->GetStrafeSpeed() < 0.0f)
-            mMoveComp->SetStrafeSpeed(0.0f);
-    }
-    else if (mMoveComp->GetStrafeSpeed() < 0.0f)
-    {
-        mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + 55.0f);
-        if (mMoveComp->GetStrafeSpeed() > 0.0f)
-            mMoveComp->SetStrafeSpeed(0.0f);
-    }
-    //================================================================================
+    //Vector3 forward = GetForward(); //for debugging purposes. I want to see which way a car is facing.
+    //Vector3 position = GetPosition();
+    //float offsetDistance = 500.0f; //500 units ahead
 
+    //Vector3 ballPosition = position + (forward * offsetDistance);
+
+    //ForwardBall->SetPosition(ballPosition);
 }
 
 void CarActor::collisionDetect()
@@ -160,7 +178,7 @@ void CarActor::collisionDetect()
     // Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
     // Get current actor center position
     Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(250, 250, 300);
+    Vector3 sizeOfBox = Vector3(300, 300, 300);
     // Calculate AABB min/max based on center and extents
     Vector3 min = actorPosition - sizeOfBox;
     Vector3 max = actorPosition + sizeOfBox;
@@ -168,6 +186,9 @@ void CarActor::collisionDetect()
     // Create and set AABB
     AABB actorBox(min, max);
     mHitBox->SetObjectBox(actorBox);
+
+    //MeshComponent* forwardBall = new MeshComponent(ForwardBall);
+    //ForwardBall->SetScale(5.0f);
 
     for each (CPUActor * cpu in mGame->GetCPUS())
     {
@@ -196,7 +217,7 @@ void CarActor::collisionDetect()
                 applyImpact(cpuSpeed * 0.5f, impactDirection);
                 cpu->applyImpact(playerSpeed * 0.5f, impactDirection);
             }
-            collisionCooldown = 0.5f;
+            collisionCooldown = 1.5f;
         }
     }
 }

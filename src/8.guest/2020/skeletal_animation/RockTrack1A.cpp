@@ -9,11 +9,20 @@
 
 //comment so we can push
 RockTrack1A::RockTrack1A(::Game* game)
-	: AssimpActor(game, "Assets/Track/RockTrack1A.obj", 30000.0, "Assets/Track/TrackTexture.png")
+	: AssimpActor(game, "Assets/World/Rocks/CollosalRock.obj", 30000.0, "Assets/World/Rocks/CollosalRock.png")
 {
-	SetScale(350.0);//new //Caden
-	Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
-	SetRotation(q);
+	SetScale(675.0);//new //Caden
+	//Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright
+	//SetRotation(q);
+
+	AssimpActor* FlatRock = new AssimpActor(game, "Assets/World/Rocks/FlatRock.obj", 30000, "Assets/World/Rocks/FlatRock.png");
+	FlatRock->SetScale(1300.0f);
+	FlatRock->SetPosition(Vector3(15000, -5500, -1500));
+
+	FlatRock = new AssimpActor(game, "Assets/World/Rocks/FlatRock.obj", 30000, "Assets/World/Rocks/FlatRock.png");
+	FlatRock->SetScale(1300.0f);
+	FlatRock->SetPosition(Vector3(-18500, -5500, -1250));
+
 }
 
 //void TrackActor::ActorInput(const uint8_t* keys)
