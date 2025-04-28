@@ -536,16 +536,16 @@ void Game::LoadData()
 
 	std::vector<CPUActor*> cpuActors;
 
-	//for (int i = 0; i < numCPUs; ++i)
-	//{
-	//	CPUActor* cpu = new CPUActor(this);
+	for (int i = 0; i < numCPUs; ++i)
+	{
+		CPUActor* cpu = new CPUActor(this);
 
-	//	// Generate a random position in a specified range
-	//	float x = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
-	//	float y = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
+		// Generate a random position in a specified range
+		float x = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
+		float y = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
 
-	//	cpu->SetPosition(Vector3(x, y, 0.0f));
-	//}
+		cpu->SetPosition(Vector3(x, y, 0.0f));
+	}
 
 }
 
