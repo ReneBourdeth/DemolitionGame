@@ -104,31 +104,31 @@ void CarActor::UpdateActor(float deltaTime)
     SetPosition(playerPos);
 
 
-    if (!isRewinding)//sameen
-    {
-        if (mRewindBuffer.size() >= kMaxRewindFrames)
-        {
-            mRewindBuffer.erase(mRewindBuffer.begin()); //remove oldest
-        }
+	if (!isRewinding)//sameen
+	{
+		if (mRewindBuffer.size() >= kMaxRewindFrames)
+		{
+			mRewindBuffer.erase(mRewindBuffer.begin()); //remove oldest
+		}
 
-        RewindState state;
-        state.position = GetPosition();
-        state.rotation = GetRotation();
-        state.speed = mCurrentSpeed;
-        mRewindBuffer.push_back(state);
-    }
-    else if (rewindFrame >= 0 && rewindFrame < mRewindBuffer.size())
-    {
-        RewindState state = mRewindBuffer[rewindFrame];
-        SetPosition(state.position);
-        SetRotation(state.rotation);
-        mCurrentSpeed = state.speed;
-        rewindFrame--;
-    }
-    else
-    {
-        isRewinding = false; //stop if buffer ends
-    }//sameen's code till here
+		RewindState state;
+		state.position = GetPosition();
+		state.rotation = GetRotation();
+		state.speed = mCurrentSpeed;
+		mRewindBuffer.push_back(state);
+	}
+	else if (rewindFrame >= 0 && rewindFrame < mRewindBuffer.size())
+	{
+		RewindState state = mRewindBuffer[rewindFrame];
+		SetPosition(state.position);
+		SetRotation(state.rotation);
+		mCurrentSpeed = state.speed;
+		rewindFrame--;
+	}
+	else
+	{
+		isRewinding = false; //stop if buffer ends
+	}//sameen's code till here
 }
 
 void CarActor::collisionDetect()
@@ -203,34 +203,34 @@ void CarActor::ActorInput(const uint8_t* keys)
         float angularSpeed = 0.0f;
 
 
-        // Movement controls
-        if (keys[SDL_SCANCODE_W])
-        {
-            mCurrentSpeed += speedIncrement * deltaTime;
-            if (mCurrentSpeed > maxSpeed)
-                mCurrentSpeed = maxSpeed;
-        }
-        else if (keys[SDL_SCANCODE_S])
-        {
-            mCurrentSpeed -= speedIncrement * deltaTime;
-            if (mCurrentSpeed < lowestSpeed)
-                mCurrentSpeed = lowestSpeed;
-        }
-        else
-        {
-            if (mCurrentSpeed > 0)
-            {
-                mCurrentSpeed -= decelerationRate * deltaTime;
-                if (mCurrentSpeed < 0)
-                    mCurrentSpeed = 0;
-            }
-            else if (mCurrentSpeed < 0)
-            {
-                mCurrentSpeed += decelerationRate * deltaTime;
-                if (mCurrentSpeed > 0)
-                    mCurrentSpeed = 0;
-            }
-        }
+		// Movement controls
+		if (keys[SDL_SCANCODE_W])
+		{
+			mCurrentSpeed += speedIncrement * deltaTime;
+			if (mCurrentSpeed > maxSpeed)
+				mCurrentSpeed = maxSpeed;
+		}
+		else if (keys[SDL_SCANCODE_S])
+		{
+			mCurrentSpeed -= speedIncrement * deltaTime;
+			if (mCurrentSpeed < lowestSpeed)
+				mCurrentSpeed = lowestSpeed;
+		}
+		else
+		{
+			if (mCurrentSpeed > 0)
+			{
+				mCurrentSpeed -= decelerationRate * deltaTime;
+				if (mCurrentSpeed < 0)
+					mCurrentSpeed = 0;
+			}
+			else if (mCurrentSpeed < 0)
+			{
+				mCurrentSpeed += decelerationRate * deltaTime;
+				if (mCurrentSpeed > 0)
+					mCurrentSpeed = 0;
+			}
+		}
 
         if (keys[SDL_SCANCODE_A])
         {
@@ -267,8 +267,34 @@ void CarActor::ActorInput(const uint8_t* keys)
         // using boost
         boost += 2;
 
-        mMoveComp->SetForwardSpeed(mCurrentSpeed);
-        mMoveComp->SetAngularSpeed(angularSpeed);
+		// rewind with R key
+		if (keys[SDL_SCANCODE_R])//sameen
+		{
+			if (!isRewinding && mRewindBuffer.size() > 0)//sameen
+			{
+				isRewinding = true;//sameen
+				rewindFrame = static_cast<int>(mRewindBuffer.size()) - 1;//sameen
+			}
+		}
+
+		// Carson
+		// Gives the user the power to increase base speed
+		if (keys[SDL_SCANCODE_LSHIFT] && keys[SDL_SCANCODE_W])
+		{
+			if (boost > 10)
+			{
+				mCurrentSpeed += 3500;
+				// Reduces from the total boost amount per frame when used
+				boost -= 10;
+			}
+		}
+		// Carson
+		// Regenerates the boost amount per frame when not
+		// using boost
+		boost += 2;
+
+		mMoveComp->SetForwardSpeed(mCurrentSpeed);
+		mMoveComp->SetAngularSpeed(angularSpeed);
 
         // Adjust horizontal distance of camera based on speed
         if (!Math::NearZero(mCurrentSpeed))
