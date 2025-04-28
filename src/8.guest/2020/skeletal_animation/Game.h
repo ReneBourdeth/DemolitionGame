@@ -88,6 +88,10 @@ public:
 	void removeCPU(class CPUActor* cpu);
 	std::vector<class CPUActor*> GetCPUS() { return mCpuActors; } //Carsen Mendoza
 
+	void addWorldBox(class BoxComponent* box) { worldBoxes.push_back(box); } //we'll never want to remove
+																			//a box from the world boxes.
+	std::vector<class BoxComponent*> GetWorldBoxes() { return worldBoxes; } //access function for worldBoxes
+
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
 
 private:
@@ -129,6 +133,9 @@ private:
 	std::vector<class FloorActor*> mFloors;
 	//need a vector for CPUActors
 	std::vector<class CPUActor*> mCpuActors;
+	//need a vector for the hitboxes of objects (not traffic cone)
+	std::vector<class BoxComponent*> worldBoxes;
+
 	class SpriteComponent* mCrosshair;
 	SoundEvent mMusicEvent;
 

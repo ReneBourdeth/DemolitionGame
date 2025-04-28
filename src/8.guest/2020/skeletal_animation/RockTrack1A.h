@@ -7,6 +7,7 @@
 
 #include <vector>
 #include "AssimpActor.h"
+#include "RockTrack1A.h"
 
 class MoveComponent;
 
