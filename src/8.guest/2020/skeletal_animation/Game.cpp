@@ -525,6 +525,7 @@ void Game::LoadData()
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");
 
 	mAudioSystem->PlayEvent("event:/StartEngines");
+	mAudioSystem->PlayEvent("event:/CrowdCheering");
 
 	// Enable relative mouse mode for camera look
 	SDL_SetRelativeMouseMode(SDL_TRUE);

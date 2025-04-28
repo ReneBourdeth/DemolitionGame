@@ -300,6 +300,7 @@ void CarActor::ActorInput(const uint8_t * keys)
         {
             if (!isRewinding && mRewindBuffer.size() > 0)//sameen
             {
+                mAudioComp->PlayEvent("event:/TimeTravel");
                 isRewinding = true;//sameen
                 rewindFrame = static_cast<int>(mRewindBuffer.size()) - 1;//sameen
             }
@@ -309,6 +310,7 @@ void CarActor::ActorInput(const uint8_t * keys)
         // Gives the user the power to increase base speed
         if (keys[SDL_SCANCODE_LSHIFT])
         {
+            mAudioComp->PlayEvent("event:/CarBoost");
             if (boost > 10)
             {
                 mCurrentSpeed += 3500;

@@ -86,4 +86,6 @@ private:
 	SoundEvent mCarStarting;
 	SoundEvent mCarAcceleration;
 	SoundEvent mCarHorn;
+	SoundEvent mCarBoost;
+	SoundEvent mCarRewind;
 };
