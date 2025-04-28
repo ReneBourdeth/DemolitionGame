@@ -253,7 +253,7 @@ void CarActor::ActorInput(const uint8_t* keys)
 
 		// Carson
 		// Gives the user the power to increase base speed
-		if (keys[SDL_SCANCODE_LSHIFT])
+		if (keys[SDL_SCANCODE_LSHIFT] && keys[SDL_SCANCODE_W])
 		{
 			if (boost > 10)
 			{
