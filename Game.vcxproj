@@ -41,6 +41,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Component.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\CPUActor.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\DialogBox.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\FlatRock.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\FloorActor.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Font.h" />
     <ClInclude Include="src\8.guest\2020\skeletal_animation\Game.h" />
@@ -107,6 +108,7 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Component.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\CPUActor.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\DialogBox.cpp" />
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\FlatRock.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\FloorActor.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Font.cpp" />
     <ClCompile Include="src\8.guest\2020\skeletal_animation\Game.cpp" />

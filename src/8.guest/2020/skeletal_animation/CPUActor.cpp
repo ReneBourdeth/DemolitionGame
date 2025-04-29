@@ -26,6 +26,8 @@ CPUActor::CPUActor(Game* game)
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
+    //game->addCarBox(mHitBox);//Carsen
+
     HP = 200;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
@@ -71,6 +73,7 @@ void CPUActor::UpdateActor(float deltaTime)
     AssimpActor::UpdateActor(deltaTime);
     Shadow->SetPosition(GetPosition() - Vector3(0, 0, 255));
     healthBar->UpdateActor(deltaTime);
+    mLastPosition = GetPosition(); //See note in .h -- Carsen Mendoza
     //============== Collision stuff --- Carsen & Mya ===========================\\
 	// Create and update the AABB for the FPSActor (camera)
     // Get current actor center position

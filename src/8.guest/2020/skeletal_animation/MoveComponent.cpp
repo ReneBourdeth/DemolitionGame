@@ -23,7 +23,6 @@ MoveComponent::MoveComponent(class Actor* owner, int updateOrder)
 
 void MoveComponent::Update(float deltaTime)
 {
-
 	if (!Math::NearZero(mAngularSpeed))
 	{		Quaternion rot = mOwner->GetRotation();
 		float angle = mAngularSpeed * deltaTime;
@@ -38,7 +37,8 @@ void MoveComponent::Update(float deltaTime)
 	if (!Math::NearZero(mForwardSpeed) || !Math::NearZero(mStrafeSpeed))
 	{
 		Vector3 pos = mOwner->GetPosition();
-		pos += mOwner->GetForward() * mForwardSpeed * deltaTime;
+		Vector3 moveForward = mUseOverride ? mForwardOverride : mOwner->GetForward();
+		pos += moveForward * mForwardSpeed * deltaTime;
 		pos += mOwner->GetRight() * mStrafeSpeed * deltaTime;
 		mOwner->SetPosition(pos);
 	}
@@ -87,4 +87,15 @@ void MoveComponent::AddYawAndPitch(float yawAmount, float pitchAmount) //CARSEN 
 
 	//Apply the final rotation to the camera
 	mOwner->SetRotation(finalRotation);
+}
+
+void MoveComponent::SetForwardOverride(const Vector3& dir)
+{
+	mForwardOverride = dir;
+	mUseOverride = true;
+}
+
+void MoveComponent::ClearForwardOverride()
+{
+	mUseOverride = false;
 }

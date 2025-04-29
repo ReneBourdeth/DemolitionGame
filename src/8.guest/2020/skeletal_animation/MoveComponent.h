@@ -8,6 +8,7 @@
 
 #pragma once
 #include "Component.h"
+#include "Math.h"
 
 class MoveComponent : public Component
 {
@@ -29,6 +30,9 @@ public:
 	//This stuff handles the camera's movement.
 	void AddYawAndPitch(float yawAmount, float pitchAmount); //CARSEN MENDOZA -- For turning the camera! Now it works!
 
+	void SetForwardOverride(const Vector3& dir); //Carsen Mendoza used to smoothly collide with objects.
+	void ClearForwardOverride();
+
 protected:
 	float mAngularSpeed;
 	float mForwardSpeed;
@@ -36,4 +40,8 @@ protected:
 	//float mDownSpeed;   //CARSEN MENDOZA -- we want a speed for being able to jump! (Moved. Look at .cpp for details)
 	float mYaw;			//CARSEN MENDOZA
 	float mPitch;		//CARSEN MENDOZA
+
+private:
+	Vector3 mForwardOverride; //Carsen Mendoza---for smooth collisions.
+	bool mUseOverride = false; //How to decide how to use the forward.
 };

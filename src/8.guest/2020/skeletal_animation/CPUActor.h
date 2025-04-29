@@ -39,6 +39,8 @@ public:
     class MoveComponent* mMoveComp;
     BoxComponent* getHitBox() { return mHitBox; }
 
+    const Vector3& GetLastPosition() const { return mLastPosition; } //Carsen Mendoza
+
 private:
     void collisionDetect();
     int HP;
@@ -76,4 +78,6 @@ private:
     bool mIsDying = false; //is enemy dying?
     Actor* Shadow;
     //Actor* ForwardBall;
+    //for collisions with inanimate Objects --- Carsen Mendoza
+    Vector3 mLastPosition;
 };

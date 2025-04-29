@@ -32,6 +32,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
+    //game->addCarBox(mHitBox); //Carsen
     mGame = game;
     HP = 500;
 
@@ -45,6 +46,66 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
     ForwardBall->SetScale(10.0f);*/
 }
+
+//========================== Helper functions by Carsen Mendoza ===================
+Vector2 FindCollisionNormal(const ConvexPolygon& poly, const Vector2& pos)
+{
+    float closestDistSq = FLT_MAX;
+    Vector2 bestNormal;
+
+    for (size_t i = 0; i < poly.mVertices.size(); ++i)
+    {
+        Vector2 p1 = poly.mVertices[i];
+        Vector2 p2 = poly.mVertices[(i + 1) % poly.mVertices.size()];
+
+        Vector2 edge = p2 - p1;
+        Vector2 normal(-edge.y, edge.x); // Perpendicular (90 degrees)
+        normal.Normalize();
+
+        // Find closest point on the edge
+        float t = Vector2::Dot(pos - p1, edge) / edge.LengthSq();
+        t = Math::Clamp(t, 0.0f, 1.0f);
+        Vector2 closestPoint = p1 + edge * t;
+        float distSq = (pos - closestPoint).LengthSq();
+
+        if (distSq < closestDistSq)
+        {
+            closestDistSq = distSq;
+            bestNormal = normal;
+        }
+    }
+
+    return bestNormal;
+}
+
+Vector2 CarActor::GetPosition2D() const
+{
+    Vector3 pos3D = GetPosition();
+    return Vector2(pos3D.x, pos3D.y);
+}
+
+//Set the car's forward facing direction based on 2D vector
+void CarActor::SetForwardFrom2D(const Vector2& dir)
+{
+    //Calculate angle from the direction vector
+    float angle = Math::Atan2(dir.y, dir.x); //Assuming you have Math::Atan2(y, x)
+
+    //Create a quaternion that rotates around Z axis by this angle
+    Quaternion rotation(Vector3::UnitZ, angle); //Rotation around Z
+
+    SetRotation(rotation); //Apply it to your actor
+}
+
+
+// Get 2D version of forward vector (ignore Z)
+Vector2 CarActor::GetForward2D() const
+{
+    Vector3 forward3D = GetForward(); // Assuming you have a GetForward()
+    return Vector2(forward3D.x, forward3D.y);
+}
+
+//=======================================================================================
+
 
 void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
@@ -69,8 +130,54 @@ void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //
 
 void CarActor::UpdateActor(float deltaTime)
 {
+    Vector3 lastGoodPosition = GetPosition();
     Actor::UpdateActor(deltaTime);
     Shadow->SetPosition(GetPosition() - Vector3(0, 0, 250));
+
+    // ========== Carsen Mendoza --- Immediately after movement, validate ==============
+    // Immediately after movement, check for collision
+    bool collided = false;
+    for (FlatRock* rock : GetGame()->GetFlatRocks())
+    {
+        if (Intersect(rock->GetShape(), mHitBox->GetObjectBox()))
+        {
+            // Find collision normal
+            Vector2 collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
+
+            // [NEW]: Push out of collision
+            const float pushbackDistance = 0.1f; // tweak this value
+            Vector2 pushOut = collisionNormal * pushbackDistance;
+            Vector3 currentPos = GetPosition();
+            currentPos.x += pushOut.x;
+            currentPos.y += pushOut.y;
+            SetPosition(currentPos);
+
+            // Get car's current movement
+            Vector2 velocity2D = GetForward2D() * mCurrentSpeed;
+
+            // Project velocity onto wall tangent
+            float intoWall = Vector2::Dot(velocity2D, collisionNormal);
+            Vector2 correctedVelocity = velocity2D - collisionNormal * intoWall;
+
+            // Apply sliding velocity
+            mCurrentSpeed = correctedVelocity.Length();
+            if (mCurrentSpeed > 0.0f)
+            {
+                Vector2 correctedDirection = correctedVelocity;
+                correctedDirection.Normalize();
+
+                Vector3 moveDir(correctedDirection.x, correctedDirection.y, 0.0f);
+                mMoveComp->SetForwardOverride(moveDir);
+                mMoveComp->SetForwardSpeed(mCurrentSpeed);
+            }
+        }
+        else
+        {
+            mMoveComp->ClearForwardOverride();
+            mMoveComp->SetForwardSpeed(0.0f);
+        }
+    }
+
 
     if (stunned)
     {

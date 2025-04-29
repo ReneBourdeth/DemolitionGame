@@ -23,6 +23,7 @@
 #include <iostream>//Caden
 #include <cstdlib>//Caden
 #include <ctime>//Caden
+#include "FlatRock.h"
 
 class Game
 {
@@ -88,9 +89,12 @@ public:
 	void removeCPU(class CPUActor* cpu);
 	std::vector<class CPUActor*> GetCPUS() { return mCpuActors; } //Carsen Mendoza
 
-	void addWorldBox(class BoxComponent* box) { worldBoxes.push_back(box); } //we'll never want to remove
+	//void addCarBox(class BoxComponent* box) { CarBoxes.push_back(box); } //we'll never want to remove
 																			//a box from the world boxes.
-	std::vector<class BoxComponent*> GetWorldBoxes() { return worldBoxes; } //access function for worldBoxes
+	//std::vector<class BoxComponent*> GetCarBoxes() { return CarBoxes; } //access function for worldBoxes
+	void addFlatRock(class FlatRock* rock) { FlatRocks.push_back(rock); }
+	std::vector<class FlatRock*> GetFlatRocks() { return FlatRocks; }
+
 
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
 
@@ -134,7 +138,8 @@ private:
 	//need a vector for CPUActors
 	std::vector<class CPUActor*> mCpuActors;
 	//need a vector for the hitboxes of objects (not traffic cone)
-	std::vector<class BoxComponent*> worldBoxes;
+	std::vector<class BoxComponent*> CarBoxes;
+	std::vector<class FlatRock*> FlatRocks;
 
 	class SpriteComponent* mCrosshair;
 	SoundEvent mMusicEvent;
