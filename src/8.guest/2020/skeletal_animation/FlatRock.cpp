@@ -82,15 +82,15 @@ FlatRock::FlatRock(::Game* game, float Scale, Vector3 location)
     // Compute convex hull from transformed points
     RockShape.mVertices = ComputeConvexHull(mRockPoints);
 
-    for each (Vector2 v in mRockPoints)
-    {
-        //these two spheres are for debug purposes. I need to draw boxes around all of the rocks and objects we spawn.
-        sphere = new Actor(game);
-        MeshComponent* mc = new MeshComponent(sphere);
-        mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
-        sphere->SetScale(20.0f);
-        sphere->SetPosition(Vector3(v.x, v.y, 100));
-    }
+    //for each (Vector2 v in mRockPoints)
+    //{
+    //    //these two spheres are for debug purposes. I need to draw boxes around all of the rocks and objects we spawn.
+    //    sphere = new Actor(game);
+    //    MeshComponent* mc = new MeshComponent(sphere);
+    //    mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+    //    sphere->SetScale(20.0f);
+    //    sphere->SetPosition(Vector3(v.x, v.y, 100));
+    //}
 }
 
 

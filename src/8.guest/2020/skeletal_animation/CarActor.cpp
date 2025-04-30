@@ -149,7 +149,7 @@ void CarActor::UpdateActor(float deltaTime)
             Vector2 collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
 
             //Push out slightly along normal
-            const float pushbackDistance = 0.01f;
+            const float pushbackDistance = -5.0f;
             accumulatedCorrection += collisionNormal * pushbackDistance;
 
             //Project velocity to slide along the wall
