@@ -134,50 +134,57 @@ void CarActor::UpdateActor(float deltaTime)
     Actor::UpdateActor(deltaTime);
     Shadow->SetPosition(GetPosition() - Vector3(0, 0, 250));
 
+    bool collided = false;
+    Vector2 accumulatedCorrection(0.0f, 0.0f);
+    Vector2 finalVelocity = GetForward2D() * mCurrentSpeed;
     // ========== Carsen Mendoza --- Immediately after movement, validate ==============
     // Immediately after movement, check for collision
-    bool collided = false;
     for (FlatRock* rock : GetGame()->GetFlatRocks())
     {
         if (Intersect(rock->GetShape(), mHitBox->GetObjectBox()))
         {
-            // Find collision normal
+            collided = true;
+
+            //Collision response: Find collision normal
             Vector2 collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
 
-            // [NEW]: Push out of collision
-            const float pushbackDistance = 0.1f; // tweak this value
-            Vector2 pushOut = collisionNormal * pushbackDistance;
-            Vector3 currentPos = GetPosition();
-            currentPos.x += pushOut.x;
-            currentPos.y += pushOut.y;
-            SetPosition(currentPos);
+            //Push out slightly along normal
+            const float pushbackDistance = 0.01f;
+            accumulatedCorrection += collisionNormal * pushbackDistance;
 
-            // Get car's current movement
-            Vector2 velocity2D = GetForward2D() * mCurrentSpeed;
-
-            // Project velocity onto wall tangent
-            float intoWall = Vector2::Dot(velocity2D, collisionNormal);
-            Vector2 correctedVelocity = velocity2D - collisionNormal * intoWall;
-
-            // Apply sliding velocity
-            mCurrentSpeed = correctedVelocity.Length();
-            if (mCurrentSpeed > 0.0f)
-            {
-                Vector2 correctedDirection = correctedVelocity;
-                correctedDirection.Normalize();
-
-                Vector3 moveDir(correctedDirection.x, correctedDirection.y, 0.0f);
-                mMoveComp->SetForwardOverride(moveDir);
-                mMoveComp->SetForwardSpeed(mCurrentSpeed);
-            }
-        }
-        else
-        {
-            mMoveComp->ClearForwardOverride();
-            mMoveComp->SetForwardSpeed(0.0f);
+            //Project velocity to slide along the wall
+            float intoWall = Vector2::Dot(finalVelocity, collisionNormal);
+            finalVelocity -= collisionNormal * intoWall;
         }
     }
 
+    if (collided)
+    {
+        // Apply accumulated position correction
+        Vector3 currentPos = GetPosition();
+        currentPos.x += accumulatedCorrection.x;
+        currentPos.y += accumulatedCorrection.y;
+        SetPosition(currentPos);
+
+        // Apply sliding motion
+        mCurrentSpeed = finalVelocity.Length();
+        if (mCurrentSpeed > 0.0f)
+        {
+            Vector2 correctedDirection = finalVelocity;
+            correctedDirection.Normalize();
+
+            Vector3 moveDir(correctedDirection.x, correctedDirection.y, 0.0f);
+            mMoveComp->SetForwardOverride(moveDir);
+            mMoveComp->SetForwardSpeed(mCurrentSpeed);
+        }
+    }
+    else
+    {
+        // If not colliding, restore full velocity (optional, based on design)
+        mMoveComp->ClearForwardOverride();
+        // Don’t forcibly stop — only stop if some other condition dictates it
+        // mMoveComp->SetForwardSpeed(0.0f); ← You can remove this or add a better stop condition
+    }
 
     if (stunned)
     {
