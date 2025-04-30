@@ -26,6 +26,8 @@ CPUActor::CPUActor(Game* game)
     mMoveComp = new MoveComponent(this);
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
+    //game->addCarBox(mHitBox);//Carsen
+
     HP = 200;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
@@ -36,24 +38,34 @@ CPUActor::CPUActor(Game* game)
     Shadow->SetScale(35.0f);
     MeshComponent* mc = new MeshComponent(Shadow);
     mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
+
+    /*ForwardBall = new Actor(game);
+    mc = new MeshComponent(ForwardBall);
+    mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+    ForwardBall->SetScale(10.0f);*/
 }
 
-void CPUActor::applyImpact(float impactSpeed) //Mya & Carsen
+void CPUActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
     int damage = int(impactSpeed * 0.25f);
-    HP -= damage * 0.05; //further decrease the damage.
-    //if speed = 2000, 25% = 500. 5% of 500 = 25
+    HP -= damage * 0.05f;
 
-    //Stun the car for a short period
     stunned = true;
-    stunTimer = 1.5f; //stun duration in seconds
+    stunTimer = 0.750f;
 
-    //Apply knockback even if stunned
-    mCurrentSpeed += impactSpeed; //There is no way to give it a strafe speed; so you better pray the car is
-                                  //looking in the same way as you or else it'll ZOOM to the
-                                  //left or right of you. Nothing I can do right now.
-    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+    // Get the car's forward and right directions
+    Vector3 forward = GetForward(); //Added by Carsen to get better collisions.
+    Vector3 right = GetRight();
+
+    // Project impact direction onto car's forward and right vectors
+    float forwardImpact = Vector3::Dot(ImpactDirection, forward); //How much the impact pushes forward/backward?
+    float strafeImpact = Vector3::Dot(ImpactDirection, right);    //How much the impact pushes sideways?
+
+    // Apply scaled impacts
+    mMoveComp->SetForwardSpeed(mMoveComp->GetForwardSpeed() + forwardImpact * (1.5*impactSpeed));
+    mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + strafeImpact * (1.5*impactSpeed));
 }
+
 
 // Anand & Carson
 void CPUActor::UpdateActor(float deltaTime)
@@ -61,11 +73,12 @@ void CPUActor::UpdateActor(float deltaTime)
     AssimpActor::UpdateActor(deltaTime);
     Shadow->SetPosition(GetPosition() - Vector3(0, 0, 255));
     healthBar->UpdateActor(deltaTime);
+    mLastPosition = GetPosition(); //See note in .h -- Carsen Mendoza
     //============== Collision stuff --- Carsen & Mya ===========================\\
 	// Create and update the AABB for the FPSActor (camera)
     // Get current actor center position
     Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(250, 250, 300);
+    Vector3 sizeOfBox = Vector3(300, 300, 300);
     // Calculate AABB min/max based on center and extents
     Vector3 min = actorPosition - sizeOfBox;
     Vector3 max = actorPosition + sizeOfBox;
@@ -73,7 +86,6 @@ void CPUActor::UpdateActor(float deltaTime)
     // Create and set AABB
     AABB actorBox(min, max);
     mHitBox->SetObjectBox(actorBox);
-
 
     // Update decision timer and decide new target if needed
     mDecisionTimer += deltaTime;
@@ -85,21 +97,44 @@ void CPUActor::UpdateActor(float deltaTime)
 
     if (stunned)
     {
-        //while stunned, brake. 
-        if (mCurrentSpeed > 0)
-        {
-            mCurrentSpeed -= 50;
-        }
-        if (mCurrentSpeed < 0)
-        {
-            mCurrentSpeed += 50;
-        }
-
+        // No braking manually -- just let stun slow naturally
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
             stunned = false;
             stunTimer = 0.0f;
+        }
+    }
+
+    if (!stunned)
+    {
+        float decelerationRate = 65.0f;
+        // Brake forward speed
+        if (mCurrentSpeed > 0)
+        {
+            mCurrentSpeed -= decelerationRate * deltaTime;
+            if (mCurrentSpeed < 0)
+                mCurrentSpeed = 0;
+        }
+        else if (mCurrentSpeed < 0)
+        {
+            mCurrentSpeed += decelerationRate * deltaTime;
+            if (mCurrentSpeed > 0)
+                mCurrentSpeed = 0;
+        }
+
+        // Brake strafe speed
+        if (mMoveComp->GetStrafeSpeed() > 0)
+        {
+            mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - decelerationRate);
+            if (mMoveComp->GetStrafeSpeed() < 0)
+                mMoveComp->SetStrafeSpeed(0);
+        }
+        else if (mMoveComp->GetStrafeSpeed() < 0)
+        {
+            mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + decelerationRate);
+            if (mMoveComp->GetStrafeSpeed() > 0)
+                mMoveComp->SetStrafeSpeed(0);
         }
     }
 
@@ -125,6 +160,13 @@ void CPUActor::UpdateActor(float deltaTime)
     if (collisionCooldown > 0.0f) //Carsen & Mya. Stop collision bugs.
         collisionCooldown -= deltaTime;
 
+    //Vector3 forward = GetForward(); //for debugging purposes. I want to see which way a car is facing.
+    //Vector3 position = GetPosition();
+    //float offsetDistance = 500.0f; //500 units ahead
+
+    //Vector3 ballPosition = position + (forward * offsetDistance);
+
+    //ForwardBall->SetPosition(ballPosition);
 }
 
 void CPUActor::collisionDetect()
@@ -140,6 +182,10 @@ void CPUActor::collisionDetect()
                 //Get the player speed and the CPU speed to determine who damages / pushes who.
                 float thisSpeed = getSpeed();
                 float otherSpeed = cpu->getSpeed();
+
+                Vector3 impactDirection = cpu->GetPosition() - GetPosition();
+                impactDirection.Normalize();
+
                 if (fabs(thisSpeed) > fabs(otherSpeed)) //get absolute values of speeds. Negative direction technically less speed - Carsen
                 {
                     //Let others figure out if they've been hit.
@@ -147,14 +193,14 @@ void CPUActor::collisionDetect()
                 else if (fabs(otherSpeed) > fabs(thisSpeed))
                 {
                     //applyImpact.
-                    applyImpact(thisSpeed);
+                    applyImpact(thisSpeed, impactDirection);
                 }
                 else
                 {
                     //Equal speed. They'll both applyImpact themselves.
-                    applyImpact(otherSpeed * 0.5f);
+                    applyImpact(otherSpeed * 0.5f, impactDirection);
                 }
-                collisionCooldown = 0.5f; // Set cooldown to avoid infinite re-hits
+                collisionCooldown = 0.75f; // Set cooldown to avoid infinite re-hits
             }
         }
     }
@@ -220,7 +266,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         switch (currentBehavior) //Carsen Mendoza
         {
         case CPUBehavior::Chase:
-            mForwardSpeed = 8500.0f; //I think they should drive faster when they're chasing! They should WANT to get you so bad!!
+            mForwardSpeed = 8750.0f; //I think they should drive faster when they're chasing! They should WANT to get you so bad!!
             break;
         case CPUBehavior::Flee:
             mForwardSpeed = 4250.0f;
@@ -316,7 +362,7 @@ void CPUActor::DecideNewTarget()
         if (fabs(playerCar->GetCurrentSpeed()) < fabs(mCurrentSpeed)) //commit to ramming if speed is higher. Why change when about to get a hit? -- Carsen Mendoza
         {
             //Player is generally looking toward CPU => FLEE!!
-            Vector3 fleeTarget = myPos + toCPU * 1500.0f; // Run away further along that direction
+            Vector3 fleeTarget = myPos + toCPU * 1500.0f; //Run away further along that direction
             SetTargetPosition(fleeTarget);
             currentBehavior = CPUBehavior::Flee;
         }

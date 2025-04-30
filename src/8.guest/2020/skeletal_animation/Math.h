@@ -231,6 +231,11 @@ public:
 		return (a.x * b.x + a.y * b.y);
 	}
 
+	static float Cross(const Vector2& a, const Vector2& b)
+	{
+		return a.x * b.y - a.y * b.x;
+	}
+
 	// Lerp from A to B by f
 	static Vector2 Lerp(const Vector2& a, const Vector2& b, float f)
 	{

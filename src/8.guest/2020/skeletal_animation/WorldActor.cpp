@@ -8,7 +8,7 @@
 #include "AssimpAnimation.h"
 
 WorldActor::WorldActor(::Game* game)
-	: AssimpActor(game, "Assets/World/NewMeshTerrain.fbx", 30000.0, "Assets/World/LandNew2.png")
+	: AssimpActor(game, "Assets/World/NewMeshTerrain.fbx", 30000.0, "Assets/World/LandNew3.png")
 {
 	SetScale(500.0);
 	Quaternion q(Vector3::UnitX, Math::PiOver2); //Stands the model upright

@@ -23,7 +23,7 @@ public:
 
 	void ActorInput(const uint8_t* keys) override;
 	void UpdateActor(float deltaTime) override;
-	void applyImpact(float impactSpeed); //Carsen / Mya
+	void applyImpact(float impactSpeed, const Vector3& ImpactDirection); //Carsen / Mya
 
 	int getSpeed() { return mCurrentSpeed; }
 
@@ -33,6 +33,7 @@ public:
 	int GetHP() const { return HP; }//sameen
 	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
 	CarCamera* getCamera() const { return mCameraComp; }
+	//const Vector3& GetLastPosition() const { return mLastPosition; } //Carsen Mendoza
 
 	class MoveComponent* mMoveComp;
 
@@ -50,6 +51,11 @@ public:
 	std::vector<RewindState> mRewindBuffer; //sameen
 	bool isRewinding = false;//sameen
 	int rewindFrame = 0;//sameen
+
+
+	Vector2 GetPosition2D() const; // Carsen Mendoza
+	void SetForwardFrom2D(const Vector2& dir); // Carsen Mendoza
+	Vector2 GetForward2D() const;
 
 private:
 	void collisionDetect();
@@ -80,4 +86,9 @@ private:
 
 	Actor* Shadow;
 	Texture* ShadowTexture;
+
+	//Actor* ForwardBall;
+
+	//for collisions with inanimate Objects --- Carsen Mendoza
+	//Vector3 mLastPosition;
 };

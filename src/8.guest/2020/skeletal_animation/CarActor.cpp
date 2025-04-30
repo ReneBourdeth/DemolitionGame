@@ -32,53 +32,200 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 
     mHitBox = new BoxComponent(this);
     mHitBox->SetShouldRotate(true);
+    //game->addCarBox(mHitBox); //Carsen
     mGame = game;
     HP = 500;
-
 
 	Shadow = new Actor(game);
 	Shadow->SetScale(35.0f);
 	MeshComponent* mc = new MeshComponent(Shadow);
 	mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Effects/Shadow/Shadow.gpmesh"));
+
+    /*ForwardBall = new Actor(game);
+    mc = new MeshComponent(ForwardBall);
+    mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+    ForwardBall->SetScale(10.0f);*/
 }
 
-void CarActor::applyImpact(float impactSpeed) //Mya & Carsen
+//========================== Helper functions by Carsen Mendoza ===================
+Vector2 FindCollisionNormal(const ConvexPolygon& poly, const Vector2& pos)
+{
+    float closestDistSq = FLT_MAX;
+    Vector2 bestNormal;
+
+    for (size_t i = 0; i < poly.mVertices.size(); ++i)
+    {
+        Vector2 p1 = poly.mVertices[i];
+        Vector2 p2 = poly.mVertices[(i + 1) % poly.mVertices.size()];
+
+        Vector2 edge = p2 - p1;
+        Vector2 normal(-edge.y, edge.x); // Perpendicular (90 degrees)
+        normal.Normalize();
+
+        // Find closest point on the edge
+        float t = Vector2::Dot(pos - p1, edge) / edge.LengthSq();
+        t = Math::Clamp(t, 0.0f, 1.0f);
+        Vector2 closestPoint = p1 + edge * t;
+        float distSq = (pos - closestPoint).LengthSq();
+
+        if (distSq < closestDistSq)
+        {
+            closestDistSq = distSq;
+            bestNormal = normal;
+        }
+    }
+
+    return bestNormal;
+}
+
+Vector2 CarActor::GetPosition2D() const
+{
+    Vector3 pos3D = GetPosition();
+    return Vector2(pos3D.x, pos3D.y);
+}
+
+//Set the car's forward facing direction based on 2D vector
+void CarActor::SetForwardFrom2D(const Vector2& dir)
+{
+    //Calculate angle from the direction vector
+    float angle = Math::Atan2(dir.y, dir.x); //Assuming you have Math::Atan2(y, x)
+
+    //Create a quaternion that rotates around Z axis by this angle
+    Quaternion rotation(Vector3::UnitZ, angle); //Rotation around Z
+
+    SetRotation(rotation); //Apply it to your actor
+}
+
+
+// Get 2D version of forward vector (ignore Z)
+Vector2 CarActor::GetForward2D() const
+{
+    Vector3 forward3D = GetForward(); // Assuming you have a GetForward()
+    return Vector2(forward3D.x, forward3D.y);
+}
+
+//=======================================================================================
+
+
+void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
     int damage = int(impactSpeed * 0.25f);
-    HP -= damage * 0.05; //further decrease the damage.
-    //if speed = 2000, 25% = 500. 5% of 500 = 25
+    HP -= damage * 0.05f;
 
-//Stun the car for a short period
     stunned = true;
-    stunTimer = 1.5f; //stun duration in seconds
+    stunTimer = 0.75f;
 
-    //Apply knockback even if stunned
-    mCurrentSpeed += impactSpeed;
-    mMoveComp->SetForwardSpeed(mCurrentSpeed);
+    //Get the car's forward and right directions for better collisions
+    Vector3 forward = GetForward(); //Added by Carsen
+    Vector3 right = GetRight();
+
+    //Project impact direction onto car's forward and right vectors
+    float forwardImpact = Vector3::Dot(ImpactDirection, forward); //How much the impact pushes forward/backward?
+    float strafeImpact = Vector3::Dot(ImpactDirection, right);    //How much the impact pushes sideways?
+
+    //Apply scaled impacts
+    mMoveComp->SetForwardSpeed(mMoveComp->GetForwardSpeed() + forwardImpact * (1.5*impactSpeed));
+    mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + strafeImpact * (1.5*impactSpeed));
 }
 
 void CarActor::UpdateActor(float deltaTime)
 {
+    Vector3 lastGoodPosition = GetPosition();
     Actor::UpdateActor(deltaTime);
     Shadow->SetPosition(GetPosition() - Vector3(0, 0, 250));
 
-    if (stunned)
+    bool collided = false;
+    Vector2 accumulatedCorrection(0.0f, 0.0f);
+    Vector2 finalVelocity = GetForward2D() * mCurrentSpeed;
+    // ========== Carsen Mendoza --- Immediately after movement, validate ==============
+    // Immediately after movement, check for collision
+    for (FlatRock* rock : GetGame()->GetFlatRocks())
     {
-        //while stunned, brake.
+        if (Intersect(rock->GetShape(), mHitBox->GetObjectBox()))
+        {
+            collided = true;
+
+            //Collision response: Find collision normal
+            Vector2 collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
+
+            //Push out slightly along normal
+            const float pushbackDistance = 0.01f;
+            accumulatedCorrection += collisionNormal * pushbackDistance;
+
+            //Project velocity to slide along the wall
+            float intoWall = Vector2::Dot(finalVelocity, collisionNormal);
+            finalVelocity -= collisionNormal * intoWall;
+        }
+    }
+
+    if (collided)
+    {
+        // Apply accumulated position correction
+        Vector3 currentPos = GetPosition();
+        currentPos.x += accumulatedCorrection.x;
+        currentPos.y += accumulatedCorrection.y;
+        SetPosition(currentPos);
+
+        // Apply sliding motion
+        mCurrentSpeed = finalVelocity.Length();
         if (mCurrentSpeed > 0.0f)
         {
-            mCurrentSpeed -= 100;
-        }
-        else if (mCurrentSpeed < 0.0f)
-        {
-            mCurrentSpeed += 100;
-        }
+            Vector2 correctedDirection = finalVelocity;
+            correctedDirection.Normalize();
 
+            Vector3 moveDir(correctedDirection.x, correctedDirection.y, 0.0f);
+            mMoveComp->SetForwardOverride(moveDir);
+            mMoveComp->SetForwardSpeed(mCurrentSpeed);
+        }
+    }
+    else
+    {
+        // If not colliding, restore full velocity (optional, based on design)
+        mMoveComp->ClearForwardOverride();
+        // Don’t forcibly stop — only stop if some other condition dictates it
+        // mMoveComp->SetForwardSpeed(0.0f); ← You can remove this or add a better stop condition
+    }
+
+    if (stunned)
+    {
+        // No braking manually -- just let stun slow naturally
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
             stunned = false;
             stunTimer = 0.0f;
+        }
+    }
+
+    if (!stunned)
+    {
+        float decelerationRate = 65.0f;
+        // Brake forward speed
+        if (mCurrentSpeed > 0)
+        {
+            mCurrentSpeed -= decelerationRate * deltaTime;
+            if (mCurrentSpeed < 0)
+                mCurrentSpeed = 0;
+        }
+        else if (mCurrentSpeed < 0)
+        {
+            mCurrentSpeed += decelerationRate * deltaTime;
+            if (mCurrentSpeed > 0)
+                mCurrentSpeed = 0;
+        }
+
+        // Brake strafe speed
+        if (mMoveComp->GetStrafeSpeed() > 0)
+        {
+            mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - decelerationRate);
+            if (mMoveComp->GetStrafeSpeed() < 0)
+                mMoveComp->SetStrafeSpeed(0);
+        }
+        else if (mMoveComp->GetStrafeSpeed() < 0)
+        {
+            mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + decelerationRate);
+            if (mMoveComp->GetStrafeSpeed() > 0)
+                mMoveComp->SetStrafeSpeed(0);
         }
     }
 
@@ -111,24 +258,32 @@ void CarActor::UpdateActor(float deltaTime)
 			mRewindBuffer.erase(mRewindBuffer.begin()); //remove oldest
 		}
 
-		RewindState state;
-		state.position = GetPosition();
-		state.rotation = GetRotation();
-		state.speed = mCurrentSpeed;
-		mRewindBuffer.push_back(state);
-	}
-	else if (rewindFrame >= 0 && rewindFrame < mRewindBuffer.size())
-	{
-		RewindState state = mRewindBuffer[rewindFrame];
-		SetPosition(state.position);
-		SetRotation(state.rotation);
-		mCurrentSpeed = state.speed;
-		rewindFrame--;
-	}
-	else
-	{
-		isRewinding = false; //stop if buffer ends
-	}//sameen's code till here
+        RewindState state;
+        state.position = GetPosition();
+        state.rotation = GetRotation();
+        state.speed = mCurrentSpeed;
+        mRewindBuffer.push_back(state);
+    }
+    else if (rewindFrame >= 0 && rewindFrame < mRewindBuffer.size())
+    {
+        RewindState state = mRewindBuffer[rewindFrame];
+        SetPosition(state.position);
+        SetRotation(state.rotation);
+        mCurrentSpeed = state.speed;
+        rewindFrame--;
+    }
+    else
+    {
+        isRewinding = false; //stop if buffer ends
+    }//sameen's code till here
+
+    //Vector3 forward = GetForward(); //for debugging purposes. I want to see which way a car is facing.
+    //Vector3 position = GetPosition();
+    //float offsetDistance = 500.0f; //500 units ahead
+
+    //Vector3 ballPosition = position + (forward * offsetDistance);
+
+    //ForwardBall->SetPosition(ballPosition);
 }
 
 void CarActor::collisionDetect()
@@ -137,7 +292,7 @@ void CarActor::collisionDetect()
     // Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
     // Get current actor center position
     Vector3 actorPosition = GetPosition();
-    Vector3 sizeOfBox = Vector3(250, 250, 300);
+    Vector3 sizeOfBox = Vector3(300, 300, 300);
     // Calculate AABB min/max based on center and extents
     Vector3 min = actorPosition - sizeOfBox;
     Vector3 max = actorPosition + sizeOfBox;
@@ -146,15 +301,8 @@ void CarActor::collisionDetect()
     AABB actorBox(min, max);
     mHitBox->SetObjectBox(actorBox);
 
-    //NewSphere->SetPosition(mHitBox->GetObjectBox().mMin); //debug //Carsen & Mya
-    //NewSphere->SetScale(5.0f);
-    //MeshComponent* mc = new MeshComponent(NewSphere);
-    //mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
-
-    //NewSphere2->SetPosition(mHitBox->GetObjectBox().mMax);
-    //NewSphere2->SetScale(5.0f);
-    //mc = new MeshComponent(NewSphere2);
-    //mc->SetMesh(mGame->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
+    //MeshComponent* forwardBall = new MeshComponent(ForwardBall);
+    //ForwardBall->SetScale(5.0f);
 
     for each (CPUActor * cpu in mGame->GetCPUS())
     {
@@ -164,23 +312,26 @@ void CarActor::collisionDetect()
             float playerSpeed = getSpeed();
             float cpuSpeed = cpu->getSpeed();
 
+            Vector3 impactDirection = cpu->GetPosition() - GetPosition();
+            impactDirection.Normalize();
+
             if (fabs(playerSpeed) > fabs(cpuSpeed))
             {
                 //Player has more speed, transfer some speed or effect to CPU
-                cpu->applyImpact(playerSpeed);
+                cpu->applyImpact(playerSpeed, impactDirection);
             }
             else if (fabs(cpuSpeed) > fabs(playerSpeed))
             {
                 //CPU has more speed, transfer some speed or effect to player
-                applyImpact(cpuSpeed);
+                applyImpact(cpuSpeed, impactDirection);
             }
             else
             {
                 //Equal speed — maybe bounce or apply minor effect to both?
-                applyImpact(cpuSpeed * 0.5f);
-                cpu->applyImpact(playerSpeed * 0.5f);
+                applyImpact(cpuSpeed * 0.5f, impactDirection);
+                cpu->applyImpact(playerSpeed * 0.5f, impactDirection);
             }
-            collisionCooldown = 0.5f;
+            collisionCooldown = 1.5f;
         }
     }
 }

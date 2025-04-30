@@ -7,6 +7,8 @@
 
 #include <vector>
 #include "AssimpActor.h"
+#include "FlatRock.h"
+#include "Collision.h"
 
 class MoveComponent;
 
@@ -17,9 +19,15 @@ public:
 	RockTrack1A(const RockTrack1A&) = delete;
 	~RockTrack1A() = default;
 	//void ActorInput(const uint8_t* keys) override;
+	void UpdateActor(float deltaTime) override;
 
 
 protected:
 	//No move component
 	//MoveComponent* mMoveComp;
+	Actor* sphere;
+	Actor* sphere2;
+	std::vector<ConvexPolygon> AllDecors;
+
+	FlatRock* decor;
 };

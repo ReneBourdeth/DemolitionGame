@@ -58,7 +58,7 @@ bool Renderer::Initialize(float screenWidth, float screenHeight)
 	// Force OpenGL to use hardware acceleration
 	SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
 
-	mWindow = SDL_CreateWindow("Demolition Derby: Sponsored by Mayhem Automotives", 100, 100,
+	mWindow = SDL_CreateWindow("Demolition Derby: Sponsored by Mayhem Automotives", 50, 50,
 		static_cast<int>(mScreenWidth), static_cast<int>(mScreenHeight), SDL_WINDOW_OPENGL);
 	if (!mWindow)
 	{
