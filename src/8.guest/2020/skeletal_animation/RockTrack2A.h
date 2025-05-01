@@ -7,8 +7,13 @@
 
 #include <vector>
 #include "AssimpActor.h"
+#include "HugeRock.h"
+#include "FlatRock.h"
+#include "Tree.h"
+#include "BarrierRock.h"
 
 class MoveComponent;
+class Rock;
 
 class RockTrack2A : public AssimpActor
 {
@@ -22,4 +27,6 @@ public:
 protected:
 	//No move component
 	//MoveComponent* mMoveComp;
+	std::vector<ConvexPolygon> AllDecors;
+	Rock* decor;
 };

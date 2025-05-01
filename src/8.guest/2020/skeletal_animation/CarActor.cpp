@@ -88,20 +88,27 @@ Vector2 CarActor::GetPosition2D() const
 void CarActor::SetForwardFrom2D(const Vector2& dir)
 {
     //Calculate angle from the direction vector
-    float angle = Math::Atan2(dir.y, dir.x); //Assuming you have Math::Atan2(y, x)
+    float angle = Math::Atan2(dir.y, dir.x);
 
     //Create a quaternion that rotates around Z axis by this angle
     Quaternion rotation(Vector3::UnitZ, angle); //Rotation around Z
 
-    SetRotation(rotation); //Apply it to your actor
+    SetRotation(rotation);
 }
 
 
 // Get 2D version of forward vector (ignore Z)
 Vector2 CarActor::GetForward2D() const
 {
-    Vector3 forward3D = GetForward(); // Assuming you have a GetForward()
+    Vector3 forward3D = GetForward(); 
     return Vector2(forward3D.x, forward3D.y);
+}
+
+// Get 2D version of forward vector (ignore Z)
+Vector2 CarActor::GetRight2D() const
+{
+    Vector3 Right3D = GetRight();
+    return Vector2(Right3D.x, Right3D.y);
 }
 
 //=======================================================================================
@@ -139,17 +146,18 @@ void CarActor::UpdateActor(float deltaTime)
     Vector2 finalVelocity = GetForward2D() * mCurrentSpeed;
     // ========== Carsen Mendoza --- Immediately after movement, validate ==============
     // Immediately after movement, check for collision
-    for (FlatRock* rock : GetGame()->GetFlatRocks())
+    Vector2 collisionNormal(0.0f, 0.0f);
+    for (Rock* rock : GetGame()->GetRocks())
     {
         if (Intersect(rock->GetShape(), mHitBox->GetObjectBox()))
         {
             collided = true;
 
             //Collision response: Find collision normal
-            Vector2 collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
+            collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
 
             //Push out slightly along normal
-            const float pushbackDistance = 0.01f;
+            const float pushbackDistance = -10.0f;
             accumulatedCorrection += collisionNormal * pushbackDistance;
 
             //Project velocity to slide along the wall
@@ -166,7 +174,7 @@ void CarActor::UpdateActor(float deltaTime)
         currentPos.y += accumulatedCorrection.y;
         SetPosition(currentPos);
 
-        // Apply sliding motion
+        //==== Handle forward sliding ====
         mCurrentSpeed = finalVelocity.Length();
         if (mCurrentSpeed > 0.0f)
         {
@@ -177,13 +185,31 @@ void CarActor::UpdateActor(float deltaTime)
             mMoveComp->SetForwardOverride(moveDir);
             mMoveComp->SetForwardSpeed(mCurrentSpeed);
         }
+
+        // ==== Handle strafe sliding ====
+        //little different for strafing since... it's different. idk
+        float strafeSpeed = mMoveComp->GetStrafeSpeed();
+        if (std::abs(strafeSpeed) > 0.0f)
+        {
+            Vector2 right = GetRight2D(); // You may need to implement this if not available
+            Vector2 strafeVec = right * strafeSpeed;
+
+            float intoWall = Vector2::Dot(strafeVec, collisionNormal);
+            Vector2 projectedStrafe = strafeVec - collisionNormal * intoWall;
+
+            if (projectedStrafe.LengthSq() > 0.0f)
+            {
+                projectedStrafe.Normalize();
+                Vector3 strafeDir(projectedStrafe.x, projectedStrafe.y, 0.0f);
+                mMoveComp->SetStrafeOverride(strafeDir);
+            }
+        }
     }
     else
     {
         // If not colliding, restore full velocity (optional, based on design)
         mMoveComp->ClearForwardOverride();
-        // Don’t forcibly stop — only stop if some other condition dictates it
-        // mMoveComp->SetForwardSpeed(0.0f); ← You can remove this or add a better stop condition
+        mMoveComp->ClearStrafeOverride();
     }
 
     if (stunned)

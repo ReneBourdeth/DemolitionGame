@@ -33,6 +33,9 @@ public:
 	void SetForwardOverride(const Vector3& dir); //Carsen Mendoza used to smoothly collide with objects.
 	void ClearForwardOverride();
 
+	void SetStrafeOverride(const Vector3& dir);
+	void ClearStrafeOverride();
+
 protected:
 	float mAngularSpeed;
 	float mForwardSpeed;
@@ -42,6 +45,9 @@ protected:
 	float mPitch;		//CARSEN MENDOZA
 
 private:
-	Vector3 mForwardOverride; //Carsen Mendoza---for smooth collisions.
+	Vector3 mForwardOverride; //Carsen Mendoza --- for smooth collisions.
 	bool mUseOverride = false; //How to decide how to use the forward.
+	Vector3 mStrafeOverride;       //For overriding strafe direction too
+	bool mUseStrafeOverride = false;
+
 };

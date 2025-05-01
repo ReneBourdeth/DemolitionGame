@@ -40,6 +40,11 @@ public:
     BoxComponent* getHitBox() { return mHitBox; }
 
     const Vector3& GetLastPosition() const { return mLastPosition; } //Carsen Mendoza
+    Vector2 GetPosition2D() const;
+    void SetForwardFrom2D(const Vector2& dir);
+    Vector2 GetForward2D() const;
+    Vector2 GetRight2D() const;
+    Vector2 FindCollisionNormal(const ConvexPolygon& poly, const Vector2& pos);
 
 private:
     void collisionDetect();
@@ -61,7 +66,7 @@ private:
     class MeshComponent* mMeshComp;
 
     //Detection radius for finding targets -- Carson & ANAND
-    static constexpr float DETECTION_RADIUS = 3500.0f; //Carsen changed it from 10 -> 2500
+    static constexpr float DETECTION_RADIUS = 7500.0f; //Carsen changed it from 10 -> 2500
 
     //Helper functions for bot's decision
     void DecideNewTarget(); //Carson and Anand --> Reworked by Carsen

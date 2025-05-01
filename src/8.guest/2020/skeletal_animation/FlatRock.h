@@ -6,13 +6,13 @@
 #pragma once
 
 #include <vector>
-#include "AssimpActor.h"
+#include "Rock.h"
 #include "Collision.h"
 #include "Component.h"
 
 class MoveComponent;
 
-class FlatRock : public AssimpActor
+class FlatRock : public Rock
 {
 public:
 	FlatRock(::Game* game, float Scale, Vector3 location);
@@ -20,13 +20,10 @@ public:
 	~FlatRock() = default;
 	//void ActorInput(const uint8_t* keys) override;
 	void UpdateActor(float deltaTime) override;
-	ConvexPolygon GetShape() { return RockShape; }
+	std::vector<Vector2> GetPoints() const override;
+
 
 protected:
-	Vector3 mWorldPosition;
-	std::vector<Vector2> mRockPoints;
-	ConvexPolygon RockShape;
-
 	//for debug purposes
 	Actor* sphere;
 

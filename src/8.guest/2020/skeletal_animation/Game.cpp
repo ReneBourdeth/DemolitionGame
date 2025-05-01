@@ -47,17 +47,12 @@
 #include "TrackActorU.h"//caden
 #include "Grandstand.h"//caden
 #include "TrackActorY.h"//cADEN
-#include "RockTrack1A.h"//caden
-#include "RockTrack1B.h"//caden
-#include "RockTrack2A.h"//caden
-#include "RockTrack2B.h"//caden
-#include "RockTrack3A.h"//caden
-#include "RockTrack3B.h"//caden
-#include "RockTrack4A.h"//caden
-#include "RockTrack4B.h"//caden
-#include "RockTrack5A.h"//caden
-#include "RockTrack5B.h"//caden
-#include "TrackActor8.h"//cADEN
+#include "RockTrack1A.h"//caden -- Reworked by Carsen
+#include "RockTrack2A.h"//caden -- Reworked by Carsen
+#include "RockTrack3A.h"//caden -- Reworked by Carsen
+#include "RockTrack4A.h"//caden -- Reworked by Carsen
+#include "RockTrack5A.h"//caden -- Reworked by Carsen
+
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -387,6 +382,32 @@ void Game::GenerateOutput()
 	mRenderer->Draw();
 }
 
+//=============================================================================
+//Helper functions for spawning CPUS -- Carsen Mendoza
+float Game::GetDistance(const Vector2& a, const Vector2& b)
+{
+	float dx = a.x - b.x;
+	float dy = a.y - b.y;
+	return sqrt(dx * dx + dy * dy);
+}
+
+bool Game::IsPositionValid(const Vector2& position, const std::vector<Rock*> rocks, float minDistance)
+{
+	for (const Rock* rock : rocks)
+	{
+		const std::vector<Vector2>& points = rock->GetPoints();
+		for (const Vector2& point : points)
+		{
+			if (GetDistance(position, point) < minDistance)
+			{
+				return false; // Too close to a rock point
+			}
+		}
+	}
+	return true;
+}
+//=======================================================================================================
+
 void Game::LoadData()
 {
 	// Load English text
@@ -406,98 +427,52 @@ void Game::LoadData()
 
 	//leaving a comment to push a merge to main. -- Carsen Mendoza
 	srand(time(0));//Caden
-	int map = rand() % 32;//Caden
-	
-	if (true) {
+	int map = rand() % 41;//Caden
+
+	//Removed RockTrackXB's. Only 1 Version per track (Executive decision) -- Carsen Mendoza
+	//Also, only 3 maps. -- CARSEN MENDOZA
+	if (0 <= map && map <= 15)
+	{
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300));
-		//if (rand() % 1 == 1) {
-		//	a = new RockTrack1A(this); //Caden
-		//	a->SetPosition(Vector3(0, -5500, -500));
-		//}
-		//else{
-		//	a = new RockTrack1B(this); //Caden
-		//	a->SetPosition(Vector3(0, -5500, -500));
-		//}
-		
-		a = new RockTrack1A(this);
+
+		a = new RockTrack1A(this); //Carsen Mendoza
 		a->SetPosition(Vector3(-1500, -5500, -500));
 
-		// 
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	//if (10 < map && map <= 20) {
-	//	a = new TrackActorSQUARE(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -400));//Caden
-	//	a = new Traficcone(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -300)); //Caden
-	//	if (rand() % 1 == 1) {
-	//		a = new RockTrack2A(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -500));
-	//	}
-	//	else {
-	//		a = new RockTrack2B(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -500));
-	//	}
-	//	//a = new Grandstand(this); //Caden
-	//	//a->SetPosition(Vector3(0, -5500, -300));//Caden
-	//}
-	//if (20 < map && map <= 30) {
-	//	a = new TrackActorU(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -400));//Caden
-	//	a = new Traficcone(this); //Caden
-	//	a->SetPosition(Vector3(4000, -5500, -300)); //Caden
-	//	a = new Traficcone(this); //Caden
-	//	a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
-	//	a = new Traficcone(this); //Caden
-	//	a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
-	//	if (rand() % 1 == 1) {
-	//		a = new RockTrack3A(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -500));
-	//	}
-	//	else {
-	//		a = new RockTrack3B(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -500));
-	//	}
-	//	//a = new Grandstand(this); //Caden
-	//	//a->SetPosition(Vector3(0, -5500, -300));//Caden
-	//}
-	//if (map > 31) {
-	//	a = new TrackActorY(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -400));//Caden
-	//	a = new Traficcone(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -300)); //Caden
-	//	if (rand() % 1 == 1) {
-	//		a = new RockTrack4A(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -500));
-	//	}
-	//	else {
-	//		a = new RockTrack4B(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -500));
-	//	}
-	//	//a = new Grandstand(this); //Caden
-	//	//a->SetPosition(Vector3(0, -5500, -300));//Caden
-	//}
+	if (15 < map && map <= 30)
+	{
+		a = new TrackActorU(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(4000, -5500, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
 
-	//if (30 < map && map <= 40) {
-	//	a = new TrackActor8(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -400));//Caden
-	//	a = new Traficcone(this); //Caden
-	//	a->SetPosition(Vector3(0, -5500, -300)); //Caden
-	//	if (rand() % 1 == 1) {
-	//		a = new RockTrack5A(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -400));
-	//	}
-	//	else {
-	//		a = new RockTrack5B(this); //Caden
-	//		a->SetPosition(Vector3(0, -5500, -400));
-	//	}
-	//	//a = new Grandstand(this); //Caden
-	//	//a->SetPosition(Vector3(0, -5500, -300));//Caden
-	//}
+		a = new RockTrack2A(this); //Carsen Mendoza
+
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
+	if (30 < map && map <= 40)
+	{
+		a = new TrackActorSQUARE(this);
+		a->SetPosition(Vector3(0, -5500, -400));//Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+
+		a = new RockTrack3A(this); //Carsen Mendoza
+		a->SetPosition(Vector3(0, -5500, -400));
+
+		//a = new Grandstand(this); //Caden
+		//a->SetPosition(Vector3(0, -5500, -300));//Caden
+	}
 	a = new Barrarerer(this); //Caden
 	a->SetPosition(Vector3(0, -5000, -300)); //Caden
 
@@ -509,6 +484,7 @@ void Game::LoadData()
 	// Camera actor
 	mCameraActor = new CameraActor(this);
 	mCarActor = new CarActor(this);
+	mCarActor->SetPosition(Vector3(5000, 5000, 0));
 
 	/*a = new CPUActor(this);
 	a->SetPosition(Vector3(14500.0f, -5500, 250));*/
@@ -536,16 +512,23 @@ void Game::LoadData()
 
 	std::vector<CPUActor*> cpuActors;
 
-	//for (int i = 0; i < numCPUs; ++i)
-	//{
-	//	CPUActor* cpu = new CPUActor(this);
 
-	//	// Generate a random position in a specified range
-	//	float x = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
-	//	float y = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
+	for (int i = 0; i < numCPUs; ++i)
+	{
+		Vector2 position;
+		const float minDistance = 700.0f;
 
-	//	cpu->SetPosition(Vector3(x, y, 0.0f));
-	//}
+		// Try until we find a valid position
+		do
+		{
+			float x = -30000.0f + static_cast<float>(rand() % 45000);
+			float y = -30000.0f + static_cast<float>(rand() % 45000);
+			position = Vector2(x, y);
+		} while (!IsPositionValid(position, GetRocks(), minDistance));
+
+		CPUActor* cpu = new CPUActor(this);
+		cpu->SetPosition(Vector3(position.x, position.y, 0.0f));
+	}
 
 }
 
