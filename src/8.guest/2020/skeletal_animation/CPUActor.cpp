@@ -117,19 +117,19 @@ Vector2 CPUActor::GetPosition2D() const
 void CPUActor::SetForwardFrom2D(const Vector2& dir)
 {
     //Calculate angle from the direction vector
-    float angle = Math::Atan2(dir.y, dir.x); //Assuming you have Math::Atan2(y, x)
+    float angle = Math::Atan2(dir.y, dir.x);
 
     //Create a quaternion that rotates around Z axis by this angle
     Quaternion rotation(Vector3::UnitZ, angle); //Rotation around Z
 
-    SetRotation(rotation); //Apply it to your actor
+    SetRotation(rotation);
 }
 
 
 // Get 2D version of forward vector (ignore Z)
 Vector2 CPUActor::GetForward2D() const
 {
-    Vector3 forward3D = GetForward(); // Assuming you have a GetForward()
+    Vector3 forward3D = GetForward();
     return Vector2(forward3D.x, forward3D.y);
 }
 
@@ -223,7 +223,6 @@ void CPUActor::UpdateActor(float deltaTime)
     healthBar->UpdateActor(deltaTime);
     mLastPosition = GetPosition(); //See note in .h -- Carsen Mendoza
     //============== Collision stuff --- Carsen & Mya ===========================\\
-	// Create and update the AABB for the FPSActor (camera)
     // Get current actor center position
     Vector3 actorPosition = GetPosition();
     Vector3 sizeOfBox = Vector3(300, 300, 300);

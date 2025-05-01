@@ -1,7 +1,7 @@
 /*
-HPEffect is derivative of KaboomEffect.h written by BenWatson.
-This class is written by Carsen Mendoza with assets made by Mya Carey.
-CS365 - 4/11/2025
+	HPEffect is derivative of KaboomEffect.h written by BenWatson.
+	This class is written by Carsen Mendoza with assets made by Mya Carey.
+	CS365 - 4/11/2025
 */
 
 
