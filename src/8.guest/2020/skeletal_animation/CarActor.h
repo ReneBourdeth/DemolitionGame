@@ -71,7 +71,7 @@ private:
 	class MeshComponent* mMeshComp;
 	//Carson
 	// Sets the total amount of boost
-	int boost = 50000;
+	int boost = 500;
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1
