@@ -384,7 +384,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         const float decelRate = 5.0f;        // Deceleration rate
 
         //======================= Avoid objects --- Carsen -- 4/30/25 ====================
-        const float obstacleAvoidRadius = 3000.0f;
+        const float obstacleAvoidRadius = 2000.0f;
         Vector3 avoidanceVector(0.0f, 0.0f, 0.0f);
         Vector3 botPos = GetPosition();
 
@@ -492,7 +492,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
 
         //========= Boundary Avoidance Logic --- Carsen =============
         const float boundaryRadius = 25000.0f;
-        const float boundaryBuffer = 2000.0f; //How early we start avoiding
+        const float boundaryBuffer = 4000.0f; //How early we start avoiding
         Vector3 pos = GetPosition();
         Vector3 fromCenter = pos - Vector3(0, 0, 0);
         float distFromCenter = fromCenter.Length();

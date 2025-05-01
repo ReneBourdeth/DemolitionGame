@@ -517,7 +517,7 @@ void Game::LoadData()
 		do
 		{
 			float x = -27000.0f + static_cast<float>(rand() % 50000);
-			float y = -27000.0f + static_cast<float>(rand() % 50000);
+			float y = -17000.0f + static_cast<float>(rand() % 40000);
 			position = Vector2(x, y);
 		} while (!IsPositionValid(position, GetRocks(), minDistance));
 
