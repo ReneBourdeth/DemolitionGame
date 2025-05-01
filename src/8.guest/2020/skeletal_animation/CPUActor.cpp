@@ -1,4 +1,4 @@
-/*
+﻿/*
 ================================================
 Implementation of CPUActor
 Implemented by Anand-Ochir Amartuvshin & Carson Smtih
@@ -47,31 +47,179 @@ CPUActor::CPUActor(Game* game)
 
 void CPUActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
-    int damage = int(impactSpeed * 0.25f);
+    mMoveComp->SetForwardSpeed(0.0f);
+    mMoveComp->SetStrafeSpeed(0.0f);
+    //Damage based on impact speed
+    int damage = static_cast<int>(impactSpeed * 0.25f);
     HP -= damage * 0.05f;
 
     stunned = true;
-    stunTimer = 0.750f;
+    stunTimer = 0.25f;
 
-    // Get the car's forward and right directions
-    Vector3 forward = GetForward(); //Added by Carsen to get better collisions.
+    //Normalize the impact direction to be safe
+    Vector3 normImpact = ImpactDirection;
+    normImpact.Normalize();
+
+    //Get local axes
+    Vector3 forward = GetForward();
     Vector3 right = GetRight();
 
-    // Project impact direction onto car's forward and right vectors
-    float forwardImpact = Vector3::Dot(ImpactDirection, forward); //How much the impact pushes forward/backward?
-    float strafeImpact = Vector3::Dot(ImpactDirection, right);    //How much the impact pushes sideways?
+    float forwardImpact = Vector3::Dot(normImpact, forward);
+    float strafeImpact = Vector3::Dot(normImpact, right);
 
-    // Apply scaled impacts
-    mMoveComp->SetForwardSpeed(mMoveComp->GetForwardSpeed() + forwardImpact * (1.5*impactSpeed));
-    mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + strafeImpact * (1.5*impactSpeed));
+    //Scale the pushback
+    float knockbackForce = impactSpeed * 1.5f;
+
+    // Apply impact force along local axes
+    mMoveComp->SetForwardSpeed(forwardImpact * knockbackForce);
+    mMoveComp->SetStrafeSpeed(strafeImpact * knockbackForce);
 }
 
+
+//========================== Helper functions by Carsen Mendoza =====================
+Vector2 CPUActor::FindCollisionNormal(const ConvexPolygon& poly, const Vector2& pos)
+{
+    float closestDistSq = FLT_MAX;
+    Vector2 bestNormal;
+
+    for (size_t i = 0; i < poly.mVertices.size(); ++i)
+    {
+        Vector2 p1 = poly.mVertices[i];
+        Vector2 p2 = poly.mVertices[(i + 1) % poly.mVertices.size()];
+
+        Vector2 edge = p2 - p1;
+        Vector2 normal(-edge.y, edge.x); // Perpendicular (90 degrees)
+        normal.Normalize();
+
+        // Find closest point on the edge
+        float t = Vector2::Dot(pos - p1, edge) / edge.LengthSq();
+        t = Math::Clamp(t, 0.0f, 1.0f);
+        Vector2 closestPoint = p1 + edge * t;
+        float distSq = (pos - closestPoint).LengthSq();
+
+        if (distSq < closestDistSq)
+        {
+            closestDistSq = distSq;
+            bestNormal = normal;
+        }
+    }
+
+    return bestNormal;
+}
+
+Vector2 CPUActor::GetPosition2D() const
+{
+    Vector3 pos3D = GetPosition();
+    return Vector2(pos3D.x, pos3D.y);
+}
+
+//Set the car's forward facing direction based on 2D vector
+void CPUActor::SetForwardFrom2D(const Vector2& dir)
+{
+    //Calculate angle from the direction vector
+    float angle = Math::Atan2(dir.y, dir.x); //Assuming you have Math::Atan2(y, x)
+
+    //Create a quaternion that rotates around Z axis by this angle
+    Quaternion rotation(Vector3::UnitZ, angle); //Rotation around Z
+
+    SetRotation(rotation); //Apply it to your actor
+}
+
+
+// Get 2D version of forward vector (ignore Z)
+Vector2 CPUActor::GetForward2D() const
+{
+    Vector3 forward3D = GetForward(); // Assuming you have a GetForward()
+    return Vector2(forward3D.x, forward3D.y);
+}
+
+// Get 2D version of forward vector (ignore Z)
+Vector2 CPUActor::GetRight2D() const
+{
+    Vector3 Right3D = GetRight();
+    return Vector2(Right3D.x, Right3D.y);
+}
+
+//=======================================================================================
 
 // Anand & Carson
 void CPUActor::UpdateActor(float deltaTime)
 {
-    AssimpActor::UpdateActor(deltaTime);
-    Shadow->SetPosition(GetPosition() - Vector3(0, 0, 255));
+    Vector3 lastGoodPosition = GetPosition(); //Carsen
+    Actor::UpdateActor(deltaTime);
+    Shadow->SetPosition(GetPosition() - Vector3(0, 0, 250));
+
+    bool collided = false; //Carsen
+    Vector2 accumulatedCorrection(0.0f, 0.0f); //Carsen
+    Vector2 finalVelocity = GetForward2D() * mCurrentSpeed; //Carsen
+    // ========== Carsen Mendoza --- Immediately after movement, validate ==============
+    // Immediately after movement, check for collision
+    Vector2 collisionNormal = Vector2(0, 0);
+    for (Rock* rock : GetGame()->GetRocks())
+    {
+        if (Intersect(rock->GetShape(), mHitBox->GetObjectBox()))
+        {
+            collided = true;
+
+            //Collision response: Find collision normal
+            collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
+
+            //Push out slightly along normal
+            const float pushbackDistance = -20.0f;
+            accumulatedCorrection += collisionNormal * pushbackDistance;
+
+            //Project velocity to slide along the wall
+            float intoWall = Vector2::Dot(finalVelocity, collisionNormal);
+            finalVelocity -= collisionNormal * intoWall;
+        }
+    }
+
+    if (collided)
+    {
+        // Apply accumulated position correction
+        Vector3 currentPos = GetPosition();
+        currentPos.x += accumulatedCorrection.x;
+        currentPos.y += accumulatedCorrection.y;
+        SetPosition(currentPos);
+
+        //==== Handle forward sliding ====
+        mCurrentSpeed = finalVelocity.Length();
+        if (mCurrentSpeed > 0.0f)
+        {
+            Vector2 correctedDirection = finalVelocity;
+            correctedDirection.Normalize();
+
+            Vector3 moveDir(correctedDirection.x, correctedDirection.y, 0.0f);
+            mMoveComp->SetForwardOverride(moveDir);
+            mMoveComp->SetForwardSpeed(mCurrentSpeed);
+        }
+
+        // ==== Handle strafe sliding ====
+        float strafeSpeed = mMoveComp->GetStrafeSpeed();
+        if (std::abs(strafeSpeed) > 0.0f)
+        {
+            Vector2 right = GetRight2D(); // You may need to implement this if not available
+            Vector2 strafeVec = right * strafeSpeed;
+
+            float intoWall = Vector2::Dot(strafeVec, collisionNormal);
+            Vector2 projectedStrafe = strafeVec - collisionNormal * intoWall;
+
+            if (projectedStrafe.LengthSq() > 0.0f)
+            {
+                projectedStrafe.Normalize();
+                Vector3 strafeDir(projectedStrafe.x, projectedStrafe.y, 0.0f);
+                mMoveComp->SetStrafeOverride(strafeDir);
+            }
+        }
+    }
+    else
+    {
+        // If not colliding, restore full velocity (optional, based on design)
+        mMoveComp->ClearForwardOverride();
+        // Don’t forcibly stop — only stop if some other condition dictates it
+        // mMoveComp->SetForwardSpeed(0.0f); ← You can remove this or add a better stop condition
+    }
+
     healthBar->UpdateActor(deltaTime);
     mLastPosition = GetPosition(); //See note in .h -- Carsen Mendoza
     //============== Collision stuff --- Carsen & Mya ===========================\\
@@ -213,45 +361,32 @@ void CPUActor::ActorInput(const uint8_t* keys)
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
     mMoveComp->SetAngularSpeed(0.0f); //default: no turning. 
 
+    if (HP < 1)
+    {
+        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 500));
+        if (mDeathFrames == 16)
+        {
+            BlowUp->Kaboom();
+        }
+        mDeathFrames--;
+        if (mDeathFrames <= 0)
+        {
+            SetState(Actor::EDead);
+            Shadow->SetState(Actor::EDead);
+            GetGame()->removeCPU(this);
+        }
+    }
+
     if (!stunned) //Carsen & Mya
     {
-        // Speed change parameters � similar to player car
+        // Speed change parameters — similar to player car
         const float accelRate = 10.0f;       // Acceleration rate
         const float decelRate = 5.0f;        // Deceleration rate
 
-        //========= Boundary Avoidance Logic --- Carsen =============
-        const float boundaryRadius = 25000.0f;
-        const float boundaryBuffer = 2000.0f; //How early we start avoiding
-        Vector3 pos = GetPosition();
-        Vector3 fromCenter = pos - Vector3(0, 0, 0);
-        float distFromCenter = fromCenter.Length();
-
-        //Check if we're getting too close to the boundary. Bots often get stuck on the edge.
-        if (distFromCenter >= boundaryRadius - boundaryBuffer)
-        {
-            //Compute a turn-away direction by steering toward the center (opposite of 'fromCenter')
-            Vector3 forward = GetForward();
-            Vector3 avoidDir = (-1 * (fromCenter));
-            avoidDir.Normalize();
-
-            float dot = Vector3::Dot(forward, avoidDir);
-            float angle = Math::Acos(dot);
-
-            float angularSpeed = 0.0f;
-            const float maxTurnSpeed = Math::Pi * 0.50f;
-
-            if (angle > 0.05f)
-            {
-                Vector3 cross = Vector3::Cross(forward, avoidDir);
-                float direction = (cross.z > 0 ? 1.0f : -1.0f);
-                angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
-            }
-
-            // Force turning and slow down a little when turning.
-            mMoveComp->SetAngularSpeed(angularSpeed);
-            mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
-            return; //Skip rest of logic, just turn away this frame
-        }
+        //======================= Avoid objects --- Carsen -- 4/30/25 ====================
+        const float obstacleAvoidRadius = 2000.0f;
+        Vector3 avoidanceVector(0.0f, 0.0f, 0.0f);
+        Vector3 botPos = GetPosition();
 
         Vector3 forward = GetForward(); //Carson & Anand
         Vector3 toTarget = mTargetPosition - GetPosition(); //Carson & Anand
@@ -266,7 +401,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
         switch (currentBehavior) //Carsen Mendoza
         {
         case CPUBehavior::Chase:
-            mForwardSpeed = 8750.0f; //I think they should drive faster when they're chasing! They should WANT to get you so bad!!
+            mForwardSpeed = 7750.0f; //I think they should drive faster when they're chasing! They should WANT to get you so bad!!
             break;
         case CPUBehavior::Flee:
             mForwardSpeed = 4250.0f;
@@ -310,21 +445,83 @@ void CPUActor::ActorInput(const uint8_t* keys)
             currentBehavior = CPUBehavior::Idle;
         }
         mCurrentSpeed = mForwardSpeed;
-    }
-    collisionDetect(); //Carsen & Mya
-    if (HP < 1)
-    {
-        BlowUp->SetPosition(Vector3(GetPosition().x, GetPosition().y, GetPosition().z + 500));
-        if (mDeathFrames == 16)
+        collisionDetect(); //Carsen & Mya
+        //Now, for the real avvoidance logic... this is going to be a headache -- Carsen Mendoza
+        //Its not the same since objects aren't always in the exact same place... sooo... gl me.
+        for (Rock* rock : GetGame()->GetRocks())
         {
-            BlowUp->Kaboom();
+            for (const Vector2& pt : rock->GetPoints())
+            {
+                Vector2 toBot2D = Vector2(botPos.x, botPos.y) - pt;
+                float dist = toBot2D.Length();
+
+                if (dist < obstacleAvoidRadius && dist > 1.0f) // prevent divide-by-zero
+                {
+                    //Weight by inverse distance (closer = stronger repulsion)
+                    float strength = 1.0f - (dist / obstacleAvoidRadius);
+                    Vector2 awayFromPt = toBot2D;
+                    awayFromPt.Normalize();
+                    avoidanceVector += Vector3(awayFromPt.x, awayFromPt.y, 0.0f) * strength;
+                }
+            }
         }
-        mDeathFrames--;
-        if (mDeathFrames <= 0)
+
+        if (avoidanceVector.LengthSq() > 0.01f)
         {
-            SetState(Actor::EDead);
-            Shadow->SetState(Actor::EDead);
-            GetGame()->removeCPU(this);
+            avoidanceVector.Normalize();
+
+            Vector3 forward = GetForward();
+            float dot = Vector3::Dot(forward, avoidanceVector);
+            float angle = Math::Acos(dot);
+
+            float angularSpeed = 0.0f;
+            const float maxTurnSpeed = Math::Pi * 0.75f;
+
+            if (angle > 0.05f)
+            {
+                Vector3 cross = Vector3::Cross(forward, avoidanceVector);
+                float direction = (cross.z > 0 ? 1.0f : -1.0f);
+                angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
+            }
+
+            mMoveComp->SetAngularSpeed(angularSpeed);
+            mMoveComp->SetForwardSpeed(mForwardSpeed * 0.95f); // Slow down slightly
+
+            return; //Skip rest of logic, just turn away this frame
+        }
+
+        //========= Boundary Avoidance Logic --- Carsen =============
+        const float boundaryRadius = 25000.0f;
+        const float boundaryBuffer = 4000.0f; //How early we start avoiding
+        Vector3 pos = GetPosition();
+        Vector3 fromCenter = pos - Vector3(0, 0, 0);
+        float distFromCenter = fromCenter.Length();
+
+        //Check if we're getting too close to the boundary. Bots often get stuck on the edge.
+        if (distFromCenter >= boundaryRadius - boundaryBuffer)
+        {
+            //Compute a turn-away direction by steering toward the center (opposite of 'fromCenter')
+            Vector3 forward = GetForward();
+            Vector3 avoidDir = (-1 * (fromCenter));
+            avoidDir.Normalize();
+
+            float dot = Vector3::Dot(forward, avoidDir);
+            float angle = Math::Acos(dot);
+
+            float angularSpeed = 0.0f;
+            const float maxTurnSpeed = Math::Pi * 0.50f;
+
+            if (angle > 0.05f)
+            {
+                Vector3 cross = Vector3::Cross(forward, avoidDir);
+                float direction = (cross.z > 0 ? 1.0f : -1.0f);
+                angularSpeed = direction * Math::Min(angle, maxTurnSpeed);
+            }
+
+            // Force turning and slow down a little when turning.
+            mMoveComp->SetAngularSpeed(angularSpeed);
+            mMoveComp->SetForwardSpeed(mForwardSpeed * 0.9f);
+            return; //Skip rest of logic, just turn away this frame
         }
     }
 }

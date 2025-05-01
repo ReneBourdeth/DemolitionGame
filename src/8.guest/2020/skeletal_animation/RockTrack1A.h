@@ -8,11 +8,14 @@
 #include <vector>
 #include "AssimpActor.h"
 #include "FlatRock.h"
+#include "HugeRock.h"
+#include "Tree.h"
 #include "Collision.h"
 
 class MoveComponent;
+class Rock;
 
-class RockTrack1A : public AssimpActor
+class RockTrack1A : public Actor
 {
 public:
 	RockTrack1A(::Game* game);
@@ -25,9 +28,7 @@ public:
 protected:
 	//No move component
 	//MoveComponent* mMoveComp;
-	Actor* sphere;
-	Actor* sphere2;
 	std::vector<ConvexPolygon> AllDecors;
 
-	FlatRock* decor;
+	Rock* decor;
 };

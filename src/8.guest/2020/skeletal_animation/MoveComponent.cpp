@@ -37,9 +37,13 @@ void MoveComponent::Update(float deltaTime)
 	if (!Math::NearZero(mForwardSpeed) || !Math::NearZero(mStrafeSpeed))
 	{
 		Vector3 pos = mOwner->GetPosition();
+
 		Vector3 moveForward = mUseOverride ? mForwardOverride : mOwner->GetForward();
+		Vector3 moveStrafe = mUseStrafeOverride ? mStrafeOverride : mOwner->GetRight();
+
 		pos += moveForward * mForwardSpeed * deltaTime;
-		pos += mOwner->GetRight() * mStrafeSpeed * deltaTime;
+		pos += moveStrafe * mStrafeSpeed * deltaTime;
+
 		mOwner->SetPosition(pos);
 	}
 
@@ -93,6 +97,17 @@ void MoveComponent::SetForwardOverride(const Vector3& dir)
 {
 	mForwardOverride = dir;
 	mUseOverride = true;
+}
+
+void MoveComponent::SetStrafeOverride(const Vector3& dir)
+{
+	mStrafeOverride = dir;
+	mUseStrafeOverride = true;
+}
+
+void MoveComponent::ClearStrafeOverride()
+{
+	mUseStrafeOverride = false;
 }
 
 void MoveComponent::ClearForwardOverride()

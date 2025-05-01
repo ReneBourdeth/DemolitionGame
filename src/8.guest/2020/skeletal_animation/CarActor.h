@@ -56,6 +56,7 @@ public:
 	Vector2 GetPosition2D() const; // Carsen Mendoza
 	void SetForwardFrom2D(const Vector2& dir); // Carsen Mendoza
 	Vector2 GetForward2D() const;
+	Vector2 GetRight2D() const;
 
 private:
 	void collisionDetect();
@@ -70,7 +71,7 @@ private:
 	class MeshComponent* mMeshComp;
 	//Carson
 	// Sets the total amount of boost
-	int boost = 500;
+	int boost = 50000;
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1
