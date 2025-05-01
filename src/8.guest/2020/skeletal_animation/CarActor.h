@@ -71,7 +71,8 @@ private:
 	class MeshComponent* mMeshComp;
 	//Carson
 	// Sets the total amount of boost
-	int boost = 500;
+	int boost = 2500;
+	float boostTimer = 0; //Carsen --- if the player uses all boost, don't let them use it for the next ~10 seconds. 0 by default
 
 	//Testing with a single box component. -- Carsen Mendoza
 	//Caden suggested instead of using 3 whole box components, we can use 1

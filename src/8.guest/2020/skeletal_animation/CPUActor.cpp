@@ -28,7 +28,7 @@ CPUActor::CPUActor(Game* game)
     mHitBox->SetShouldRotate(true);
     //game->addCarBox(mHitBox);//Carsen
 
-    HP = 200;
+    HP = 400;
     game->addCPU(this);
     BlowUp = new KaboomEffect(game);
     healthBar = new HPEffect(game);

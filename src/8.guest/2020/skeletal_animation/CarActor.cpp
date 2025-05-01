@@ -149,6 +149,13 @@ void CarActor::UpdateActor(float deltaTime)
     Actor::UpdateActor(deltaTime);
     Shadow->SetPosition(GetPosition() - Vector3(0, 0, 250));
 
+    if (boostTimer > 0)
+    {
+        boostTimer -= deltaTime;
+        if (boostTimer < 0.0f)
+            boostTimer = 0.0f;
+    }
+
     bool collided = false;
     Vector2 accumulatedCorrection(0.0f, 0.0f);
     Vector2 finalVelocity = GetForward2D() * mCurrentSpeed;
@@ -165,7 +172,7 @@ void CarActor::UpdateActor(float deltaTime)
             collisionNormal = FindCollisionNormal(rock->GetShape(), GetPosition2D());
 
             //Push out slightly along normal
-            const float pushbackDistance = -10.0f;
+            const float pushbackDistance = -5.0f;
             accumulatedCorrection += collisionNormal * pushbackDistance;
 
             //Project velocity to slide along the wall
@@ -440,43 +447,28 @@ void CarActor::ActorInput(const uint8_t* keys)
         // Gives the user the power to increase base speed
         if (keys[SDL_SCANCODE_LSHIFT] && keys[SDL_SCANCODE_W])
         {
-            if (boost > 10)
+            if (boost >= 10 && boostTimer == 0)
             {
                 mCurrentSpeed += 3500;
                 // Reduces from the total boost amount per frame when used
-                boost -= 10;
+                boost -= 15; //Changed from 10 -> 20 -> 15
+                if (boost <= 0)
+                {
+                    boost = 0;
+                    boostTimer = 3.5f; //~5 second cooldown -- Carsen Mendoza
+                }
             }
         }
-        // Carson
-        // Regenerates the boost amount per frame when not
-        // using boost
-        boost += 2;
-
-		// rewind with R key
-		if (keys[SDL_SCANCODE_R])//sameen
-		{
-			if (!isRewinding && mRewindBuffer.size() > 0)//sameen
-			{
-				isRewinding = true;//sameen
-				rewindFrame = static_cast<int>(mRewindBuffer.size()) - 1;//sameen
-			}
-		}
-
-		// Carson
-		// Gives the user the power to increase base speed
-		if (keys[SDL_SCANCODE_LSHIFT] && keys[SDL_SCANCODE_W])
-		{
-			if (boost > 10)
-			{
-				mCurrentSpeed += 3500;
-				// Reduces from the total boost amount per frame when used
-				boost -= 10;
-			}
-		}
-		// Carson
-		// Regenerates the boost amount per frame when not
-		// using boost
-		boost += 2;
+        else //If not pressing W AND shift, regen.
+        {
+            // Carson
+            // Regenerates the boost amount per frame when not
+            // using boost
+            if (boost <= 2500) //no infinite boost! -- Carsen Mendoza
+            {
+                boost += 30; //Get it faster if you locked yourself! -- Carsen Mendoza 
+            }
+        }
 
 		mMoveComp->SetForwardSpeed(mCurrentSpeed);
 		mMoveComp->SetAngularSpeed(angularSpeed);
