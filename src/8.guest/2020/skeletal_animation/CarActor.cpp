@@ -113,26 +113,34 @@ Vector2 CarActor::GetRight2D() const
 
 //=======================================================================================
 
-
 void CarActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
-    int damage = int(impactSpeed * 0.25f);
+    mMoveComp->SetForwardSpeed(0.0f);
+    mMoveComp->SetStrafeSpeed(0.0f);
+    //Damage based on impact speed
+    int damage = static_cast<int>(impactSpeed * 0.25f);
     HP -= damage * 0.05f;
 
     stunned = true;
-    stunTimer = 0.75f;
+    stunTimer = 0.5f; //double the amount of time as CPU's get. 
 
-    //Get the car's forward and right directions for better collisions
-    Vector3 forward = GetForward(); //Added by Carsen
+    //Normalize the impact direction to be safe
+    Vector3 normImpact = ImpactDirection;
+    normImpact.Normalize();
+
+    //Get local axes
+    Vector3 forward = GetForward();
     Vector3 right = GetRight();
 
-    //Project impact direction onto car's forward and right vectors
-    float forwardImpact = Vector3::Dot(ImpactDirection, forward); //How much the impact pushes forward/backward?
-    float strafeImpact = Vector3::Dot(ImpactDirection, right);    //How much the impact pushes sideways?
+    float forwardImpact = Vector3::Dot(normImpact, forward);
+    float strafeImpact = Vector3::Dot(normImpact, right);
 
-    //Apply scaled impacts
-    mMoveComp->SetForwardSpeed(mMoveComp->GetForwardSpeed() + forwardImpact * (1.5*impactSpeed));
-    mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() + strafeImpact * (1.5*impactSpeed));
+    //Scale the pushback
+    float knockbackForce = impactSpeed * 1.5f;
+
+    // Apply impact force along local axes
+    mMoveComp->SetForwardSpeed(forwardImpact * knockbackForce);
+    mMoveComp->SetStrafeSpeed(strafeImpact * knockbackForce);
 }
 
 void CarActor::UpdateActor(float deltaTime)

@@ -28,6 +28,27 @@ RockTrack1A::RockTrack1A(::Game* game)
 	decor = new FlatRock(game, 1300, Vector3(3000, 15000, -1000));
 	game->addRock(decor);
 
+	decor = new Tree(game, 700, Vector3(-16000, 12750, -400));
+	game->addRock(decor);
+
+	decor = new Tree(game, 700, Vector3(-18000, -22750, -400));
+	game->addRock(decor);
+
+	decor = new Tree(game, 700, Vector3(16000, 12750, -400));
+	game->addRock(decor);
+
+	decor = new Tree(game, 700, Vector3(6000, 6750, -400));
+	game->addRock(decor);
+
+	decor = new Tree(game, 700, Vector3(4200, -500, -600));
+	game->addRock(decor);
+
+	decor = new Tree(game, 700, Vector3(8200, -6500, -600));
+	game->addRock(decor);
+
+	decor = new Tree(game, 700, Vector3(15200, -22500, -400));
+	game->addRock(decor);
+
 }
 
 

@@ -47,38 +47,28 @@ CPUActor::CPUActor(Game* game)
 
 void CPUActor::applyImpact(float impactSpeed, const Vector3& ImpactDirection) //Mya and Carsen
 {
-    if (impactSpeed <= 0.0f || ImpactDirection.LengthSq() < 0.01f)
-        return; // Ignore weak or invalid impacts
-
-    // Damage based on impact speed
+    mMoveComp->SetForwardSpeed(0.0f);
+    mMoveComp->SetStrafeSpeed(0.0f);
+    //Damage based on impact speed
     int damage = static_cast<int>(impactSpeed * 0.25f);
     HP -= damage * 0.05f;
 
     stunned = true;
-    stunTimer = 0.75f;
+    stunTimer = 0.25f;
 
-    // Normalize the impact direction to be safe
+    //Normalize the impact direction to be safe
     Vector3 normImpact = ImpactDirection;
     normImpact.Normalize();
 
-    // Get local axes
+    //Get local axes
     Vector3 forward = GetForward();
     Vector3 right = GetRight();
 
-    // Project world impact onto local axes
     float forwardImpact = Vector3::Dot(normImpact, forward);
     float strafeImpact = Vector3::Dot(normImpact, right);
 
-    // Scale the pushback
+    //Scale the pushback
     float knockbackForce = impactSpeed * 1.5f;
-
-    // Optional: Clamp or boost weak projections
-    const float minThreshold = 0.25f;
-    if (std::abs(forwardImpact) < minThreshold && std::abs(strafeImpact) < minThreshold)
-    {
-        // Nudge a minimum push if the angle is too shallow
-        forwardImpact = (forwardImpact >= 0 ? 1.0f : -1.0f) * minThreshold;
-    }
 
     // Apply impact force along local axes
     mMoveComp->SetForwardSpeed(forwardImpact * knockbackForce);

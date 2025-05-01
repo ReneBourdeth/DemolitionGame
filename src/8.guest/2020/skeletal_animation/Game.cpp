@@ -417,13 +417,8 @@ void Game::LoadData()
 	Actor* a = nullptr;
 	Quaternion q;
 
-	//a = new FloorActor(this);
-	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
-
 	a = new WorldActor(this); //Caden & Carsen & Carson
 	a->SetPosition(Vector3(100000.0f, 90000.0f, -300));
-	//a = new WorldActor(this); //Caden & Carsen & Carson
-	//a->SetPosition(Vector3(85000.0f, 85000.0f, -300));
 
 	//leaving a comment to push a merge to main. -- Carsen Mendoza
 	srand(time(0));//Caden
@@ -444,7 +439,7 @@ void Game::LoadData()
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (15 < map && map <= 30)
+	else if (15 < map && map <= 30)
 	{
 		a = new TrackActorU(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
@@ -460,7 +455,7 @@ void Game::LoadData()
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (30 < map && map <= 40)
+	else if (30 < map && map <= 40)
 	{
 		a = new TrackActorSQUARE(this);
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
@@ -521,8 +516,8 @@ void Game::LoadData()
 		// Try until we find a valid position
 		do
 		{
-			float x = -30000.0f + static_cast<float>(rand() % 45000);
-			float y = -30000.0f + static_cast<float>(rand() % 45000);
+			float x = -27000.0f + static_cast<float>(rand() % 50000);
+			float y = -27000.0f + static_cast<float>(rand() % 50000);
 			position = Vector2(x, y);
 		} while (!IsPositionValid(position, GetRocks(), minDistance));
 

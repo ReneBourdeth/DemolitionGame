@@ -9,6 +9,7 @@
 #include "AssimpActor.h"
 #include "FlatRock.h"
 #include "HugeRock.h"
+#include "Tree.h"
 #include "Collision.h"
 
 class MoveComponent;
