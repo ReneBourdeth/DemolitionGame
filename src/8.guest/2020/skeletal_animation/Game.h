@@ -146,6 +146,14 @@ private:
 	class SpriteComponent* mCrosshair;
 	SoundEvent mMusicEvent;
 
+	//For random car sounds
+	std::vector<std::string> startSounds;
+	std::vector<std::string> disclaimerSounds;
+
+	Uint32 mStartSoundTimer;
+	bool mStartSoundPlayed;
+	Uint32 mDisclaimerTimer;
+
 	// Skybox pointer
 	class SkyBox* mySkyBox;
 	class CameraActor* mCameraActor;

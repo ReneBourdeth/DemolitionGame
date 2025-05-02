@@ -29,7 +29,8 @@ public:
 
 
 protected:
-	class AudioComponent* mAudioComp;
+	class AudioComponent* mAudioComp; 
+	std::vector<std::string> explosionSounds;
 	MeshComponent* mc = nullptr;
 	std::list<Mesh*> kaboomMeshes;
 	bool play;

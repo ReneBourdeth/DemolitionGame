@@ -61,6 +61,29 @@ Game::Game()
 	, mUpdatingActors(false)
 {
 	srand(static_cast<unsigned int>(time(nullptr)));
+
+
+	//Random sounds by Rene
+	startSounds.push_back("event:/PartyStarted");
+	startSounds.push_back("event:/PumpNumbers");
+	startSounds.push_back("event:/StartEngines");
+	startSounds.push_back("event:/StartEngines2");
+
+	disclaimerSounds.push_back("event:/Nolawsuit");
+	disclaimerSounds.push_back("event:/Disclaimer");
+	disclaimerSounds.push_back("event:/NotLiable");
+
+	static bool seeded = false;
+	if (!seeded)
+	{
+		std::srand(static_cast<unsigned int>(std::time(nullptr)));
+		seeded = true;
+	}
+
+	mStartSoundTimer = SDL_GetTicks();
+	mStartSoundPlayed = false;
+	mDisclaimerTimer = SDL_GetTicks();
+
 }
 
 bool Game::Initialize()
@@ -107,6 +130,7 @@ bool Game::Initialize()
 	mTicksCount = SDL_GetTicks();
 
 	return true;
+
 }
 
 void Game::RunLoop()
@@ -267,6 +291,22 @@ void Game::UpdateGame()
 		deltaTime = 0.05f;
 	}
 	mTicksCount = SDL_GetTicks();
+
+	//Play start sounds after 7 seconds
+	if (!mStartSoundPlayed && mTicksCount - mStartSoundTimer >= 7000)
+	{
+		int randomIndexStart = std::rand() % startSounds.size();
+		mAudioSystem->PlayEvent(startSounds[randomIndexStart]);
+		mStartSoundPlayed = true;
+	}
+
+	// Play disclaimer every 60 seconds
+	if (mTicksCount - mDisclaimerTimer >= 60000)
+	{
+		int randomIndexDisclaimer = std::rand() % disclaimerSounds.size();
+		mAudioSystem->PlayEvent(disclaimerSounds[randomIndexDisclaimer]);
+		mDisclaimerTimer = mTicksCount;
+	}
 
 	if (mGameState == EGameplay)
 	{
@@ -498,7 +538,6 @@ void Game::LoadData()
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");
 
-	mAudioSystem->PlayEvent("event:/StartEngines"); //Rene
 	mAudioSystem->PlayEvent("event:/CrowdCheering"); //Rene
 
 	// Enable relative mouse mode for camera look
