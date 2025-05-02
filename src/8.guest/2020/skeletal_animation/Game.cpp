@@ -11,7 +11,7 @@
 #include "Game.h"
 #include <algorithm>
 #include "Renderer.h"
-#include "AudioSystem.h"
+#include "AudioSystem.h" //Rene
 #include "PhysWorld.h"
 #include "Actor.h"
 #include "UIScreen.h"
@@ -497,6 +497,9 @@ void Game::LoadData()
 
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");
+
+	mAudioSystem->PlayEvent("event:/StartEngines"); //Rene
+	mAudioSystem->PlayEvent("event:/CrowdCheering"); //Rene
 
 	// Enable relative mouse mode for camera look
 	SDL_SetRelativeMouseMode(SDL_TRUE);

@@ -13,10 +13,9 @@
 #include "Game.h"
 #include "CPUActor.h"
 #include "Texture.h"
+#include "AudioComponent.h" //Rene
 
-
-
-class CarActor : public AssimpActor //Renee
+class CarActor : public AssimpActor //Rene
 {
 public:
 	CarActor(class Game* game);
@@ -93,4 +92,14 @@ private:
 
 	//for collisions with inanimate Objects --- Carsen Mendoza
 	//Vector3 mLastPosition;
+
+	//Audio components by Rene
+	class AudioComponent* mAudioComp;
+	bool mBoostKeyPressedLastFrame = false;
+	SoundEvent mCarDrift;
+	SoundEvent mCarStarting;
+	SoundEvent mCarAcceleration;
+	SoundEvent mCarHorn;
+	SoundEvent mCarBoost;
+	SoundEvent mCarRewind;
 };

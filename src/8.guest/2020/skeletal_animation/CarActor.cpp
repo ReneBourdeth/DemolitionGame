@@ -13,6 +13,7 @@
 #include "CarCamera.h"
 #include "MoveComponent.h"
 #include "AssimpAnimation.h"
+#include "AudioComponent.h" //Rene
 
 CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     : AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
@@ -45,6 +46,22 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     mc = new MeshComponent(ForwardBall);
     mc->SetMesh(game->GetRenderer()->GetMesh("Assets/Sphere.gpmesh"));
     ForwardBall->SetScale(10.0f);*/
+
+    //Added audio components
+    mAudioComp = new AudioComponent(this); //Rene
+
+    mCarAcceleration = mAudioComp->PlayEvent("event:/CarAcceleration");
+    mCarAcceleration.SetPaused(true);
+
+    mCarStarting = mAudioComp->PlayEvent("event:/CarStarting");
+    mCarStarting.SetPaused(true);
+
+    mCarHorn = mAudioComp->PlayEvent("event:/CarHorn");
+    mCarHorn.SetPaused(true);
+
+    mCarDrift = mAudioComp->PlayEvent("event:/CarDrift");
+    mCarDrift.SetPaused(true);
+
 }
 
 //========================== Helper functions by Carsen Mendoza ===================
@@ -349,6 +366,7 @@ void CarActor::collisionDetect()
     {
         if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()) && (collisionCooldown <= 0.0f))
         {
+            mAudioComp->PlayEvent("event:/CarCrash"); //Rene
             //Get the player speed and the CPU speed to determine who damages / pushes who.
             float playerSpeed = getSpeed();
             float cpuSpeed = cpu->getSpeed();
@@ -384,6 +402,37 @@ void CarActor::ActorInput(const uint8_t* keys)
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
     mMoveComp->SetAngularSpeed(0.0f); //default: no turning.
 
+    //Keys for sound by Rene
+    bool noDrivingKeys = !keys[SDL_SCANCODE_W] && !keys[SDL_SCANCODE_S];
+    bool noDriftKeys = !keys[SDL_SCANCODE_D] && !keys[SDL_SCANCODE_A];
+    bool noHornKeys = !keys[SDL_SCANCODE_SPACE];
+
+    mCarStarting.SetPaused(false);
+
+    //Car sounds by Rene
+    if (noDrivingKeys && mCarAcceleration.IsValid())//Rene
+    {
+        mCarAcceleration.SetPaused(true);
+        mCarAcceleration.Restart();
+    }
+
+    if (noDriftKeys && mCarDrift.IsValid())//Rene
+    {
+        mCarDrift.SetPaused(true);
+        mCarDrift.Restart();
+    }
+
+    if (noHornKeys && mCarHorn.IsValid())//Rene
+    {
+        mCarHorn.SetPaused(true);
+        mCarHorn.Restart();
+    }
+
+    if (keys[SDL_SCANCODE_SPACE])//Rene
+    {
+        mCarHorn.SetPaused(false);
+    }
+
     if (!stunned) //Carsen & Mya
     {
         // Speed parameters
@@ -401,12 +450,16 @@ void CarActor::ActorInput(const uint8_t* keys)
 			mCurrentSpeed += speedIncrement * deltaTime;
 			if (mCurrentSpeed > maxSpeed)
 				mCurrentSpeed = maxSpeed;
+            mCarAcceleration.SetPaused(false);
+            mCarStarting.SetPaused(true);
 		}
 		else if (keys[SDL_SCANCODE_S])
 		{
 			mCurrentSpeed -= speedIncrement * deltaTime;
 			if (mCurrentSpeed < lowestSpeed)
 				mCurrentSpeed = lowestSpeed;
+            mCarAcceleration.SetPaused(false);
+            mCarStarting.SetPaused(true);
 		}
 		else
 		{
@@ -427,10 +480,12 @@ void CarActor::ActorInput(const uint8_t* keys)
         if (keys[SDL_SCANCODE_A])
         {
             angularSpeed = -Math::Pi;
+            mCarDrift.SetPaused(false);
         }
         if (keys[SDL_SCANCODE_D])
         {
             angularSpeed = Math::Pi;
+            mCarDrift.SetPaused(false);
         }
 
         // rewind with R key
@@ -438,6 +493,7 @@ void CarActor::ActorInput(const uint8_t* keys)
         {
             if (!isRewinding && mRewindBuffer.size() > 0)//sameen
             {
+                mAudioComp->PlayEvent("event:/TimeTravel");//Rene
                 isRewinding = true;//sameen
                 rewindFrame = static_cast<int>(mRewindBuffer.size()) - 1;//sameen
             }
@@ -445,8 +501,13 @@ void CarActor::ActorInput(const uint8_t* keys)
 
         // Carson
         // Gives the user the power to increase base speed
-        if (keys[SDL_SCANCODE_LSHIFT] && keys[SDL_SCANCODE_W])
+        bool boostKeyPressed = keys[SDL_SCANCODE_LSHIFT] && keys[SDL_SCANCODE_W];
+
+        if (boostKeyPressed)
         {
+            if (!mBoostKeyPressedLastFrame)
+                mAudioComp->PlayEvent("event:/CarBoost");//Rene
+
             if (boost >= 10 && boostTimer == 0)
             {
                 mCurrentSpeed += 3500;
@@ -459,6 +520,7 @@ void CarActor::ActorInput(const uint8_t* keys)
                 }
             }
         }
+
         else //If not pressing W AND shift, regen.
         {
             // Carson
@@ -469,6 +531,8 @@ void CarActor::ActorInput(const uint8_t* keys)
                 boost += 30; //Get it faster if you locked yourself! -- Carsen Mendoza 
             }
         }
+
+        mBoostKeyPressedLastFrame = boostKeyPressed;
 
 		mMoveComp->SetForwardSpeed(mCurrentSpeed);
 		mMoveComp->SetAngularSpeed(angularSpeed);

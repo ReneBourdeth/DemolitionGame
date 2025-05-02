@@ -11,6 +11,7 @@ Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 #include <cstdlib>
 #include <iostream>
 #include "Renderer.h"
+#include "AudioComponent.h" //Rene
 
 // Anand & Carson
 CPUActor::CPUActor(Game* game)
@@ -20,6 +21,9 @@ CPUActor::CPUActor(Game* game)
     mMaxDecisionTime(1.5f),
     mHasTarget(false)
 {
+    //Added audio components
+    mAudioComp = new AudioComponent(this); //Rene
+
     Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
     SetRotationOffset(q);
     SetScale(140.0f);
@@ -326,6 +330,7 @@ void CPUActor::collisionDetect()
         {
             if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox())) //It can't collide with it's own hitbox! THATS CRAZY -- Carsen & Mya
             {
+                mAudioComp->PlayEvent("event:/CarCrash"); //Rene
                 //Get the player speed and the CPU speed to determine who damages / pushes who.
                 float thisSpeed = getSpeed();
                 float otherSpeed = cpu->getSpeed();

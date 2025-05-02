@@ -13,6 +13,7 @@ Implemented by Anand-Ochir Amartuvshin and Carson Smith
 #include "KaboomEffect.h"
 #include "HPEffect.h"
 #include "Game.h"
+#include "SoundEvent.h" //Rene
 
 
 enum class CPUBehavior
@@ -47,6 +48,7 @@ public:
     Vector2 FindCollisionNormal(const ConvexPolygon& poly, const Vector2& pos);
 
 private:
+    class AudioComponent* mAudioComp; //Rene
     void collisionDetect();
     int HP;
     BoxComponent* mHitBox;
