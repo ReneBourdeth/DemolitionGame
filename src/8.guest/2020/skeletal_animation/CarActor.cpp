@@ -14,6 +14,7 @@
 #include "MoveComponent.h"
 #include "AssimpAnimation.h"
 #include "AudioComponent.h" //Rene
+#include "GameOverScreen.h"
 
 CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     : AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
@@ -61,6 +62,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 
     mCarDrift = mAudioComp->PlayEvent("event:/CarDrift");
     mCarDrift.SetPaused(true);
+    BlowUp = new KaboomEffect(game); //Anand
 
 }
 
@@ -342,6 +344,28 @@ void CarActor::UpdateActor(float deltaTime)
     //Vector3 ballPosition = position + (forward * offsetDistance);
 
     //ForwardBall->SetPosition(ballPosition);
+
+    // ——— Lose check — runs every frame, not just on input ———
+    if (HP < 1 && GetState() == Actor::EActive) //Anand
+    {
+        BlowUp->SetPosition(Vector3(
+            GetPosition().x,
+            GetPosition().y,
+            GetPosition().z + 500));
+        BlowUp->Kaboom();
+
+        // Kill this actor
+        SetState(Actor::EDead);
+        Shadow->SetState(Actor::EDead);
+
+        mGame->removeCar(this);
+        if (mGame->GetState() == Game::EGameplay)
+        {
+            mGame->SetState(Game::EGameOver);
+            mGame->PushUI(new GameOverScreen(mGame, false));
+        }
+    }
+
 }
 
 void CarActor::collisionDetect()

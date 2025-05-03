@@ -102,4 +102,10 @@ private:
 	SoundEvent mCarHorn;
 	SoundEvent mCarBoost;
 	SoundEvent mCarRewind;
+
+	//Anand
+	class HPEffect* healthBar;
+	class KaboomEffect* BlowUp;
+	int mDeathFrames = 20;
+	bool mIsDying = false;
 };

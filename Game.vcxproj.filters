@@ -215,6 +215,13 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\BarrierRock.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AudioComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\GameOverScreen.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Start_menu.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -407,6 +414,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BarrierRock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AudioComponent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\GameOverScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Start_menu.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

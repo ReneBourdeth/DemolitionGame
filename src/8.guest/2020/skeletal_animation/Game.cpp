@@ -52,6 +52,7 @@
 #include "RockTrack3A.h"//caden -- Reworked by Carsen
 #include "RockTrack4A.h"//caden -- Reworked by Carsen
 #include "RockTrack5A.h"//caden -- Reworked by Carsen
+#include "GameOverScreen.h" //Anand
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -310,6 +311,16 @@ void Game::UpdateGame()
 
 	if (mGameState == EGameplay)
 	{
+		if (mCarActor->GetHP() < 1)
+		{
+			removeCar(mCarActor);
+		}
+		if (!mCarActor) //Anand
+		{
+			mGameState = EGameOver;
+			PushUI(new GameOverScreen(this, false));
+			return; //skip the rest 
+		}
 		// Update all actors
 		mUpdatingActors = true;
 
@@ -347,6 +358,19 @@ void Game::UpdateGame()
 		{
 			delete actor;
 		}
+		// ——— Win condition: no more CPU enemies ———
+		if (cntCPU() == 0) //Anand
+		{
+			mGameState = EGameOver;
+			PushUI(new GameOverScreen(this, true));
+			return;
+		}
+	}
+	if (mGameState == EGameplay && mCpuActors.empty()) //Anand
+	{
+		mGameState = EGameOver;
+		PushUI(new GameOverScreen(this, /* isWin */ true));
+		return;
 	}
 
 	// Update audio system
@@ -794,4 +818,14 @@ GPAnimation* Game::GetAnimation(const std::string& fileName)
 		}
 		return anim;
 	}
+}
+
+void Game::removeCar(CarActor* car) //Anand
+{
+	// If this was the player car, clear the pointer
+	if (mCarActor == car)
+	{
+		mCarActor = nullptr;
+	}
+	RemoveActor(car);
 }

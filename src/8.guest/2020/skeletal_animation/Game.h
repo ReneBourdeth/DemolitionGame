@@ -59,6 +59,7 @@ public:
 	{
 		EGameplay,
 		EPaused,
+		EGameOver, //Anand
 		EQuit
 	};
 	
@@ -99,7 +100,8 @@ public:
 	float GetDistance(const Vector2& a, const Vector2& b); // Carsen
 
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
-
+	int cntCPU() { return mCpuActors.size(); }  //Anand
+	void removeCar(CarActor* car);  //Anand
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);
