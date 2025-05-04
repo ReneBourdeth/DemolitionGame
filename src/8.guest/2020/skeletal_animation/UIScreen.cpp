@@ -128,9 +128,7 @@ void UIScreen::Close()
 	mState = EClosing;
 }
 
-void UIScreen::SetTitle(const std::string& text,
-						const Vector3& color,
-						int pointSize)
+void UIScreen::SetTitle(const std::string& text, const Vector3& color, int pointSize) //Anand
 {
 	// Clear out previous title texture if it exists
 	if (mTitle)
@@ -139,6 +137,7 @@ void UIScreen::SetTitle(const std::string& text,
 		delete mTitle;
 		mTitle = nullptr;
 	}
+
 	mTitle = mFont->RenderText(text, color, pointSize);
 }
 
@@ -239,17 +238,4 @@ void Button::OnClick()
 	{
 		mOnClick();
 	}
-}
-
-void UIScreen::SetTitle(const std::string& text, const Vector3& color, int pointSize) //Anand
-{
-	// Clear out previous title texture if it exists
-	if (mTitle)
-	{
-		mTitle->Unload();
-		delete mTitle;
-		mTitle = nullptr;
-	}
-
-	mTitle = mFont->RenderText(text, color, pointSize);
 }
