@@ -27,9 +27,9 @@ void CarCamera::Update(float deltaTime) //Rene && Justin && Anand
 	if(mOwner->GetHP() < 1)
 	{
 		//camera should zoom out when you die so you can see more.
-		mHorzDist = 1500.0f;
-		mVertDist = 850.0f;
-		mTargetDist = 800.0f;
+		mHorzDist = 4500.0f;
+		mVertDist = 1850.0f;
+		mTargetDist = 1800.0f;
 	}
 	CameraComponent::Update(deltaTime);
 	// Compute dampening from spring constant

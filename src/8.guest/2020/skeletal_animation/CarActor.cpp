@@ -187,7 +187,7 @@ void CarActor::UpdateActor(float deltaTime)
     Vector2 accumulatedCorrection(0.0f, 0.0f);
     Vector2 finalVelocity = GetForward2D() * mCurrentSpeed;
     // ========== Carsen Mendoza --- Immediately after movement, validate ==============
-    // Immediately after movement, check for collision
+    //Immediately after movement, check for collision
     Vector2 collisionNormal(0.0f, 0.0f);
     for (Rock* rock : GetGame()->GetRocks())
     {
@@ -253,6 +253,7 @@ void CarActor::UpdateActor(float deltaTime)
         mMoveComp->ClearForwardOverride();
         mMoveComp->ClearStrafeOverride();
     }
+    //==========================================================================================
 
     if (stunned)
     {
@@ -356,15 +357,36 @@ void CarActor::UpdateActor(float deltaTime)
     // ——— Lose check — runs every frame, not just on input ———
     if (HP < 1) //Anand
     {
+        //slow movement -- Carsen Mendoza
+        if (mForwardSpeed > 0)
+            mForwardSpeed -= 10;
+        else
+            mForwardSpeed += 10;
+
+        if (mForwardSpeed <= 0)
+            mForwardSpeed = 0;
+        mMoveComp->SetForwardSpeed(mForwardSpeed);
+        
+        int mStrafeSpeed = mMoveComp->GetStrafeSpeed();
+        if (mStrafeSpeed > 0)
+            mStrafeSpeed -= 10;
+        else
+            mStrafeSpeed += 10;
+        if (mStrafeSpeed <= 0)
+            mStrafeSpeed = 0;
+        mMoveComp->SetStrafeSpeed(mStrafeSpeed);
+
         BlowUp->SetPosition(Vector3(
             GetPosition().x,
             GetPosition().y,
             GetPosition().z + 500));
-        BlowUp->Kaboom();
-        // Kill this actor
-        //SetState(Actor::EDead);
-        //Shadow->SetState(Actor::EDead);
 
+        if (beforeBlowingUpAgain == 200)
+        {
+            BlowUp->Kaboom();
+            beforeBlowingUpAgain = 0;
+        }
+        beforeBlowingUpAgain++;
         mGame->removeCar(this);
         if (mGame->GetState() == Game::EGameplay)
         {
