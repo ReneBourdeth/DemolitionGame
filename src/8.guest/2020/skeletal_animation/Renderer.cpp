@@ -58,7 +58,7 @@ bool Renderer::Initialize(float screenWidth, float screenHeight)
 	// Force OpenGL to use hardware acceleration
 	SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
 
-	mWindow = SDL_CreateWindow("Game Programming in C++ (Chapter 12)", 100, 100,
+	mWindow = SDL_CreateWindow("Demolition Derby", 100, 100, //Mya: change to our game title!
 		static_cast<int>(mScreenWidth), static_cast<int>(mScreenHeight), SDL_WINDOW_OPENGL);
 	if (!mWindow)
 	{
@@ -86,6 +86,18 @@ bool Renderer::Initialize(float screenWidth, float screenHeight)
 	{
 		SDL_Log("Failed to load shaders.");
 		return false;
+	}
+
+	//Mya: Set the window icon (thanks Ben :D)
+	SDL_Surface* icon = SDL_LoadBMP("Assets/Icon.bmp");
+	if (icon)
+	{
+		SDL_SetWindowIcon(mWindow, icon);
+		SDL_FreeSurface(icon);
+	}
+	else
+	{
+		SDL_Log("Failed to load icon: %s", SDL_GetError());
 	}
 
 	// Create quad for drawing sprites

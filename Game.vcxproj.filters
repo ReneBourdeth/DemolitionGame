@@ -184,6 +184,7 @@
     <ClInclude Include="src\8.guest\2020\skeletal_animation\TrackActorY.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\HPEffect.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -345,8 +346,14 @@
     <ClCompile Include="src\8.guest\2020\skeletal_animation\TrackActorY.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\HPEffect.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Game.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\..\..\Downloads\car icon.ico" />
   </ItemGroup>
 </Project>

@@ -12,13 +12,16 @@ Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 #include <iostream>
 #include "Renderer.h"
 
+int CPUActor::mNextID = 1; //Mya
+
 // Anand & Carson
 CPUActor::CPUActor(Game* game)
     : AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
     mTargetPosition(Vector3::Zero),
     mDecisionTimer(0.0f),
     mMaxDecisionTime(1.5f),
-    mHasTarget(false)
+    mHasTarget(false),
+    mID(mNextID++) //Mya
 {
     Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
     SetRotationOffset(q);

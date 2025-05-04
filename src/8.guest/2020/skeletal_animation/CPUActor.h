@@ -35,6 +35,8 @@ public:
 
     int getSpeed() { return mCurrentSpeed; }
     int getHp() { return HP;  }
+    int getID() const { return mID; } //Mya: for leaderboard
+    std::string getName() { return mName; } //Mya
 
     class MoveComponent* mMoveComp;
     BoxComponent* getHitBox() { return mHitBox; }
@@ -75,4 +77,9 @@ private:
     int mDeathFrames = 20;
     bool mIsDying = false; //is enemy dying?
     Actor* Shadow;
+
+    //Mya: leaderboard
+    static int mNextID;
+    int mID;
+    std::string mName;
 };

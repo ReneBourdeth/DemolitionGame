@@ -18,12 +18,15 @@
 #include "TargetComponent.h"
 #include "Font.h"
 #include "CarActor.h"
+#include <set> //Mya
+#include <fstream>
 
 HUD::HUD(Game* game)
     : UIScreen(game),
     mCurrentSpeed(0.0f),
     mSpeedText("0 mph"),
     mSpeedTextPos(-260.0f, -310.0f), //Mya: position above health bar
+    mLeaderboardPos(-375.0f, 220.0f),
     mDamageFlashTimer(0.0f),         
     mShowDamageFlash(false),         
     mLastHealth(0)                   
@@ -33,11 +36,19 @@ HUD::HUD(Game* game)
     mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
     mHealthBar = r->GetTexture("Assets/5HealthBar.png"); //Mya: Health bar drawn by me
     mDamageFlash= game->GetRenderer()->GetTexture("Assets/DamageFlash.png");
+    mLeaderboardBG = game->GetRenderer()->GetTexture("Assets/LeaderboardBG.png");
 
     if (!mFont)
     {
         SDL_Log("Failed to load font for HUD.");
     }
+
+    if (!mLeaderboardBG)
+    {
+        SDL_Log("Failed to load leaderboard background.");
+    }
+
+    LoadLeaderboardNames();
 }
 
 HUD::~HUD()
@@ -45,11 +56,37 @@ HUD::~HUD()
 
 }
 
+//Mya
+void HUD::LoadLeaderboardNames()
+{
+    mLeaderboardNames.clear();
+
+    //open the file
+    std::ifstream file("Assets/CPUNames.txt");
+    if (!file.is_open())
+    {
+        SDL_Log("Failed to open leaderboard names file");
+        return;
+    }
+
+    //read each line
+    std::string name;
+    while (std::getline(file, name))
+    {
+        if (!name.empty())  //skip empty lines
+        {
+            mLeaderboardNames.push_back(name);
+        }
+    }
+    file.close();
+}
+
 void HUD::Update(float deltaTime)
 {
     UIScreen::Update(deltaTime);
     UpdateSpeedometer(deltaTime);
     UpdateHealthBar(deltaTime);
+    UpdateLeaderboard();
 }
 
 void HUD::UpdateSpeedometer(float deltaTime)
@@ -83,6 +120,70 @@ void HUD::UpdateSpeedometer(float deltaTime)
     {
         mSpeedText = "0 mph";
     }
+}
+
+//Mya
+void HUD::UpdateLeaderboard()
+{
+    // Create a new temporary leaderboard
+    std::vector<LeaderboardEntry> newLeaderboard;
+
+    // Add player first
+    if (mGame->GetPlayerCar())
+    {
+        LeaderboardEntry playerEntry;
+        playerEntry.name = "Player";
+        playerEntry.isDestroyed = (mGame->GetPlayerCar()->GetHP() <= 0);
+        newLeaderboard.push_back(playerEntry);
+    }
+
+    // Track which CPUs we've processed using a std::set
+    std::set<int> processedCPUs;
+
+    // First add existing entries (to preserve destroyed CPUs)
+    for (const auto& entry : mLeaderboard)
+    {
+        if (entry.name.find("CPU ") == 0) // If it's a CPU entry
+        {
+            // Extract CPU number from name ("CPU 1" -> 1)
+            size_t spacePos = entry.name.find(' ');
+            if (spacePos != std::string::npos)
+            {
+                int cpuID = atoi(entry.name.substr(spacePos + 1).c_str());
+                processedCPUs.insert(cpuID);
+                newLeaderboard.push_back(entry);
+            }
+        }
+    }
+
+    // Then add/update active CPUs
+    for (auto cpu : mGame->GetCPUS())
+    {
+        int cpuID = cpu->getID();
+        processedCPUs.insert(cpuID);
+
+        bool found = false;
+        for (auto& entry : newLeaderboard)
+        {
+            if (entry.name == "CPU " + std::to_string(cpuID))
+            {
+                entry.isDestroyed = (cpu->getHp() <= 0);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found)
+        {
+            LeaderboardEntry cpuEntry;
+            cpuEntry.name = "CPU " + std::to_string(cpuID);
+            cpuEntry.isDestroyed = (cpu->getHp() <= 0);
+            newLeaderboard.push_back(cpuEntry);
+        }
+    }
+
+    // Replace old leaderboard
+    mLeaderboard = newLeaderboard;
 }
 
 //sameen
@@ -153,8 +254,73 @@ void HUD::UpdateHealthBar(float deltaTime)
     }
 }
 
+void HUD::DrawLeaderboard(Shader* shader)
+{
+    if (!mFont) return;
+
+    // Supported font sizes (sorted ascending)
+    const std::vector<int> supportedSizes = { 8,9,10,11,12,14,16,18,20,22 };
+
+    // Calculate desired font size
+    int desiredSize = MAX_FONT_SIZE; // Start with maximum size
+    if (mLeaderboard.size() > MAX_ENTRIES)
+    {
+        float scale = MAX_ENTRIES / mLeaderboard.size();
+        desiredSize = static_cast<int>(MAX_FONT_SIZE * scale);
+        desiredSize = Math::Max(desiredSize, MIN_FONT_SIZE);
+    }
+
+    // Find closest supported font size (rounding down)
+    int fontSize = 24; // Default fallback
+    for (int size : supportedSizes)
+    {
+        if (size <= desiredSize)
+        {
+            fontSize = size;
+        }
+        else
+        {
+            break; // Use last valid size
+        }
+    }
+
+    // Calculate spacing and position 
+    float lineHeight = fontSize * 1.5f;
+    Vector2 textPos(-370.0f, 242.0f); 
+
+    // Draw all entries with active/destroyed states
+    for (size_t i = 0; i < mLeaderboard.size(); i++)
+    {
+        const auto& entry = mLeaderboard[i];
+
+        //White for active, red for destroyed
+        Vector3 color = entry.isDestroyed ? Vector3(1.0f, 0.3f, 0.3f) : Vector3(1.0f, 1.0f, 1.0f);
+        std::string entryText = entry.name + ": " + (entry.isDestroyed ? "DESTROYED" : "ACTIVE");
+
+        // Create text texture
+        Texture* textTex = mFont->RenderTextDirect(
+            entryText,
+            color,
+            fontSize
+        );
+
+        if (textTex)
+        {
+            DrawTexture(shader, textTex, textPos);
+            textPos.y -= lineHeight; 
+            textTex->Unload();
+            delete textTex;
+        }
+    }
+}
+
 void HUD::Draw(Shader* shader)
 {
+    
+    DrawTexture(shader, mLeaderboardBG, mLeaderboardPos);
+
+    DrawLeaderboard(shader);
+
     //Mya: health bar with red flash when damage is taken
     if (mHealthBar)
     {
