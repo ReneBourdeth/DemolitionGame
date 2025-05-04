@@ -361,7 +361,7 @@ void CPUActor::collisionDetect()
                     //Equal speed. They'll both applyImpact themselves.
                     applyImpact(otherSpeed * 0.5f, impactDirection);
                 }
-                collisionCooldown = 0.75f; // Set cooldown to avoid infinite re-hits
+                collisionCooldown = 0.35f; // Set cooldown to avoid infinite re-hits
             }
         }
     }

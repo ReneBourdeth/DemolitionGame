@@ -346,15 +346,8 @@ void CarActor::UpdateActor(float deltaTime)
         isRewinding = false; //stop if buffer ends
     }//sameen's code till here
 
-    //Vector3 forward = GetForward(); //for debugging purposes. I want to see which way a car is facing.
-    //Vector3 position = GetPosition();
-    //float offsetDistance = 500.0f; //500 units ahead
 
-    //Vector3 ballPosition = position + (forward * offsetDistance);
-
-    //ForwardBall->SetPosition(ballPosition);
-
-    // ——— Lose check — runs every frame, not just on input ———
+    // ——— Lose check — runs every frame, not just on input
     if (HP < 1) //Anand
     {
         //slow movement -- Carsen Mendoza
@@ -447,7 +440,7 @@ void CarActor::collisionDetect()
                 applyImpact(cpuSpeed * 0.5f, impactDirection);
                 cpu->applyImpact(playerSpeed * 0.5f, impactDirection);
             }
-            collisionCooldown = 1.5f;
+            collisionCooldown = 1.0f;
         }
     }
 }
@@ -590,9 +583,9 @@ void CarActor::ActorInput(const uint8_t* keys)
             // Carson
             // Regenerates the boost amount per frame when not
             // using boost
-            if (boost <= 2500) //no infinite boost! -- Carsen Mendoza
+            if (boost <= 2500) //no infinite boost! -- Carsen Mendoza & Carson Smith
             {
-                boost += 30; //Get it faster if you locked yourself! -- Carsen Mendoza 
+                boost += 30; //Get it faster if you locked yourself! -- Carsen Mendoza & Carson Smith
             }
         }
 
