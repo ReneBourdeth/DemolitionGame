@@ -9,4 +9,6 @@ class GameOverScreen : public UIScreen
 public:
     GameOverScreen(Game* game, bool isWin);
     ~GameOverScreen();
+
+    void HandleKeyPress(int key) override;
 };

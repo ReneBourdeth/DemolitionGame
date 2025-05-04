@@ -24,9 +24,9 @@ UIScreen::UIScreen(Game* game)
 {
 	// Add to UI Stack
 	mGame->PushUI(this);
-	mFont = mGame->GetFont("Assets/Carlito-Regular.ttf");
-	mButtonOn = mGame->GetRenderer()->GetTexture("Assets/ButtonYellow.png");
-	mButtonOff = mGame->GetRenderer()->GetTexture("Assets/ButtonBlue.png");
+	mFont = mGame->GetFont("Assets/slkscr.ttf");
+	mButtonOn = mGame->GetRenderer()->GetTexture("Assets/ButtonPressed.png");
+	mButtonOff = mGame->GetRenderer()->GetTexture("Assets/ButtonUnpressed.png");
 }
 
 UIScreen::~UIScreen()
@@ -138,7 +138,7 @@ void UIScreen::SetTitle(const std::string& text, const Vector3& color, int point
 		mTitle = nullptr;
 	}
 
-	mTitle = mFont->RenderText(text, color, pointSize);
+	mTitle = mFont->RenderTextDirect(text, color, pointSize);
 }
 
 void UIScreen::AddButton(const std::string& name, std::function<void()> onClick)

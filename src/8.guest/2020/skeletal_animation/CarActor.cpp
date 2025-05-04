@@ -376,6 +376,15 @@ void CarActor::UpdateActor(float deltaTime)
             mStrafeSpeed = 0;
         mMoveComp->SetStrafeSpeed(mStrafeSpeed);
 
+        int mAngularSpeed = mMoveComp->GetAngularSpeed();
+        if (mAngularSpeed > 0)
+            mAngularSpeed -= 1;
+        else
+            mAngularSpeed += 1;
+        if (mAngularSpeed <= 0)
+            mAngularSpeed = 0;
+        mMoveComp->SetAngularSpeed(mAngularSpeed);
+
         BlowUp->SetPosition(Vector3(
             GetPosition().x,
             GetPosition().y,
@@ -387,12 +396,6 @@ void CarActor::UpdateActor(float deltaTime)
             beforeBlowingUpAgain = 0;
         }
         beforeBlowingUpAgain++;
-        mGame->removeCar(this);
-        if (mGame->GetState() == Game::EGameplay)
-        {
-            mGame->SetState(Game::EGameOver);
-            mGame->PushUI(new GameOverScreen(mGame, false));
-        }
     }
 
 }

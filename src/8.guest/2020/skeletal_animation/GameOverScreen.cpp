@@ -4,6 +4,7 @@
 #include "Texture.h"
 #include "Font.h"
 #include "Math.h"
+#include "DialogBox.h"
 
 GameOverScreen::GameOverScreen(Game* game, bool isWin) : UIScreen(game)
 {
@@ -11,9 +12,22 @@ GameOverScreen::GameOverScreen(Game* game, bool isWin) : UIScreen(game)
     Vector3 color = Vector3(1.0f, 1.0f, 1.0f);
     int pointSize = 48;
     SetTitle(titleText, color, pointSize);
+
+	SetRelativeMouseMode(false);
+	AddButton("QuitButton", [this]() {
+		new DialogBox(mGame, "Quit",
+			[this]() {
+				mGame->SetState(Game::EQuit);
+			});
+		});
 }
 
 GameOverScreen::~GameOverScreen()
 {
 
+}
+
+void GameOverScreen::HandleKeyPress(int key)
+{
+	UIScreen::HandleKeyPress(key);
 }

@@ -282,15 +282,16 @@ void Game::HandleKeyPress(int key)
 void Game::UpdateGame()
 {
 	//Moved Anand's EGameplay -> GameOver checks to ensure it only ever gets done ONCE before anything else is done.
-	if (mGameState == EGameplay && GetPlayerCar()->GetHP() == 0)
-	{
-		SetState(Game::EGameOver);
-		PushUI(new GameOverScreen(this, false));
-	}
 	if (mGameState == EGameplay && mCpuActors.empty()) //Anand
 	{
-		mGameState = EGameOver;
-		PushUI(new GameOverScreen(this, /* isWin */ true));
+		SetState(EGameOver);
+		new GameOverScreen(this, true); //win!
+		return;
+	}
+	if (mGameState == EGameplay && GetPlayerCar()->GetHP() <= 0)
+	{
+		SetState(EGameOver);
+		new GameOverScreen(this, false); //win!
 		return;
 	}
 
@@ -361,13 +362,6 @@ void Game::UpdateGame()
 		for (auto actor : deadActors)
 		{
 			delete actor;
-		}
-		// ——— Win condition: no more CPU enemies ———
-		if (cntCPU() == 0) //Anand
-		{
-			mGameState = EGameOver;
-			PushUI(new GameOverScreen(this, true));
-			return;
 		}
 	}
 
