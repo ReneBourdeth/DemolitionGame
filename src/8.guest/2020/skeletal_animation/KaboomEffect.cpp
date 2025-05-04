@@ -1,4 +1,5 @@
 
+//Effect by Ben Watson, implemented into CarGame by Carsen Mendoza
 #pragma once
 
 #include "KaboomEffect.h"

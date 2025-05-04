@@ -390,6 +390,7 @@ void CarActor::UpdateActor(float deltaTime)
             GetPosition().y,
             GetPosition().z + 500));
 
+        //No blow up all the time --Carsen Mendoza
         if (beforeBlowingUpAgain == 200)
         {
             BlowUp->Kaboom();

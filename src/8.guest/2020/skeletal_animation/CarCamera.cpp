@@ -26,7 +26,7 @@ void CarCamera::Update(float deltaTime) //Rene && Justin && Anand
 {
 	if(mOwner->GetHP() < 1)
 	{
-		//camera should zoom out when you die so you can see more.
+		//camera should zoom out when you die so you can see more. -- Carsen
 		mHorzDist = 4500.0f;
 		mVertDist = 1850.0f;
 		mTargetDist = 1800.0f;

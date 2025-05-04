@@ -1,5 +1,6 @@
 /*==================================================================================
 	//Carsen. I added all of the objects to the game world
+	//Caden was the creative director
 ====================================================================================*/
 
 #include <SDL/SDL.h> //for SDL scancodes

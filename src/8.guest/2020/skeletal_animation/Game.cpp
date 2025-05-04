@@ -394,26 +394,26 @@ void Game::UpdateGame()
 	if (getRandom() == 1) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
-		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(cosf(time), tanf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
+		float time = SDL_GetTicks() * 0.001;
+		dir.mDirection = Vector3(cosf(time), tanf(time), tanf(time));
+		dir.mDiffuseColor = Vector3(cosf(time), tanf(time), tanf(time));
+		dir.mSpecColor = Vector3(cosf(time), tanf(time), tanf(time));
 	}
 	if (getRandom() == 2) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
-		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(tanf(time), tanf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
+		float time = SDL_GetTicks() * 0.001;
+		dir.mDirection = Vector3(tanf(time), tanf(time), tanf(time));
+		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));
+		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));
 	}
 	if (getRandom() == 3) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
-		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		float time = SDL_GetTicks() * 0.001;
+		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));
+		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));
+		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));
 	}
 	//fix
 
@@ -498,12 +498,12 @@ void Game::LoadData()
 	else if (15 < map && map <= 30)
 	{
 		a = new TrackActorU(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(4000, -5500, -300)); //Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
-		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));
+		a = new Traficcone(this); 
+		a->SetPosition(Vector3(4000, -5500, -300)); 
+		a = new Traficcone(this);
+		a->SetPosition(Vector3(-11000, -20000, -300)); 
+		a = new Traficcone(this);
 		a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
 
 		a = new RockTrack2A(this); //Carsen Mendoza

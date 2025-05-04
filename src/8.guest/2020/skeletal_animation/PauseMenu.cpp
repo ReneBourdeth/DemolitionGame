@@ -21,7 +21,7 @@ PauseMenu::PauseMenu(Game* game)
 	AddButton("ResumeButton", [this]() {
 		Close();
 	});
-	AddButton("QuitButton", [this]() { 
+	AddButton("QuitButton", [this]() {  //Carsen changed this. UseTextDirect is better (Thanks Mya)
 		new DialogBox(mGame, "Quit",
 			[this]() {
 				mGame->SetState(Game::EQuit);
