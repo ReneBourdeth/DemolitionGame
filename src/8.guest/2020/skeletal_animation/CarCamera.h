@@ -12,7 +12,7 @@
 class CarCamera : public CameraComponent
 {
 public:
-	CarCamera(class Actor* owner);
+	CarCamera(class CarActor* owner);
 
 	void Update(float deltaTime) override;
 
@@ -37,4 +37,5 @@ private:
 	float mTargetDist;
 	// Spring constant (higher is more stiff)
 	float mSpringConstant;
+	CarActor* mOwner;
 };

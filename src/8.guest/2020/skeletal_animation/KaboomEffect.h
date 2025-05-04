@@ -11,6 +11,7 @@
 #include "Mesh.h"
 #include "MeshComponent.h"
 #include "CarActor.h"
+#include "AudioComponent.h" //Rene
 
 class MeshComponent;
 class Mesh;
@@ -28,6 +29,7 @@ public:
 
 
 protected:
+	class AudioComponent* mAudioComp; 
 	MeshComponent* mc = nullptr;
 	std::list<Mesh*> kaboomMeshes;
 	bool play;

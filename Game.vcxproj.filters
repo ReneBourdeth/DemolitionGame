@@ -185,6 +185,43 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="src\8.guest\2020\skeletal_animation\HPEffect.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack1A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack2A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack3A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack4A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\RockTrack5A.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\FlatRock.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Rock.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\HugeRock.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Tree.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\BarrierRock.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\AudioComponent.h" />
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\GameOverScreen.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\8.guest\2020\skeletal_animation\Start_menu.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\BoneTransform.cpp">
@@ -347,6 +384,45 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\8.guest\2020\skeletal_animation\HPEffect.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack1A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack2A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack3A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack4A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\RockTrack5A.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\FlatRock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Rock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\HugeRock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Tree.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\BarrierRock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\AudioComponent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\GameOverScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\8.guest\2020\skeletal_animation\Start_menu.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

@@ -1,7 +1,7 @@
 /*
-HPEffect is derivative of KaboomEffect.h written by BenWatson.
-This class is written by Carsen Mendoza with assets made by Mya Carey.
-CS365 - 4/11/2025
+	HPEffect is derivative of KaboomEffect.h written by BenWatson.
+	This class is written by Carsen Mendoza with assets made by Mya Carey.
+	CS365 - 4/11/2025
 */
 
 
@@ -52,11 +52,11 @@ void HPEffect::UpdateActor(float deltaTime)
 		}
 		else
 		{
-			if (HP > 166) index = 5;
-			else if (HP > 133) index = 4;
-			else if (HP > 100) index = 3;
-			else if (HP > 66) index = 2;
-			else if (HP > 33) index = 1;
+			if (HP > 320) index = 5;
+			else if (HP > 240) index = 4;
+			else if (HP > 160) index = 3;
+			else if (HP > 80) index = 2;
+			else if (HP > 0) index = 1;
 			else index = 0;
 
 			// Safety check in case something goes wrong

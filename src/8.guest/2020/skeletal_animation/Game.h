@@ -16,13 +16,14 @@
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
 #include "CarCamera.h"
-#include "KaboomEffect.h"
+#include "KaboomEffect.h" //Ben watson
 #include <cstdlib>  // For rand()
 #include <ctime>    // For time()
 #include <vector>
 #include <iostream>//Caden
 #include <cstdlib>//Caden
 #include <ctime>//Caden
+#include "FlatRock.h" //Carsen Mendoza
 
 class Game
 {
@@ -58,6 +59,7 @@ public:
 	{
 		EGameplay,
 		EPaused,
+		EGameOver, //Anand
 		EQuit
 	};
 	
@@ -88,7 +90,18 @@ public:
 	void removeCPU(class CPUActor* cpu);
 	std::vector<class CPUActor*> GetCPUS() { return mCpuActors; } //Carsen Mendoza
 
+	//void addCarBox(class BoxComponent* box) { CarBoxes.push_back(box); } //we'll never want to remove
+																			//a box from the world boxes.
+	//std::vector<class BoxComponent*> GetCarBoxes() { return CarBoxes; } //access function for worldBoxes
+	void addRock(class Rock* rock) { Rocks.push_back(rock); }
+	std::vector<class Rock*> GetRocks() { return Rocks; }
+
+	bool IsPositionValid(const Vector2& position, const std::vector<Rock*> rocks, float minDistance); //Carsen
+	float GetDistance(const Vector2& a, const Vector2& b); // Carsen
+
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
+	int cntCPU() { return mCpuActors.size(); }  //Anand
+	void removeCar(CarActor* car);  //Anand
 
 private:
 	void ProcessInput();
@@ -129,8 +142,20 @@ private:
 	std::vector<class FloorActor*> mFloors;
 	//need a vector for CPUActors
 	std::vector<class CPUActor*> mCpuActors;
+	//need a vector for the hitboxes of objects (not traffic cone)
+	std::vector<class BoxComponent*> CarBoxes;
+	std::vector<class Rock*> Rocks;
+
 	class SpriteComponent* mCrosshair;
 	SoundEvent mMusicEvent;
+
+	//For random car sounds
+	std::vector<std::string> startSounds;
+	std::vector<std::string> disclaimerSounds;
+
+	Uint32 mStartSoundTimer;
+	bool mStartSoundPlayed;
+	Uint32 mDisclaimerTimer;
 
 	// Skybox pointer
 	class SkyBox* mySkyBox;

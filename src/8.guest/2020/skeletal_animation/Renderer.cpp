@@ -58,8 +58,10 @@ bool Renderer::Initialize(float screenWidth, float screenHeight)
 	// Force OpenGL to use hardware acceleration
 	SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
 
-	mWindow = SDL_CreateWindow("Demolition Derby", 100, 100, //Mya: change to our game title!
+	// Centered the game
+	mWindow = SDL_CreateWindow("Demolition Derby: Sponsored by Mayhem Automotives", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
 		static_cast<int>(mScreenWidth), static_cast<int>(mScreenHeight), SDL_WINDOW_OPENGL);
+
 	if (!mWindow)
 	{
 		SDL_Log("Failed to create window: %s", SDL_GetError());

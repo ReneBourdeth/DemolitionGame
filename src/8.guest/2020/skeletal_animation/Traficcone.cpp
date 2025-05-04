@@ -44,3 +44,34 @@ void Traficcone::ActorInput(const uint8_t* keys)
 {
 	//the world should not handle any actor input
 }
+
+
+void Traficcone::collisionDetect()
+{
+    //============== Collision stuff --- Carsen & Mya ===========================\\
+    // Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
+    // Get current actor center position
+    Vector3 actorPosition = GetPosition();
+    Vector3 sizeOfBox = Vector3(250, 250, 300);
+    // Calculate AABB min/max based on center and extents
+    Vector3 min = actorPosition - sizeOfBox;
+    Vector3 max = actorPosition + sizeOfBox;
+
+    // Create and set AABB
+    AABB actorBox(min, max);
+    mHitBox->SetObjectBox(actorBox);
+
+	if (Intersect(mHitBox->GetObjectBox(), GetGame()->GetPlayerCar()->getHitBox()->GetObjectBox()))
+	{
+		//If the traffic cone gets hit by the player, send it!
+	}
+
+    for each (CPUActor * cpu in mGame->GetCPUS())
+    {
+        if (Intersect(mHitBox->GetObjectBox(), cpu->getHitBox()->GetObjectBox()))
+        {
+            //If an NPC hits it, don't do too much. Just send it slightly in the same direction.
+        }
+    }
+
+}

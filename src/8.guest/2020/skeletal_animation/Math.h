@@ -173,6 +173,18 @@ public:
 		return Vector2(vec.x * scalar, vec.y * scalar);
 	}
 
+	// Scalar Division
+	friend Vector2 operator/(const Vector2& vec, float scalar)
+	{
+		return Vector2(vec.x / scalar, vec.y / scalar);
+	}
+
+	friend Vector2 operator/(float scalar, const Vector2& vec)
+	{
+		return Vector2(vec.x / scalar, vec.y / scalar);
+	}
+
+
 	// Scalar *=
 	Vector2& operator*=(float scalar)
 	{
@@ -229,6 +241,11 @@ public:
 	static float Dot(const Vector2& a, const Vector2& b)
 	{
 		return (a.x * b.x + a.y * b.y);
+	}
+
+	static float Cross(const Vector2& a, const Vector2& b)
+	{
+		return a.x * b.y - a.y * b.x;
 	}
 
 	// Lerp from A to B by f

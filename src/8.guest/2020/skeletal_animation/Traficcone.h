@@ -28,6 +28,8 @@ public:
 	void ActorInput(const uint8_t* keys) override;
 	void UpdateActor(float deltaTime) override;
 
+	void collisionDetect();
+
 
 protected:
 	//No move component

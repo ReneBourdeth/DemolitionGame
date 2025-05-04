@@ -11,7 +11,7 @@
 #include "Game.h"
 #include <algorithm>
 #include "Renderer.h"
-#include "AudioSystem.h"
+#include "AudioSystem.h" //Rene
 #include "PhysWorld.h"
 #include "Actor.h"
 #include "UIScreen.h"
@@ -47,6 +47,13 @@
 #include "TrackActorU.h"//caden
 #include "Grandstand.h"//caden
 #include "TrackActorY.h"//cADEN
+#include "RockTrack1A.h"//caden -- Reworked by Carsen
+#include "RockTrack2A.h"//caden -- Reworked by Carsen
+#include "RockTrack3A.h"//caden -- Reworked by Carsen
+#include "RockTrack4A.h"//caden -- Reworked by Carsen
+#include "RockTrack5A.h"//caden -- Reworked by Carsen
+#include "GameOverScreen.h" //Anand
+
 Game::Game()
 	:mRenderer(nullptr)
 	, mAudioSystem(nullptr)
@@ -55,6 +62,29 @@ Game::Game()
 	, mUpdatingActors(false)
 {
 	srand(static_cast<unsigned int>(time(nullptr)));
+
+
+	//Random sounds by Rene
+	startSounds.push_back("event:/PartyStarted");
+	startSounds.push_back("event:/PumpNumbers");
+	startSounds.push_back("event:/StartEngines");
+	startSounds.push_back("event:/StartEngines2");
+
+	disclaimerSounds.push_back("event:/Nolawsuit");
+	disclaimerSounds.push_back("event:/Disclaimer");
+	disclaimerSounds.push_back("event:/NotLiable");
+
+	static bool seeded = false;
+	if (!seeded)
+	{
+		std::srand(static_cast<unsigned int>(std::time(nullptr)));
+		seeded = true;
+	}
+
+	mStartSoundTimer = SDL_GetTicks();
+	mStartSoundPlayed = false;
+	mDisclaimerTimer = SDL_GetTicks();
+
 }
 
 bool Game::Initialize()
@@ -101,6 +131,7 @@ bool Game::Initialize()
 	mTicksCount = SDL_GetTicks();
 
 	return true;
+
 }
 
 void Game::RunLoop()
@@ -261,6 +292,20 @@ void Game::HandleKeyPress(int key)
 
 void Game::UpdateGame()
 {
+	//Moved Anand's EGameplay -> GameOver checks to ensure it only ever gets done ONCE before anything else is done.
+	if (mGameState == EGameplay && mCpuActors.empty()) //Anand
+	{
+		SetState(EGameOver);
+		new GameOverScreen(this, true); //win!
+		return;
+	}
+	if (mGameState == EGameplay && GetPlayerCar()->GetHP() <= 0)
+	{
+		SetState(EGameOver);
+		new GameOverScreen(this, false); //win!
+		return;
+	}
+
 	// Compute delta time
 	// Wait until 16ms has elapsed since last frame
 	while (!SDL_TICKS_PASSED(SDL_GetTicks(), mTicksCount + 16))
@@ -273,7 +318,24 @@ void Game::UpdateGame()
 	}
 	mTicksCount = SDL_GetTicks();
 
-	if (mGameState == EGameplay)
+	//Play start sounds after 7 seconds
+	if (!mStartSoundPlayed && mTicksCount - mStartSoundTimer >= 7000)
+	{
+		int randomIndexStart = std::rand() % startSounds.size();
+		mAudioSystem->PlayEvent(startSounds[randomIndexStart]);
+		mStartSoundPlayed = true;
+	}
+
+	// Play disclaimer every 60 seconds
+	if (mTicksCount - mDisclaimerTimer >= 60000)
+	{
+		int randomIndexDisclaimer = std::rand() % disclaimerSounds.size();
+		mAudioSystem->PlayEvent(disclaimerSounds[randomIndexDisclaimer]);
+		mDisclaimerTimer = mTicksCount;
+	}
+
+	if (GetState() == EGameplay || GetState() == EGameOver) //Carsen -- we also want to ensure that actors get updated
+														    //even when you lose; so the player can spectate.
 	{
 		// Update all actors
 		mUpdatingActors = true;
@@ -339,32 +401,30 @@ void Game::UpdateGame()
 			++iter;
 		}
 	}
-
-
 	
 	if (getRandom() == 1) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
-		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(cosf(time), tanf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(cosf(time), tanf(time), tanf(time));//caden
+		float time = SDL_GetTicks() * 0.001;
+		dir.mDirection = Vector3(cosf(time), tanf(time), tanf(time));
+		dir.mDiffuseColor = Vector3(cosf(time), tanf(time), tanf(time));
+		dir.mSpecColor = Vector3(cosf(time), tanf(time), tanf(time));
 	}
 	if (getRandom() == 2) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
-		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(tanf(time), tanf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));//caden
+		float time = SDL_GetTicks() * 0.001;
+		dir.mDirection = Vector3(tanf(time), tanf(time), tanf(time));
+		dir.mDiffuseColor = Vector3(tanf(time), tanf(time), tanf(time));
+		dir.mSpecColor = Vector3(tanf(time), tanf(time), tanf(time));
 	}
 	if (getRandom() == 3) {
 		DirectionalLight& dir = mRenderer->GetDirectionalLight();//caden
 		//make and changes the lighting color and direction and brightness through time
-		float time = SDL_GetTicks() * 0.001;//caden
-		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));//caden
-		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
-		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));//caden
+		float time = SDL_GetTicks() * 0.001;
+		dir.mDirection = Vector3(sinf(time), cosf(time), tanf(time));
+		dir.mDiffuseColor = Vector3(sinf(time), cosf(time), tanf(time));
+		dir.mSpecColor = Vector3(sinf(time), cosf(time), tanf(time));
 	}
 	//fix
 
@@ -389,6 +449,32 @@ void Game::GenerateOutput()
 	mRenderer->Draw();
 }
 
+//=============================================================================
+//Helper functions for spawning CPUS -- Carsen Mendoza
+float Game::GetDistance(const Vector2& a, const Vector2& b)
+{
+	float dx = a.x - b.x;
+	float dy = a.y - b.y;
+	return sqrt(dx * dx + dy * dy);
+}
+
+bool Game::IsPositionValid(const Vector2& position, const std::vector<Rock*> rocks, float minDistance)
+{
+	for (const Rock* rock : rocks)
+	{
+		const std::vector<Vector2>& points = rock->GetPoints();
+		for (const Vector2& point : points)
+		{
+			if (GetDistance(position, point) < minDistance)
+			{
+				return false; // Too close to a rock point
+			}
+		}
+	}
+	return true;
+}
+//=======================================================================================================
+
 void Game::LoadData()
 {
 	// Load English text
@@ -398,50 +484,54 @@ void Game::LoadData()
 	Actor* a = nullptr;
 	Quaternion q;
 
-	//a = new FloorActor(this);
-	//a->SetPosition(Vector3(-25000, -25000, -5000)); //quick test push push push
-
 	a = new WorldActor(this); //Caden & Carsen & Carson
 	a->SetPosition(Vector3(100000.0f, 90000.0f, -300));
-	//a = new WorldActor(this); //Caden & Carsen & Carson
-	//a->SetPosition(Vector3(85000.0f, 85000.0f, -300));
 
+	//leaving a comment to push a merge to main. -- Carsen Mendoza
 	srand(time(0));//Caden
-	int map = rand() % 32;//Caden
-	
-	if (map <= 10) {
+	int map = rand() % 41;//Caden
+
+	//Removed RockTrackXB's. Only 1 Version per track (Executive decision) -- Carsen Mendoza
+	//Also, only 3 maps. -- CARSEN MENDOZA
+	if (0 <= map && map <= 15)
+	{
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -300));
+
+		a = new RockTrack1A(this); //Carsen Mendoza
+		a->SetPosition(Vector3(-1500, -5500, -500));
+
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (10 < map && map <= 20) {
-		a = new TrackActorSQUARE(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		//a = new Traficcone(this); //Caden
-		//a->SetPosition(Vector3(0, -5500, -300)); //Caden
-		//a = new Grandstand(this); //Caden
-		//a->SetPosition(Vector3(0, -5500, -300));//Caden
-	}
-	if (20 < map && map <= 30) {
+	else if (15 < map && map <= 30)
+	{
 		a = new TrackActorU(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		//a = new Traficcone(this); //Caden
-		//a->SetPosition(Vector3(4000, -5500, -300)); //Caden
-		//a = new Traficcone(this); //Caden
-		//a->SetPosition(Vector3(-11000, -20000, -300)); //Caden
-		//a = new Traficcone(this); //Caden
-		//a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
+		a->SetPosition(Vector3(0, -5500, -400));
+		a = new Traficcone(this); 
+		a->SetPosition(Vector3(4000, -5500, -300)); 
+		a = new Traficcone(this);
+		a->SetPosition(Vector3(-11000, -20000, -300)); 
+		a = new Traficcone(this);
+		a->SetPosition(Vector3(-11000, 8000, -300)); //Caden
+
+		a = new RockTrack2A(this); //Carsen Mendoza
+
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
-	if (map == 31) {
-		a = new TrackActorY(this); //Caden
+	else if (30 < map && map <= 40)
+	{
+		a = new TrackActorSQUARE(this);
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		//a = new Traficcone(this); //Caden
-		//a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		a = new Traficcone(this); //Caden
+		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+
+		a = new RockTrack3A(this); //Carsen Mendoza
+		a->SetPosition(Vector3(0, -5500, -400));
+
 		//a = new Grandstand(this); //Caden
 		//a->SetPosition(Vector3(0, -5500, -300));//Caden
 	}
@@ -456,6 +546,7 @@ void Game::LoadData()
 	// Camera actor
 	mCameraActor = new CameraActor(this);
 	mCarActor = new CarActor(this);
+	mCarActor->SetPosition(Vector3(5000, 5000, 0));
 
 	/*a = new CPUActor(this);
 	a->SetPosition(Vector3(14500.0f, -5500, 250));*/
@@ -474,6 +565,8 @@ void Game::LoadData()
 	// Start music -- Removed music for now because it's an ear-sore! -- Carsen Mendoza
 	//mMusicEvent = mAudioSystem->PlayEvent("event:/Music");
 
+	mAudioSystem->PlayEvent("event:/CrowdCheering"); //Rene
+
 	// Enable relative mouse mode for camera look
 	SDL_SetRelativeMouseMode(SDL_TRUE);
 	// Make an initial call to get relative to clear out
@@ -486,15 +579,22 @@ void Game::LoadData()
 
 	std::vector<CPUActor*> cpuActors;
 
+
 	for (int i = 0; i < numCPUs; ++i)
 	{
+		Vector2 position;
+		const float minDistance = 700.0f;
+
+		// Try until we find a valid position
+		do
+		{
+			float x = -27000.0f + static_cast<float>(rand() % 50000);
+			float y = -17000.0f + static_cast<float>(rand() % 40000);
+			position = Vector2(x, y);
+		} while (!IsPositionValid(position, GetRocks(), minDistance));
+
 		CPUActor* cpu = new CPUActor(this);
-
-		// Generate a random position in a specified range
-		float x = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
-		float y = -20000.0f + static_cast<float>(rand() % 45000); // Range: [-20000, 25000]
-
-		cpu->SetPosition(Vector3(x, y, 0.0f));
+		cpu->SetPosition(Vector3(position.x, position.y, 0.0f));
 	}
 
 }
@@ -724,4 +824,16 @@ GPAnimation* Game::GetAnimation(const std::string& fileName)
 		}
 		return anim;
 	}
+}
+
+void Game::removeCar(CarActor* car) //Anand
+{
+	//// If this was the player car, clear the pointer
+	// Commented out by Carsen Mendoza -- we don't want to delete the player; we want the player to KNOW
+	// They're dead.
+	//if (mCarActor == car)
+	//{
+	//	//mCarActor = nullptr;
+	//}
+	//RemoveActor(car);
 }

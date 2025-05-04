@@ -457,6 +457,78 @@ bool Intersect(const LineSegment& l, const AABB& b, float& outT,
 	return false;
 }
 
+//=========================== CARSEN MENDOZA --- for collisions. ============================
+// Chat GPT inspired the method to do this, but I wrote it.
+//Suggested looking into SAT --> Separating Axis Theorem for 2D shapes. Done.
+bool Intersect(const ConvexPolygon& polygon, const AABB& box)
+{
+	//Create 4 corners of AABB projected into 2D
+	std::vector<Vector2> boxPoints = {
+		Vector2(box.mMin.x, box.mMin.y),
+		Vector2(box.mMax.x, box.mMin.y),
+		Vector2(box.mMax.x, box.mMax.y),
+		Vector2(box.mMin.x, box.mMax.y)
+	};
+
+	//Combine the edges to test: polygon edges + box edges
+	std::vector<Vector2> edges;
+
+	//Polygon edges
+	for (size_t i = 0; i < polygon.mVertices.size(); ++i)
+	{
+		Vector2 p1 = polygon.mVertices[i];
+		Vector2 p2 = polygon.mVertices[(i + 1) % polygon.mVertices.size()];
+		edges.push_back(p2 - p1);
+	}
+
+	//Box edges
+	for (size_t i = 0; i < boxPoints.size(); ++i)
+	{
+		Vector2 p1 = boxPoints[i];
+		Vector2 p2 = boxPoints[(i + 1) % boxPoints.size()];
+		edges.push_back(p2 - p1);
+	}
+
+	//For each edge, find the normal (perpendicular)
+	for (const Vector2& edge : edges)
+	{
+		//Get the axis perpendicular to the edge
+		Vector2 axis(-edge.y, edge.x); //Rotate 90 degrees
+		axis.Normalize();
+
+		//Project polygon onto axis
+		float minA = std::numeric_limits<float>::max();
+		float maxA = std::numeric_limits<float>::lowest();
+		for (const Vector2& v : polygon.mVertices)
+		{
+			float projection = Vector2::Dot(v, axis);
+			minA = std::min(minA, projection);
+			maxA = std::max(maxA, projection);
+		}
+
+		// Project box onto axis
+		float minB = std::numeric_limits<float>::max();
+		float maxB = std::numeric_limits<float>::lowest();
+		for (const Vector2& v : boxPoints)
+		{
+			float projection = Vector2::Dot(v, axis);
+			minB = std::min(minB, projection);
+			maxB = std::max(maxB, projection);
+		}
+
+		//Check if projections overlap
+		if (maxA < minB || maxB < minA)
+		{
+			//No overlap = a gap = no collision
+			return false;
+		}
+	}
+
+	//No gap found on any axis = must be overlapping
+	return true;
+}
+
+
 bool SweptSphere(const Sphere& P0, const Sphere& P1,
 	const Sphere& Q0, const Sphere& Q1, float& outT)
 {

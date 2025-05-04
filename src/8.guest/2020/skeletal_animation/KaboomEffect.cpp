@@ -1,11 +1,24 @@
 
+//Effect by Ben Watson, implemented into CarGame by Carsen Mendoza
 #pragma once
 
 #include "KaboomEffect.h"
 #include "Renderer.h"
+#include <cstdlib>
+#include <ctime>
 
 KaboomEffect::KaboomEffect(Game* game) : Actor(game)
 {
+	//Added audio components
+	mAudioComp = new AudioComponent(this); //Rene
+
+	static bool seeded = false;
+	if (!seeded)
+	{
+		std::srand(static_cast<unsigned int>(std::time(nullptr)));
+		seeded = true;
+	}
+
 	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom2.gpmesh"));
 	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom3.gpmesh"));
 	kaboomMeshes.push_back(GetGame()->GetRenderer()->GetMesh("Assets/Effects/Explosion/kaboom4.gpmesh"));
@@ -67,6 +80,8 @@ void KaboomEffect::UpdateActor(float deltaTime)
 
 void KaboomEffect::Kaboom()
 {
+	mAudioComp->PlayEvent("event:/Explosion");
+
 	SetScale(20.0f);
 	play = true; 
 }

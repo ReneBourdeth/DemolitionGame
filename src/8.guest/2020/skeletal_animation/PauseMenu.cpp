@@ -14,14 +14,15 @@
 PauseMenu::PauseMenu(Game* game)
 	:UIScreen(game)
 {
-	mGame->SetState(Game::EPaused);
+	if(mGame->GetState() == Game::EGameplay)
+		mGame->SetState(Game::EPaused);
 	SetRelativeMouseMode(false);
-	SetTitle("PauseTitle");
+	SetTitle("Paused");
 	AddButton("ResumeButton", [this]() {
 		Close();
 	});
-	AddButton("QuitButton", [this]() { 
-		new DialogBox(mGame, "QuitText",
+	AddButton("QuitButton", [this]() {  //Carsen changed this. UseTextDirect is better (Thanks Mya)
+		new DialogBox(mGame, "Quit",
 			[this]() {
 				mGame->SetState(Game::EQuit);
 		});
@@ -31,7 +32,10 @@ PauseMenu::PauseMenu(Game* game)
 PauseMenu::~PauseMenu()
 {
 	SetRelativeMouseMode(true);
-	mGame->SetState(Game::EGameplay);
+	if (!(mGame->GetPlayerCar()->GetHP() <= 0))
+		mGame->SetState(Game::EGameplay);
+	else
+		mGame->SetState(Game::EGameOver);
 }
 
 void PauseMenu::HandleKeyPress(int key)
