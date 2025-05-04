@@ -281,6 +281,19 @@ void Game::HandleKeyPress(int key)
 
 void Game::UpdateGame()
 {
+	//Moved Anand's EGameplay -> GameOver checks to ensure it only ever gets done ONCE before anything else is done.
+	if (mGameState == EGameplay && GetPlayerCar()->GetHP() == 0)
+	{
+		SetState(Game::EGameOver);
+		PushUI(new GameOverScreen(this, false));
+	}
+	if (mGameState == EGameplay && mCpuActors.empty()) //Anand
+	{
+		mGameState = EGameOver;
+		PushUI(new GameOverScreen(this, /* isWin */ true));
+		return;
+	}
+
 	// Compute delta time
 	// Wait until 16ms has elapsed since last frame
 	while (!SDL_TICKS_PASSED(SDL_GetTicks(), mTicksCount + 16))
@@ -309,18 +322,9 @@ void Game::UpdateGame()
 		mDisclaimerTimer = mTicksCount;
 	}
 
-	if (mGameState == EGameplay)
+	if (GetState() == EGameplay || GetState() == EGameOver) //Carsen -- we also want to ensure that actors get updated
+														    //even when you lose; so the player can spectate.
 	{
-		if (mCarActor->GetHP() < 1)
-		{
-			removeCar(mCarActor);
-		}
-		if (!mCarActor) //Anand
-		{
-			mGameState = EGameOver;
-			PushUI(new GameOverScreen(this, false));
-			return; //skip the rest 
-		}
 		// Update all actors
 		mUpdatingActors = true;
 
@@ -365,12 +369,6 @@ void Game::UpdateGame()
 			PushUI(new GameOverScreen(this, true));
 			return;
 		}
-	}
-	if (mGameState == EGameplay && mCpuActors.empty()) //Anand
-	{
-		mGameState = EGameOver;
-		PushUI(new GameOverScreen(this, /* isWin */ true));
-		return;
 	}
 
 	// Update audio system
@@ -822,10 +820,12 @@ GPAnimation* Game::GetAnimation(const std::string& fileName)
 
 void Game::removeCar(CarActor* car) //Anand
 {
-	// If this was the player car, clear the pointer
-	if (mCarActor == car)
-	{
-		mCarActor = nullptr;
-	}
-	RemoveActor(car);
+	//// If this was the player car, clear the pointer
+	// Commented out by Carsen Mendoza -- we don't want to delete the player; we want the player to KNOW
+	// They're dead.
+	//if (mCarActor == car)
+	//{
+	//	//mCarActor = nullptr;
+	//}
+	//RemoveActor(car);
 }

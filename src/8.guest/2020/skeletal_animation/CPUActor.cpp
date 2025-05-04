@@ -12,6 +12,7 @@ Implemented by Anand-Ochir Amartuvshin & Carson Smtih
 #include <iostream>
 #include "Renderer.h"
 #include "AudioComponent.h" //Rene
+#include "AudioSystem.h"
 
 // Anand & Carson
 CPUActor::CPUActor(Game* game)
@@ -21,6 +22,14 @@ CPUActor::CPUActor(Game* game)
     mMaxDecisionTime(1.5f),
     mHasTarget(false)
 {
+    explosionSounds.push_back("event:/HurtinMorning1");
+    explosionSounds.push_back("event:/HurtinMorning2");
+    explosionSounds.push_back("event:/NeutronStyle");
+    explosionSounds.push_back("event:/OMGKill_jk");
+    explosionSounds.push_back("event:/aahh1");
+    explosionSounds.push_back("event:/aahh2");
+    explosionSounds.push_back("event:/aahh3");
+
     //Added audio components
     mAudioComp = new AudioComponent(this); //Rene
 
@@ -371,6 +380,9 @@ void CPUActor::ActorInput(const uint8_t* keys)
         if (mDeathFrames == 16)
         {
             BlowUp->Kaboom();
+            //Play a random sound
+            int randomIndex = std::rand() % explosionSounds.size();
+            GetGame()->GetAudioSystem()->PlayEvent(explosionSounds[randomIndex]);
         }
         mDeathFrames--;
         if (mDeathFrames <= 0)

@@ -11,14 +11,6 @@ KaboomEffect::KaboomEffect(Game* game) : Actor(game)
 	//Added audio components
 	mAudioComp = new AudioComponent(this); //Rene
 
-	explosionSounds.push_back("event:/HurtinMorning1");
-	explosionSounds.push_back("event:/HurtinMorning2");
-	explosionSounds.push_back("event:/NeutronStyle");
-	explosionSounds.push_back("event:/OMGKill_jk");
-	explosionSounds.push_back("event:/aahh1");
-	explosionSounds.push_back("event:/aahh2");
-	explosionSounds.push_back("event:/aahh3");
-
 	static bool seeded = false;
 	if (!seeded)
 	{
@@ -88,10 +80,6 @@ void KaboomEffect::UpdateActor(float deltaTime)
 void KaboomEffect::Kaboom()
 {
 	mAudioComp->PlayEvent("event:/Explosion");
-
-	//Play a random sound
-	int randomIndex = std::rand() % explosionSounds.size();
-	mAudioComp->PlayEvent(explosionSounds[randomIndex]);
 
 	SetScale(20.0f);
 	play = true; 

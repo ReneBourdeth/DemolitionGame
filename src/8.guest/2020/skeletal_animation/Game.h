@@ -16,14 +16,14 @@
 #include "SkyBox.h" //Carsen Mendoza
 #include "CameraActor.h" //Carsen Mendoza
 #include "CarCamera.h"
-#include "KaboomEffect.h"
+#include "KaboomEffect.h" //Ben watson
 #include <cstdlib>  // For rand()
 #include <ctime>    // For time()
 #include <vector>
 #include <iostream>//Caden
 #include <cstdlib>//Caden
 #include <ctime>//Caden
-#include "FlatRock.h"
+#include "FlatRock.h" //Carsen Mendoza
 
 class Game
 {
@@ -102,6 +102,7 @@ public:
 	class CarActor* GetPlayerCar() const { return mCarActor; } // ANAND-OCHIR AMARTUVSHIN
 	int cntCPU() { return mCpuActors.size(); }  //Anand
 	void removeCar(CarActor* car);  //Anand
+
 private:
 	void ProcessInput();
 	void HandleKeyPress(int key);

@@ -108,4 +108,7 @@ private:
 	class KaboomEffect* BlowUp;
 	int mDeathFrames = 20;
 	bool mIsDying = false;
+
+	bool isDead = false;
+	std::vector<std::string> explosionSounds;
 };

@@ -87,4 +87,6 @@ private:
     //Actor* ForwardBall;
     //for collisions with inanimate Objects --- Carsen Mendoza
     Vector3 mLastPosition;
+
+    std::vector<std::string> explosionSounds;
 };

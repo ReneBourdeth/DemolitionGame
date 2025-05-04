@@ -21,6 +21,14 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     mCurrentSpeed(0.0f),
     mSpeedIncrementTimer(0.0f)
 {
+    explosionSounds.push_back("event:/HurtinMorning1");
+    explosionSounds.push_back("event:/HurtinMorning2");
+    explosionSounds.push_back("event:/NeutronStyle");
+    explosionSounds.push_back("event:/OMGKill_jk");
+    explosionSounds.push_back("event:/aahh1");
+    explosionSounds.push_back("event:/aahh2");
+    explosionSounds.push_back("event:/aahh3");
+
     //SetPosition(Vector3(3000, 3000, 0));
     SetScale(140.0);
     Quaternion q(Vector3::UnitZ, Math::Pi / 2);  // Rotate around Y-axis by 90 degrees
@@ -36,7 +44,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     mHitBox->SetShouldRotate(true);
     //game->addCarBox(mHitBox); //Carsen
     mGame = game;
-    HP = 500;
+    HP = 100;
 
 	Shadow = new Actor(game);
 	Shadow->SetScale(35.0f);
@@ -221,11 +229,11 @@ void CarActor::UpdateActor(float deltaTime)
         }
 
         // ==== Handle strafe sliding ====
-        //little different for strafing since... it's different. idk
+        //little different for strafing since... it's different. idk -- Carsen
         float strafeSpeed = mMoveComp->GetStrafeSpeed();
         if (std::abs(strafeSpeed) > 0.0f)
         {
-            Vector2 right = GetRight2D(); // You may need to implement this if not available
+            Vector2 right = GetRight2D(); //Carsen
             Vector2 strafeVec = right * strafeSpeed;
 
             float intoWall = Vector2::Dot(strafeVec, collisionNormal);
@@ -241,14 +249,14 @@ void CarActor::UpdateActor(float deltaTime)
     }
     else
     {
-        // If not colliding, restore full velocity (optional, based on design)
+        //If not colliding, restore full velocity (optional, based on design)
         mMoveComp->ClearForwardOverride();
         mMoveComp->ClearStrafeOverride();
     }
 
     if (stunned)
     {
-        // No braking manually -- just let stun slow naturally
+        //No braking manually -- just let stun slow naturally -- Carsen
         stunTimer -= deltaTime;
         if (stunTimer <= 0.0f)
         {
@@ -260,7 +268,7 @@ void CarActor::UpdateActor(float deltaTime)
     if (!stunned)
     {
         float decelerationRate = 65.0f;
-        // Brake forward speed
+        //Brake forward speed
         if (mCurrentSpeed > 0)
         {
             mCurrentSpeed -= decelerationRate * deltaTime;
@@ -274,7 +282,7 @@ void CarActor::UpdateActor(float deltaTime)
                 mCurrentSpeed = 0;
         }
 
-        // Brake strafe speed
+        //Brake strafe speed
         if (mMoveComp->GetStrafeSpeed() > 0)
         {
             mMoveComp->SetStrafeSpeed(mMoveComp->GetStrafeSpeed() - decelerationRate);
@@ -293,11 +301,11 @@ void CarActor::UpdateActor(float deltaTime)
         collisionCooldown -= deltaTime;
     //==================== boundary stuff. Modified for square bounds -- Carsen ===============
     Vector3 playerPos = GetPosition();
-    const float maxDistanceX = 28250.0f; // Half-width of the square
-    const float maxDistanceY = 27500.0f; // Half-width of the square
+    const float maxDistanceX = 28250.0f; //Half-width of the square
+    const float maxDistanceY = 27500.0f; //Half-width of the square
     Vector3 spawnPos = Vector3(1000, -5000, 0);
 
-    // Calculate relative position from center
+    //Calculate relative position from center -- Carsen
     Vector3 offset = playerPos - spawnPos;
 
     //Clamp X and Y to square bounds
@@ -307,7 +315,7 @@ void CarActor::UpdateActor(float deltaTime)
     //Set new position within square bounds
     playerPos = spawnPos + offset;
 
-    // Update Position
+    // Update Position 
     SetPosition(playerPos);
 
 
@@ -346,17 +354,16 @@ void CarActor::UpdateActor(float deltaTime)
     //ForwardBall->SetPosition(ballPosition);
 
     // ——— Lose check — runs every frame, not just on input ———
-    if (HP < 1 && GetState() == Actor::EActive) //Anand
+    if (HP < 1) //Anand
     {
         BlowUp->SetPosition(Vector3(
             GetPosition().x,
             GetPosition().y,
             GetPosition().z + 500));
         BlowUp->Kaboom();
-
         // Kill this actor
-        SetState(Actor::EDead);
-        Shadow->SetState(Actor::EDead);
+        //SetState(Actor::EDead);
+        //Shadow->SetState(Actor::EDead);
 
         mGame->removeCar(this);
         if (mGame->GetState() == Game::EGameplay)
@@ -422,6 +429,13 @@ void CarActor::collisionDetect()
 
 void CarActor::ActorInput(const uint8_t* keys)
 {
+    if (HP < 1 && !isDead)
+    {
+        isDead = true;
+        //Play a random sound
+        int randomIndex = std::rand() % explosionSounds.size();
+        mAudioComp->PlayEvent(explosionSounds[randomIndex]);
+    }
     //Still apply knockback speed no matter what -- Carsen & Mya
     mMoveComp->SetForwardSpeed(mCurrentSpeed);
     mMoveComp->SetAngularSpeed(0.0f); //default: no turning.
