@@ -176,17 +176,6 @@ void Game::removeCPU(CPUActor* cpu)
 	mCpuActors.erase(iter);
 }
 
-//Mya
-void Game::LoadCPUNames()
-{
-	std::ifstream file("Assets/CPUNames.txt");
-	std::string name;
-	while (std::getline(file, name)) {
-		mCPUNamePool.push_back(name);
-	}
-	file.close();
-}
-
 void Game::ProcessInput()
 {
 	SDL_Event event;
@@ -571,9 +560,6 @@ void Game::LoadData()
 	SDL_SetRelativeMouseMode(SDL_TRUE);
 	// Make an initial call to get relative to clear out
 	SDL_GetRelativeMouseState(nullptr, nullptr);
-
-	//Mya
-	LoadCPUNames();
 
 	int numCPUs = 5 + rand() % 6; // Random number between 5 and 10 ! >:) -- Carsen Mendoza
 

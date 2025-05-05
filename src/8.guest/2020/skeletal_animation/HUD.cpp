@@ -26,7 +26,7 @@ HUD::HUD(Game* game)
     mCurrentSpeed(0.0f),
     mSpeedText("0 mph"),
     mSpeedTextPos(-260.0f, -310.0f), //Mya: position above health bar
-    mLeaderboardPos(-375.0f, 220.0f),
+    mLeaderboardPos(375.0f, 220.0f),
     mDamageFlashTimer(0.0f),         
     mShowDamageFlash(false),         
     mLastHealth(0)                   
@@ -47,38 +47,11 @@ HUD::HUD(Game* game)
     {
         SDL_Log("Failed to load leaderboard background.");
     }
-
-    LoadLeaderboardNames();
 }
 
 HUD::~HUD()
 {
 
-}
-
-//Mya
-void HUD::LoadLeaderboardNames()
-{
-    mLeaderboardNames.clear();
-
-    //open the file
-    std::ifstream file("Assets/CPUNames.txt");
-    if (!file.is_open())
-    {
-        SDL_Log("Failed to open leaderboard names file");
-        return;
-    }
-
-    //read each line
-    std::string name;
-    while (std::getline(file, name))
-    {
-        if (!name.empty())  //skip empty lines
-        {
-            mLeaderboardNames.push_back(name);
-        }
-    }
-    file.close();
 }
 
 void HUD::Update(float deltaTime)
@@ -286,7 +259,7 @@ void HUD::DrawLeaderboard(Shader* shader)
 
     // Calculate spacing and position 
     float lineHeight = fontSize * 1.5f;
-    Vector2 textPos(-370.0f, 242.0f); 
+    Vector2 textPos(372.0f, 242.0f); 
 
     // Draw all entries with active/destroyed states
     for (size_t i = 0; i < mLeaderboard.size(); i++)

@@ -66,9 +66,6 @@ protected:
     Vector2 mTextOffset = Vector2(-7.0f, -250.0f); // Text position relative to BG
     float mLineHeight = 28.0f;
 
-    void LoadLeaderboardNames();
-    std::vector<std::string> mLeaderboardNames;
-
     const int MAX_FONT_SIZE = 24;  // Normal size
     const int MIN_FONT_SIZE = 16;  // Smallest we'll go
     const float MAX_ENTRIES = 8.0f; // When we start scaling down

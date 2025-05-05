@@ -167,5 +167,4 @@ private:
 
 	//Mya
 	std::vector<std::string> mCPUNamePool;
-	void LoadCPUNames();
 };
