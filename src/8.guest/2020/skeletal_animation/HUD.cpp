@@ -62,7 +62,8 @@ void HUD::Update(float deltaTime)
     UIScreen::Update(deltaTime);
     UpdateSpeedometer(deltaTime);
     UpdateHealthBar(deltaTime);
-    UpdateLeaderboard();
+    if(mDrawLeaderboard)
+        UpdateLeaderboard();
 }
 
 void HUD::UpdateSpeedometer(float deltaTime)
@@ -229,7 +230,6 @@ void HUD::UpdateHealthBar(float deltaTime)
 void HUD::DrawLeaderboard(Shader* shader)
 {
     if (!mFont) return;
-
     //Mya: supported font sizes 
     const std::vector<int> supportedSizes = { 8,9,10,11,12,14,16,18,20,22 };
 
@@ -349,8 +349,34 @@ void HUD::DrawTextWithBorder(Shader* shader, const std::string& text,
 //Mya
 void HUD::Draw(Shader* shader)
 {
-    DrawTexture(shader, mLeaderboardBG, mLeaderboardPos);
-    DrawLeaderboard(shader);
+    if (mDrawLeaderboard)
+    {
+        DrawTexture(shader, mLeaderboardBG, mLeaderboardPos);
+        DrawLeaderboard(shader);
+
+        //Mya: Leaderboard header
+        if (mFont)
+        {
+            int activeCars = CountActiveCars();
+
+            DrawTextWithBorder(shader,
+                "CARS LEFT:",
+                mCarsRemainingTitlePos,
+                Vector3(1.0f, 1.0f, 1.0f), //Mya: font color
+                24,                        //Mya: font size
+                Vector3(0.0f, 0.0f, 0.0f), //Mya: black border
+                1.5f);                     //Mya: border thickness
+
+            std::string countText = std::to_string(activeCars);
+            DrawTextWithBorder(shader,
+                countText,
+                mCarsRemainingCountPos,
+                Vector3(1.0f, 1.0f, 1.0f),
+                28,
+                Vector3(0.0f, 0.0f, 0.0f),
+                1.5f);
+        }
+    }
 
     //Mya: Boost icon implementation
     if (mCar && (mBoostIcon || mBoostCooldownIcon || mBoostActiveIcon))
@@ -392,29 +418,6 @@ void HUD::Draw(Shader* shader)
             }
         }
     }
-
-     //Mya: Leaderboard header
-     if (mFont)
-     {
-        int activeCars = CountActiveCars();
-
-        DrawTextWithBorder(shader,
-        "CARS LEFT:",
-        mCarsRemainingTitlePos,
-        Vector3(1.0f, 1.0f, 1.0f), //Mya: font color
-        24,                        //Mya: font size
-        Vector3(0.0f, 0.0f, 0.0f), //Mya: black border
-        1.5f);                     //Mya: border thickness
-
-        std::string countText = std::to_string(activeCars);
-        DrawTextWithBorder(shader,
-        countText,
-        mCarsRemainingCountPos,
-        Vector3(1.0f, 1.0f, 1.0f),
-        28,
-        Vector3(0.0f, 0.0f, 0.0f),
-        1.5f);
-     }
 
      //Mya: health bar with red flash when damage is taken
      if (mHealthBar)

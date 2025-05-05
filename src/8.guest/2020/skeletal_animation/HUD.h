@@ -28,6 +28,8 @@ public:
     void SetCurrentSpeed(float speed) { mCurrentSpeed = speed; }
     void SetCar(CarActor* car) { mCar = car; }
     void SetBoostState(bool isActive) { mIsBoosting = isActive; } //Mya
+    void SetDrawLeaderboard(bool drawYesOrNo) { mDrawLeaderboard = drawYesOrNo; } //Carsen & Mya
+    bool GetDrawLeaderboard() { return mDrawLeaderboard; }
 
 protected:
     void UpdateSpeedometer(float deltaTime);
@@ -70,6 +72,9 @@ protected:
         bool wasCPU;
     };
     std::vector<LeaderboardEntry> mLeaderboard;
+
+    //Carsen & Mya make leaderboard only show up when pressing TAB
+    bool mDrawLeaderboard = false;
 
     float mLineHeight = 28.0f;
 
