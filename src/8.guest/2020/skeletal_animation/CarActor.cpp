@@ -597,9 +597,9 @@ void CarActor::ActorInput(const uint8_t* keys)
             // Carson
             // Regenerates the boost amount per frame when not
             // using boost
-            if (boost <= 2500) //no infinite boost! -- Carsen Mendoza & Carson Smith
+            if (boost <= 1500) //no infinite boost! -- Carsen Mendoza & Carson Smith
             {
-                boost += 30; //Get it faster if you locked yourself! -- Carsen Mendoza & Carson Smith
+                boost += 10; //Get it faster if you locked yourself! -- Carsen Mendoza & Carson Smith
             }
         }
 

@@ -76,19 +76,19 @@ void HUD::UpdateSpeedometer(float deltaTime)
         float rawSpeed = mCar->GetCurrentSpeed(); 
 
         //scale to display speed (0-275)
-        float displaySpeed = fabsf(rawSpeed) * (275.0f / 5500.0f);
-
+        float displaySpeed = fabsf(rawSpeed) * (275.0f / 9000.0f); //updated from 5500 since the TRUE max speed (including boost)
+                                                                   //is 9K -- Carsen Mendoza
         //clamp to 0-275 range
-        displaySpeed = Math::Clamp(displaySpeed, 0.0f, 275.0f);
+        displaySpeed = (Math::Clamp(displaySpeed, 0.0f, 275.0f));
 
         if (rawSpeed < -1.0f) 
         {//display (R) if moving backwards
-            mSpeedText = std::to_string((int)displaySpeed / 5) + " mph (R)";
+            mSpeedText = std::to_string(((int)(displaySpeed / 5)) + 22) + " mph (R)"; //add 20 to display speed... for realism -- Carsen
         }
 
         else 
         {
-            mSpeedText = std::to_string((int)displaySpeed / 5) + " mph";
+            mSpeedText = std::to_string(((int)(displaySpeed / 5)) + 22) + " mph"; //Same!!! -- Carsen
         }
     }
 
@@ -402,8 +402,14 @@ void HUD::Draw(Shader* shader)
 
             if (hasBoost && !isOnCooldown)
             {
+                float boost = mCar->GetBoost();
+                float boostPercent = (boost / 1500) * 100.0f;
+                boostPercent = Math::Clamp(boostPercent, 0.0f, 100.0f); // Safety clamp
+
+                std::string boostText = std::to_string(static_cast<int>(boostPercent)) + "%";
+
                 Texture* textTex = mFont->RenderTextDirect(
-                    std::to_string(static_cast<int>(mCar->GetBoost())),
+                    boostText,
                     Vector3(1.0f, 1.0f, 1.0f),
                     20
                 );
