@@ -56,8 +56,11 @@ public:
 	void SetForwardFrom2D(const Vector2& dir); // Carsen Mendoza
 	Vector2 GetForward2D() const;
 	Vector2 GetRight2D() const;
+	int GetCones() { return coneStack; }
+	void AddCones() { coneStack++; }
 
 private:
+	int coneStack = 0; //Carsen & Caden & Carson
 	void collisionDetect();
 	int HP;
 	float deltaTime;

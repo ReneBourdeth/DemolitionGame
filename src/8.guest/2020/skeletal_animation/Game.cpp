@@ -489,7 +489,9 @@ void Game::LoadData()
 		a = new TrackActor(this); //Caden
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
 		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300));
+		a->SetPosition(Vector3(15000, -15500, -300));
+		a = new Traficcone(this);
+		a->SetPosition(Vector3(-11000, 8000, -300));
 
 		a = new RockTrack1A(this); //Carsen Mendoza
 		a->SetPosition(Vector3(-1500, -5500, -500));
@@ -517,8 +519,10 @@ void Game::LoadData()
 	{
 		a = new TrackActorSQUARE(this);
 		a->SetPosition(Vector3(0, -5500, -400));//Caden
-		a = new Traficcone(this); //Caden
-		a->SetPosition(Vector3(0, -5500, -300)); //Caden
+		a = new Traficcone(this);
+		a->SetPosition(Vector3(-11000, 8000, -300));
+		a = new Traficcone(this);
+		a->SetPosition(Vector3(11000, 4000, -300)); //Caden
 
 		a = new RockTrack3A(this); //Carsen Mendoza
 		a->SetPosition(Vector3(0, -5500, -400));

@@ -36,4 +36,8 @@ protected:
 	//MoveComponent* mMoveComp;
 	BoxComponent* mHitBox;
 	Game* mGame;
+
+	bool hat = false;
+	int firsttime = 1;
+	int heightOfCone;
 };
