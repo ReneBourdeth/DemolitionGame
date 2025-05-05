@@ -24,6 +24,19 @@ void Traficcone::UpdateActor(float deltaTime)
 {
 	Actor::UpdateActor(deltaTime);
 
+	if (hat && firsttime == 1)
+	{
+		firsttime++;
+		GetGame()->GetPlayerCar()->AddCones();
+		heightOfCone = GetGame()->GetPlayerCar()->GetCones();
+		return;
+	}
+	if (hat)
+	{
+		SetPosition(GetGame()->GetPlayerCar()->GetPosition() +
+			Vector3(0, 0, 250 * heightOfCone));
+	}
+
 	//============== Collision stuff --- Carsen Mendoza ===========================\\
 	// Create and update the AABB for the FPSActor (camera) -- Carsen Mendoza
 	float actorWidth = 1500.0f;
@@ -38,6 +51,12 @@ void Traficcone::UpdateActor(float deltaTime)
 	// Update the AABB -- Carsen Mendoza
 	AABB actorBox(min, max);
 	mHitBox->SetObjectBox(actorBox);
+
+	if (Intersect(mHitBox->GetObjectBox(), GetGame()->GetPlayerCar()->getHitBox()->GetObjectBox()))
+	{
+		hat = true;
+	}
+
 }
 
 void Traficcone::ActorInput(const uint8_t* keys)
