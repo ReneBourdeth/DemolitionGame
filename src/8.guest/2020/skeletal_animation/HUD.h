@@ -82,4 +82,6 @@ protected:
     Vector2 mBoostIconPos;      
     float mBoostIconSize;
     Vector2 mBoostTextPos;
+
+    Texture* mPauseOverlay;
 };

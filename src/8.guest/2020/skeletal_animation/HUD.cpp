@@ -39,6 +39,7 @@ HUD::HUD(Game* game)
     Renderer* r = mGame->GetRenderer();
 
     mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
+    mPauseOverlay = game->GetRenderer()->GetTexture("Assets/PauseOverlay.png"); //Mya: Thanks Carsen :D
     
     //Mya: Assests below drawn by me
     mHealthBar = r->GetTexture("Assets/5HealthBar.png"); 
@@ -397,10 +398,10 @@ void HUD::Draw(Shader* shader)
             DrawTextWithBorder(shader,
                 countText,
                 mCarsRemainingCountPos,
-                Vector3(1.0f, 1.0f, 1.0f), 
+                Vector3(1.0f, 1.0f, 1.0f),
                 28,
                 Vector3(0.0f, 0.0f, 0.0f),
-                1.5f); 
+                1.5f);
         }
 
         //Mya: health bar with red flash when damage is taken
@@ -409,26 +410,36 @@ void HUD::Draw(Shader* shader)
             Vector2 healthBarPos(-300.0f, -350.0f);
             DrawTexture(shader, mHealthBar, healthBarPos);
 
-                if (mShowDamageFlash && mDamageFlash)
-                {
-                    float pulse = sinf(SDL_GetTicks() * 0.01f) * 0.25f + 0.75f;
-                    float alpha = pulse * (mDamageFlashTimer / 0.3f);
+            if (mShowDamageFlash && mDamageFlash)
+            {
+                float pulse = sinf(SDL_GetTicks() * 0.01f) * 0.25f + 0.75f;
+                float alpha = pulse * (mDamageFlashTimer / 0.3f);
 
-                    DrawTexture(shader, mDamageFlash, healthBarPos);
-                }
+                DrawTexture(shader, mDamageFlash, healthBarPos);
+            }
         }
 
         if (mFont)
         {
-        //Mya: direct rending method from font.cpp
-        Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 42);
+            //Mya: direct rending method from font.cpp
+            Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 42);
 
-                if (speedTexture)
-                {
-                    DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
-                    speedTexture->Unload();
-                    delete speedTexture;
-                }
+            if (speedTexture)
+            {
+                DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
+                speedTexture->Unload();
+                delete speedTexture;
+            }
+        }
+
+        //Mya: wanted to put this in PauseMenu.cpp but it gave me issues so now it's here :D
+        if (mGame->GetState() == Game::EPaused)
+        {
+            if (mPauseOverlay)
+            {
+                DrawTexture(shader, mPauseOverlay, Vector2::Zero, 1.0f);
+            }
+
         }
     }
 }
