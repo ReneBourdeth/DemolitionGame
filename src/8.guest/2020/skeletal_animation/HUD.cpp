@@ -23,30 +23,30 @@
 
 HUD::HUD(Game* game)
     : UIScreen(game),
-    mCurrentSpeed(0.0f),
-    mSpeedText("0 mph"),
-    mSpeedTextPos(-260.0f, -310.0f), //Mya: position above health bar
-    mLeaderboardPos(375.0f, 220.0f),
-    mDamageFlashTimer(0.0f),         
-    mShowDamageFlash(false),         
-    mLastHealth(0)                   
+    mCurrentSpeed(0.0f),             //Mya
+    mSpeedText("0 mph"),             //Mya
+    mSpeedTextPos(-260.0f, -310.0f), //Mya: above health bar
+    mLeaderboardPos(375.0f, 220.0f), //Mya: top right
+    mCarsRemainingTitlePos(375.0f, 302.0f),  //Mya: top of leaderboard
+    mCarsRemainingCountPos(370.0f, 280.0f),  //Mya: top of leaderboard
+    mDamageFlashTimer(0.0f),         //Mya 
+    mShowDamageFlash(false),         //Mya 
+    mLastHealth(0),                  //Mya
+    mBoostIconPos(-70.0f, -340.0f),  //Mya: right side of healthbar
+    mBoostIconSize(80.0f),           //Mya
+    mBoostTextPos(-25.0f, -355.0f)   //Mya
 {
     Renderer* r = mGame->GetRenderer();
 
     mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
-    mHealthBar = r->GetTexture("Assets/5HealthBar.png"); //Mya: Health bar drawn by me
+    
+    //Mya: Assests below drawn by me
+    mHealthBar = r->GetTexture("Assets/5HealthBar.png"); 
     mDamageFlash= game->GetRenderer()->GetTexture("Assets/DamageFlash.png");
     mLeaderboardBG = game->GetRenderer()->GetTexture("Assets/LeaderboardBG.png");
-
-    if (!mFont)
-    {
-        SDL_Log("Failed to load font for HUD.");
-    }
-
-    if (!mLeaderboardBG)
-    {
-        SDL_Log("Failed to load leaderboard background.");
-    }
+    mBoostIcon = game->GetRenderer()->GetTexture("Assets/BoostIcon.png");
+    mBoostCooldownIcon = game->GetRenderer()->GetTexture("Assets/BoostCooldown.png");
+    //-----------------------------------------------------------------------------//
 }
 
 HUD::~HUD()
@@ -98,27 +98,24 @@ void HUD::UpdateSpeedometer(float deltaTime)
 //Mya
 void HUD::UpdateLeaderboard()
 {
-    // Create a new temporary leaderboard
     std::vector<LeaderboardEntry> newLeaderboard;
 
-    // Add player first
     if (mGame->GetPlayerCar())
     {
         LeaderboardEntry playerEntry;
-        playerEntry.name = "Player";
+        playerEntry.name = "You";
         playerEntry.isDestroyed = (mGame->GetPlayerCar()->GetHP() <= 0);
         newLeaderboard.push_back(playerEntry);
     }
 
-    // Track which CPUs we've processed using a std::set
+    //Mya: using a set to track processed CPUs (prevents destroyed cars from disppearing from the leaderboard)
     std::set<int> processedCPUs;
 
-    // First add existing entries (to preserve destroyed CPUs)
     for (const auto& entry : mLeaderboard)
     {
-        if (entry.name.find("CPU ") == 0) // If it's a CPU entry
+        if (entry.name.find("CPU ") == 0)
         {
-            // Extract CPU number from name ("CPU 1" -> 1)
+            //Mya: extract CPU number from name ("CPU 1" -> 1)
             size_t spacePos = entry.name.find(' ');
             if (spacePos != std::string::npos)
             {
@@ -129,7 +126,6 @@ void HUD::UpdateLeaderboard()
         }
     }
 
-    // Then add/update active CPUs
     for (auto cpu : mGame->GetCPUS())
     {
         int cpuID = cpu->getID();
@@ -155,7 +151,6 @@ void HUD::UpdateLeaderboard()
         }
     }
 
-    // Replace old leaderboard
     mLeaderboard = newLeaderboard;
 }
 
@@ -170,7 +165,7 @@ void HUD::UpdateHealthBar(float deltaTime)
         if (currentHP < mLastHealth)
         {
             mShowDamageFlash = true;
-            mDamageFlashTimer = 0.3f; //Mya: 0.3 seconds
+            mDamageFlashTimer = 0.4f; //Mya: 0.4 seconds
         }
         mLastHealth = currentHP;
 
@@ -227,15 +222,16 @@ void HUD::UpdateHealthBar(float deltaTime)
     }
 }
 
+//Mya
 void HUD::DrawLeaderboard(Shader* shader)
 {
     if (!mFont) return;
 
-    // Supported font sizes (sorted ascending)
+    //Mya: supported font sizes 
     const std::vector<int> supportedSizes = { 8,9,10,11,12,14,16,18,20,22 };
 
-    // Calculate desired font size
-    int desiredSize = MAX_FONT_SIZE; // Start with maximum size
+    //Mya: calculate the desired font size based on the amount of CPUs generated
+    int desiredSize = MAX_FONT_SIZE;
     if (mLeaderboard.size() > MAX_ENTRIES)
     {
         float scale = MAX_ENTRIES / mLeaderboard.size();
@@ -243,8 +239,7 @@ void HUD::DrawLeaderboard(Shader* shader)
         desiredSize = Math::Max(desiredSize, MIN_FONT_SIZE);
     }
 
-    // Find closest supported font size (rounding down)
-    int fontSize = 24; // Default fallback
+    int fontSize = 22; //Mya: default fallback
     for (int size : supportedSizes)
     {
         if (size <= desiredSize)
@@ -253,24 +248,21 @@ void HUD::DrawLeaderboard(Shader* shader)
         }
         else
         {
-            break; // Use last valid size
+            break; //Mya: use last valid size
         }
     }
 
-    // Calculate spacing and position 
     float lineHeight = fontSize * 1.5f;
-    Vector2 textPos(372.0f, 242.0f); 
+    Vector2 textPos(376.0f, 236.0f); 
 
-    // Draw all entries with active/destroyed states
     for (size_t i = 0; i < mLeaderboard.size(); i++)
     {
         const auto& entry = mLeaderboard[i];
 
-        //White for active, red for destroyed
+        //Mya: white for active, red for destroyed
         Vector3 color = entry.isDestroyed ? Vector3(1.0f, 0.3f, 0.3f) : Vector3(1.0f, 1.0f, 1.0f);
         std::string entryText = entry.name + ": " + (entry.isDestroyed ? "DESTROYED" : "ACTIVE");
 
-        // Create text texture
         Texture* textTex = mFont->RenderTextDirect(
             entryText,
             color,
@@ -287,38 +279,156 @@ void HUD::DrawLeaderboard(Shader* shader)
     }
 }
 
-void HUD::Draw(Shader* shader)
+//Mya
+int HUD::CountActiveCars() const
 {
-    
-    DrawTexture(shader, mLeaderboardBG, mLeaderboardPos);
+    int activeCount = 0;
 
-    DrawLeaderboard(shader);
-
-    //Mya: health bar with red flash when damage is taken
-    if (mHealthBar)
+    if (mGame->GetPlayerCar() && mGame->GetPlayerCar()->GetHP() > 0)
     {
-        Vector2 healthBarPos(-300.0f, -350.0f);
-        DrawTexture(shader, mHealthBar, healthBarPos);
+        activeCount++;
+    }
 
-        if (mShowDamageFlash && mDamageFlash)
+    for (auto cpu : mGame->GetCPUS())
+    {
+        if (cpu->getHp() > 0)
         {
-            float pulse = sinf(SDL_GetTicks() * 0.01f) * 0.25f + 0.75f;
-            float alpha = pulse * (mDamageFlashTimer / 0.3f);
-
-            DrawTexture(shader, mDamageFlash, healthBarPos);
+            activeCount++;
         }
     }
 
-    if (mFont)
+    return activeCount;
+}
+
+//Mya
+void HUD::DrawTextWithBorder(Shader* shader, const std::string& text,
+    const Vector2& pos, const Vector3& color,
+    int fontSize, const Vector3& borderColor,
+    float borderSize)
+{
+    if (!mFont) return;
+
+    for (float x = -borderSize; x <= borderSize; x += borderSize)
     {
+        for (float y = -borderSize; y <= borderSize; y += borderSize)
+        {
+            if (x != 0 || y != 0) 
+            {
+                Texture* borderTex = mFont->RenderTextDirect(
+                    text,
+                    borderColor,
+                    fontSize
+                );
+
+                if (borderTex)
+                {
+                    DrawTexture(shader, borderTex, pos + Vector2(x, y));
+                    borderTex->Unload();
+                    delete borderTex;
+                }
+            }
+        }
+    }
+
+    Texture* mainTex = mFont->RenderTextDirect(
+        text,
+        color,
+        fontSize
+    );
+
+    if (mainTex)
+    {
+        DrawTexture(shader, mainTex, pos);
+        mainTex->Unload();
+        delete mainTex;
+    }
+}
+
+//Mya
+void HUD::Draw(Shader* shader)
+{
+    DrawTexture(shader, mLeaderboardBG, mLeaderboardPos);
+    DrawLeaderboard(shader);
+
+    //Mya: Boost icon implementation + cooldown.
+    if (mCar && (mBoostIcon || mBoostCooldownIcon))
+    {
+        bool isOnCooldown = (mCar->GetBoostTimer() > 0.0f);
+        bool hasBoost = (mCar->GetBoost() > 0);
+
+        Texture* icon = isOnCooldown ? mBoostCooldownIcon :
+            (hasBoost ? mBoostIcon : mBoostCooldownIcon);
+
+        if (icon)
+        {
+            DrawTexture(shader, icon, mBoostIconPos);
+
+            if (hasBoost && !isOnCooldown)
+            {
+                Texture* textTex = mFont->RenderTextDirect(
+                    std::to_string(static_cast<int>(mCar->GetBoost())),
+                    Vector3(1.0f, 1.0f, 1.0f),
+                    20
+                );
+
+                if (textTex)
+                {
+                    DrawTexture(shader, textTex, mBoostTextPos);
+                    textTex->Unload();
+                    delete textTex;
+                }
+            }
+        }
+
+        //Mya: Leaderboard header
+        if (mFont)
+        {
+            int activeCars = CountActiveCars();
+
+            DrawTextWithBorder(shader,
+                "CARS LEFT:",
+                mCarsRemainingTitlePos,
+                Vector3(1.0f, 1.0f, 1.0f), //Mya: font color
+                24,                        //Mya: font size
+                Vector3(0.0f, 0.0f, 0.0f), //Mya: black border
+                1.5f);                     //Mya: border thickness
+
+            std::string countText = std::to_string(activeCars);
+            DrawTextWithBorder(shader,
+                countText,
+                mCarsRemainingCountPos,
+                Vector3(1.0f, 1.0f, 1.0f), 
+                28,
+                Vector3(0.0f, 0.0f, 0.0f),
+                1.5f); 
+        }
+
+        //Mya: health bar with red flash when damage is taken
+        if (mHealthBar)
+        {
+            Vector2 healthBarPos(-300.0f, -350.0f);
+            DrawTexture(shader, mHealthBar, healthBarPos);
+
+                if (mShowDamageFlash && mDamageFlash)
+                {
+                    float pulse = sinf(SDL_GetTicks() * 0.01f) * 0.25f + 0.75f;
+                    float alpha = pulse * (mDamageFlashTimer / 0.3f);
+
+                    DrawTexture(shader, mDamageFlash, healthBarPos);
+                }
+        }
+
+        if (mFont)
+        {
         //Mya: direct rending method from font.cpp
         Texture* speedTexture = mFont->RenderTextDirect(mSpeedText, Vector3(1.0f, 1.0f, 1.0f), 42);
 
-        if (speedTexture)
-        {
-            DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
-            speedTexture->Unload();
-            delete speedTexture;
+                if (speedTexture)
+                {
+                    DrawTexture(shader, speedTexture, mSpeedTextPos, 1.0f);
+                    speedTexture->Unload();
+                    delete speedTexture;
+                }
         }
     }
 }

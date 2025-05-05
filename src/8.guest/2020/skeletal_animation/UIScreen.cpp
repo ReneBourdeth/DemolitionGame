@@ -26,7 +26,7 @@ UIScreen::UIScreen(Game* game)
 	mGame->PushUI(this);
 	mFont = mGame->GetFont("Assets/slkscr.ttf");
 	mButtonOn = mGame->GetRenderer()->GetTexture("Assets/ButtonPressed.png");
-	mButtonOff = mGame->GetRenderer()->GetTexture("Assets/ButtonUnpressed.png");
+	mButtonOff = mGame->GetRenderer()->GetTexture("Assets/ButtonUnpressed.png"); //Mya: changed button assets. I
 }
 
 UIScreen::~UIScreen()
