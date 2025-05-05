@@ -14,7 +14,7 @@ GameOverScreen::GameOverScreen(Game* game, bool isWin) : UIScreen(game)
     SetTitle(titleText, color, pointSize);
 
 	SetRelativeMouseMode(false);
-	AddButton("QuitButton", [this]() { //Carsen
+	AddButton("Quit", [this]() { //Carsen
 		new DialogBox(mGame, "Quit",
 			[this]() {
 				mGame->SetState(Game::EQuit);

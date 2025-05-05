@@ -262,11 +262,11 @@ void Game::HandleKeyPress(int key)
 	}
 	case SDLK_TAB:
 	{
-		bool toggle = mHUD->GetDrawLeaderboard();
+		bool toggle = mHUD->GetDrawLeaderboard(); //Carsen & Mya
 		if(toggle)
-			mHUD->SetDrawLeaderboard(false);
+			mHUD->SetDrawLeaderboard(false); //Carsen & Mya
 		else
-			mHUD->SetDrawLeaderboard(true);
+			mHUD->SetDrawLeaderboard(true); //Carsen & Mya
 	}	
 	case '1':
 	{

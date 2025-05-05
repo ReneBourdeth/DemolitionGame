@@ -62,8 +62,7 @@ void HUD::Update(float deltaTime)
     UIScreen::Update(deltaTime);
     UpdateSpeedometer(deltaTime);
     UpdateHealthBar(deltaTime);
-    if(mDrawLeaderboard)
-        UpdateLeaderboard();
+    UpdateLeaderboard();
 }
 
 void HUD::UpdateSpeedometer(float deltaTime)
