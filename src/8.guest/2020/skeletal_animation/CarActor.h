@@ -60,7 +60,7 @@ public:
 	void AddCones() { coneStack++; }
 
 private:
-	int coneStack = 0; //Carsen & Caden & Carson
+	int coneStack = 0; //Carsen & Caden & Carson 
 	void collisionDetect();
 	int HP;
 	float deltaTime;
