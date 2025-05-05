@@ -165,7 +165,7 @@ void CPUActor::UpdateActor(float deltaTime)
     bool collided = false; //Carsen
     Vector2 accumulatedCorrection(0.0f, 0.0f); //Carsen
     Vector2 finalVelocity = GetForward2D() * mCurrentSpeed; //Carsen
-    // ========== Carsen Mendoza --- Immediately after movement, validate ==============
+    // ========== Carsen Mendoza & Justin  --- Immediately after movement, validate ==============
     // Immediately after movement, check for collision
     Vector2 collisionNormal = Vector2(0, 0);
     for (Rock* rock : GetGame()->GetRocks())
@@ -506,7 +506,7 @@ void CPUActor::ActorInput(const uint8_t* keys)
             return; //Skip rest of logic, just turn away this frame
         }
 
-        //========= Boundary Avoidance Logic --- Carsen =============
+        //========= Boundary Avoidance Logic --- Carsen & Justin =============
         const float boundaryRadius = 25000.0f;
         const float boundaryBuffer = 4000.0f; //How early we start avoiding
         Vector3 pos = GetPosition();

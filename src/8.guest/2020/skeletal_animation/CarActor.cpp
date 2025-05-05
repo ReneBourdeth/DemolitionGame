@@ -70,7 +70,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
 
     mCarDrift = mAudioComp->PlayEvent("event:/CarDrift");
     mCarDrift.SetPaused(true);
-    BlowUp = new KaboomEffect(game); //Anand
+    BlowUp = new KaboomEffect(game); //Anand & Justin
 
 }
 
