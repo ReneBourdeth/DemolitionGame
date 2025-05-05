@@ -15,6 +15,7 @@
 #include "AssimpAnimation.h"
 #include "AudioComponent.h" //Rene
 #include "GameOverScreen.h"
+#include "HUD.h" //Mya
 
 CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     : AssimpActor(game, "Assets/MonsterTruck.fbx", 30000.0, "Assets/RacingCar.png"),
@@ -563,7 +564,11 @@ void CarActor::ActorInput(const uint8_t* keys)
         if (boostKeyPressed)
         {
             if (!mBoostKeyPressedLastFrame)
+            {
                 mAudioComp->PlayEvent("event:/CarBoost");//Rene
+
+                mGame->GetHUD()->SetBoostState(true); //Mya
+            }
 
             if (boost >= 10 && boostTimer == 0)
             {
@@ -575,6 +580,15 @@ void CarActor::ActorInput(const uint8_t* keys)
                     boost = 0;
                     boostTimer = 3.5f; //~5 second cooldown -- Carsen Mendoza
                 }
+            }
+        }
+
+        else if (mBoostKeyPressedLastFrame) //Mya
+        {
+            //Mya: notifying HUD that boost isn't active
+            if (mGame->GetHUD())
+            {
+                mGame->GetHUD()->SetBoostState(false);
             }
         }
 

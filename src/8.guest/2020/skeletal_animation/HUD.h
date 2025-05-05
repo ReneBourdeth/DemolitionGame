@@ -27,6 +27,7 @@ public:
 
     void SetCurrentSpeed(float speed) { mCurrentSpeed = speed; }
     void SetCar(CarActor* car) { mCar = car; }
+    void SetBoostState(bool isActive) { mIsBoosting = isActive; } //Mya
 
 protected:
     void UpdateSpeedometer(float deltaTime);
@@ -79,9 +80,11 @@ protected:
     //Mya: boost icon data
     Texture* mBoostIcon;          
     Texture* mBoostCooldownIcon;  
+    Texture* mBoostActiveIcon;
     Vector2 mBoostIconPos;      
     float mBoostIconSize;
     Vector2 mBoostTextPos;
+    bool mIsBoosting;
 
     //Mya
     Texture* mPauseOverlay;
