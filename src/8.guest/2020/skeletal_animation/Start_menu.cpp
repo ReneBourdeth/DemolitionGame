@@ -10,7 +10,10 @@ Start_menu::Start_menu(Game* game)
 
     SetRelativeMouseMode(false);
 
+    mBackground = new Texture();
+    mBackground->Load("Assets/StartBackground.png"); //Carsen -- wanted a background for the start menu
     SetTitle("Welcome to Demolition Derby", Vector3(1, 1, 1), 48);
+    
 
     AddButton("Start", [this]() {
         SetRelativeMouseMode(true);

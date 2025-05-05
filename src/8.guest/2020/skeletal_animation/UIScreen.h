@@ -34,6 +34,7 @@ public:
 	bool ContainsPoint(const Vector2& pt) const;
 	// Called when button is clicked
 	void OnClick();
+
 private:
 	std::function<void()> mOnClick;
 	std::string mName;
