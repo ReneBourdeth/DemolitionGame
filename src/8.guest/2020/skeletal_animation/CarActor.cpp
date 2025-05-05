@@ -44,7 +44,7 @@ CarActor::CarActor(::Game* game) //Rene && Justin && Anand
     mHitBox->SetShouldRotate(true);
     //game->addCarBox(mHitBox); //Carsen
     mGame = game;
-    HP = 100;
+    HP = 500;
 
 	Shadow = new Actor(game);
 	Shadow->SetScale(35.0f);
