@@ -219,7 +219,7 @@ void Button::SetName(const std::string& name)
 		delete mNameTex;
 		mNameTex = nullptr;
 	}
-	mNameTex = mFont->RenderText(mName);
+	mNameTex = mFont->RenderTextDirect(mName);
 }
 
 bool Button::ContainsPoint(const Vector2& pt) const

@@ -57,6 +57,7 @@ public:
 	}//Caden
 	enum GameState
 	{
+		EMenu, //Anand
 		EGameplay,
 		EPaused,
 		EGameOver, //Anand

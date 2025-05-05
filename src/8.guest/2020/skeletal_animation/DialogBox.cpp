@@ -22,10 +22,10 @@ DialogBox::DialogBox(Game* game, const std::string& text,
 
 	mBackground = mGame->GetRenderer()->GetTexture("Assets/DialogBG.png");
 	SetTitle(text, Vector3::Zero, 30);
-	AddButton("OKButton", [onOK]() {
+	AddButton("OK", [onOK]() {
 		onOK();
 	});
-	AddButton("CancelButton", [this]() { 
+	AddButton("Cancel", [this]() { 
 		Close();
 	});
 }

@@ -53,6 +53,7 @@
 #include "RockTrack4A.h"//caden -- Reworked by Carsen
 #include "RockTrack5A.h"//caden -- Reworked by Carsen
 #include "GameOverScreen.h" //Anand
+#include "Start_menu.h" //Anand && Justin
 
 Game::Game()
 	:mRenderer(nullptr)
@@ -136,6 +137,7 @@ bool Game::Initialize()
 
 void Game::RunLoop()
 {
+	new Start_menu(this); //Anand
 	srand(time(0));//Caden
 	setRandom();//Caden
 	while (mGameState != EQuit)
