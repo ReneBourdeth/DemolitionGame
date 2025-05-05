@@ -39,7 +39,7 @@ HUD::HUD(Game* game)
     Renderer* r = mGame->GetRenderer();
 
     mFont = game->GetFont("Assets/slkscr.ttf"); //Mya: font retrieved from: https://www.fontsquirrel.com/fonts/list/classification/pixel
-    mPauseOverlay = game->GetRenderer()->GetTexture("Assets/PauseOverlay.png"); //Mya: Thanks Carsen :D
+    mPauseOverlay = game->GetRenderer()->GetTexture("Assets/PauseOverlay.png");
     
     //Mya: Assests below drawn by me
     mHealthBar = r->GetTexture("Assets/5HealthBar.png"); 
@@ -297,7 +297,6 @@ int HUD::CountActiveCars() const
             activeCount++;
         }
     }
-
     return activeCount;
 }
 
