@@ -23,116 +23,74 @@ public:
 
     void Update(float deltaTime) override;
     void Draw(class Shader* shader) override;
+    void DrawLeaderboard(class Shader* shader); //Mya
 
     void SetCurrentSpeed(float speed) { mCurrentSpeed = speed; }
     void SetCar(CarActor* car) { mCar = car; }
+    void SetBoostState(bool isActive) { mIsBoosting = isActive; } //Mya
+    void SetDrawLeaderboard(bool drawYesOrNo) { mDrawLeaderboard = drawYesOrNo; } //Carsen & Mya
+    bool GetDrawLeaderboard() { return mDrawLeaderboard; }
 
 protected:
     void UpdateSpeedometer(float deltaTime);
     void UpdateHealthBar(float deltaTime); //sameen
+    void UpdateLeaderboard(); //Mya
+    int CountActiveCars() const; //Mya
 
     class Font* mFont;
-    class Texture* mHealthBar;
+    void DrawTextWithBorder(Shader* shader, const std::string& text, //Mya
+        const Vector2& pos, const Vector3& color,
+        int fontSize, const Vector3& borderColor,
+        float borderSize);
 
     //Mya: speedometer data
     float mCurrentSpeed;     
     std::string mSpeedText; 
     Vector2 mSpeedTextPos;   
     CarActor* mCar = nullptr;
+
+    //Mya: healthbar data
+    class Texture* mHealthBar;
+    class Texture* mDamageFlash;
+    int mHealthState;  
+    std::string mCurrentHealthTexturePath;
+    float mDamageFlashTimer; 
+    bool mShowDamageFlash; 
+    int mLastHealth;
+
+    //Mya: leaderboard data
+    class Texture* mLeaderboardBG;
+    class Texture* mLeaderboardRow;
+    Vector2 mLeaderboardPos;
+    Vector2 mCarsRemainingTitlePos;
+    Vector2 mCarsRemainingCountPos;
+
+    struct LeaderboardEntry 
+    {
+        std::string name;
+        bool isDestroyed;
+        bool wasCPU;
+    };
+    std::vector<LeaderboardEntry> mLeaderboard;
+
+    //Carsen & Mya make leaderboard only show up when pressing TAB
+    bool mDrawLeaderboard = false;
+
+    float mLineHeight = 28.0f;
+
+    const int MAX_FONT_SIZE = 22;  
+    const int MIN_FONT_SIZE = 16;  
+    const float MAX_ENTRIES = 8.0f; 
+
+    //Mya: boost icon data
+    Texture* mBoostIcon;          
+    Texture* mBoostCooldownIcon;  
+    Texture* mBoostActiveIcon;
+    Vector2 mBoostIconPos;      
+    float mBoostIconSize;
+    Vector2 mBoostTextPos;
+    bool mIsBoosting;
+
+    //Mya
+    Texture* mPauseOverlay;
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//Mya: keep this here for now for reference
-
-//class HUD : public UIScreen
-//{
-//public:
-//	// (Lower draw order corresponds with further back)
-//	HUD(class Game* game);
-//	~HUD();
-//
-//	void Update(float deltaTime) override;
-//	void Draw(class Shader* shader) override;
-//	
-//	void AddTargetComponent(class TargetComponent* tc);
-//	void RemoveTargetComponent(class TargetComponent* tc);
-//	void UpdateHealthBar(float deltaTime);
-//protected:
-//	void UpdateCrosshair(float deltaTime);
-//	void UpdateRadar(float deltaTime);
-//	
-//	class Texture* mHealthBar;
-//	class Texture* mRadar;
-//	class Texture* mCrosshair;
-//	class Texture* mCrosshairEnemy;
-//	class Texture* mBlipTex;
-//	class Texture* mRadarArrow;
-//	
-//	// All the target components in the game
-//	std::vector<class TargetComponent*> mTargetComps;
-//	// 2D offsets of blips relative to radar
-//	std::vector<Vector2> mBlips;
-//	// Adjust range of radar and radius
-//	float mRadarRange;
-//	float mRadarRadius;
-//	// Whether the crosshair targets an enemy
-//	bool mTargetEnemy;
-//};
-
-
-//#pragma once
-//#include "UIScreen.h"
-//#include "CarActor.h"
-//#include <vector>
-//class HUD : public UIScreen
-//{
-//public:
-//    HUD(class Game* game, class CarActor* player);
-//    HUD(Game* game);
-//    // Modify constructor to accept player
-//    ~HUD();
-//
-//    void Update(float deltaTime) override;
-//    void Draw(class Shader* shader) override;
-//
-//    void AddTargetComponent(class TargetComponent* tc);
-//    void RemoveTargetComponent(class TargetComponent* tc);
-//    void SetVisible(bool visible);
-//    //void UpdateHealthBar(float deltaTime);  // Method to update health bar //sameen
-//
-//protected:
-//    void UpdateCrosshair(float deltaTime);
-//    void UpdateRadar(float deltaTime);
-//    void UpdateHealthBar(float deltaTime);//sameen
-//
-//    class Texture* mHealthBar;
-//    class Texture* mRadar;
-//    class Texture* mCrosshair;
-//    class Texture* mCrosshairEnemy;
-//    class Texture* mBlipTex;
-//    class Texture* mRadarArrow;
-//
-//    CarActor* mPlayer; // Store the player CarActor
-//
-//    std::vector<class TargetComponent*> mTargetComps;
-//    std::vector<Vector2> mBlips;
-//    float mRadarRange;
-//    float mRadarRadius;
-//    bool mTargetEnemy;
-//    Game* mGame;
-//    class MeshComponent* mMeshComp;
-//
-// 
-//};

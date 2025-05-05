@@ -58,7 +58,7 @@ bool Renderer::Initialize(float screenWidth, float screenHeight)
 	// Force OpenGL to use hardware acceleration
 	SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
 
-	//Centered the game
+	// Centered the game
 	mWindow = SDL_CreateWindow("Demolition Derby: Sponsored by Mayhem Automotives", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
 		static_cast<int>(mScreenWidth), static_cast<int>(mScreenHeight), SDL_WINDOW_OPENGL);
 
@@ -88,6 +88,18 @@ bool Renderer::Initialize(float screenWidth, float screenHeight)
 	{
 		SDL_Log("Failed to load shaders.");
 		return false;
+	}
+
+	//Mya: Set the window icon (thanks Ben :D)
+	SDL_Surface* icon = SDL_LoadBMP("Assets/Icon.bmp");
+	if (icon)
+	{
+		SDL_SetWindowIcon(mWindow, icon);
+		SDL_FreeSurface(icon);
+	}
+	else
+	{
+		SDL_Log("Failed to load icon: %s", SDL_GetError());
 	}
 
 	// Create quad for drawing sprites

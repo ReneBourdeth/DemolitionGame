@@ -260,6 +260,14 @@ void Game::HandleKeyPress(int key)
 		mAudioSystem->SetBusVolume("bus:/", volume);
 		break;
 	}
+	case SDLK_TAB:
+	{
+		bool toggle = mHUD->GetDrawLeaderboard();
+		if(toggle)
+			mHUD->SetDrawLeaderboard(false);
+		else
+			mHUD->SetDrawLeaderboard(true);
+	}	
 	case '1':
 	{
 		// Load English text

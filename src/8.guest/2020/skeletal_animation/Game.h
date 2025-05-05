@@ -165,4 +165,7 @@ private:
 	Actor* NewSphere = new Actor(this);
 	Actor* NewSphere2 = new Actor(this);
 	int _random;
+
+	//Mya
+	std::vector<std::string> mCPUNamePool;
 };

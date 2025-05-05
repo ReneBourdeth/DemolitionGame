@@ -429,4 +429,7 @@
   <ItemGroup>
     <ResourceCompile Include="Game.rc" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="..\..\..\..\..\Downloads\car icon.ico" />
+  </ItemGroup>
 </Project>

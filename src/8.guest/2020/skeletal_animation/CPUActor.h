@@ -36,6 +36,8 @@ public:
 
     int getSpeed() { return mCurrentSpeed; }
     int getHp() { return HP;  }
+    int getID() const { return mID; } //Mya: for leaderboard
+    std::string getName() { return mName; } //Mya
 
     class MoveComponent* mMoveComp;
     BoxComponent* getHitBox() { return mHitBox; }
@@ -89,4 +91,9 @@ private:
     Vector3 mLastPosition;
 
     std::vector<std::string> explosionSounds;
+
+    //Mya: leaderboard
+    static int mNextID;
+    int mID;
+    std::string mName;
 };

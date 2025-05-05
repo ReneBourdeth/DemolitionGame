@@ -16,8 +16,8 @@ DialogBox::DialogBox(Game* game, const std::string& text,
 	:UIScreen(game)
 {
 	// Adjust positions for dialog box
-	mBGPos = Vector2(0.0f, 0.0f);
-	mTitlePos = Vector2(0.0f, 100.0f);
+	mBGPos = Vector2(0.0f, 110.0f); //Mya modified this to accomodate the new asset (drawn by me)
+	mTitlePos = Vector2(0.0f, 146.0f); //Mya ^^
 	mNextButtonPos = Vector2(0.0f, 0.0f);
 
 	mBackground = mGame->GetRenderer()->GetTexture("Assets/DialogBG.png");

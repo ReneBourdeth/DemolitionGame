@@ -33,6 +33,8 @@ public:
 	float GetCurrentSpeed() const { return mCurrentSpeed; } //Mya: adding a getter for speedometer
 	CarCamera* getCamera() const { return mCameraComp; }
 	//const Vector3& GetLastPosition() const { return mLastPosition; } //Carsen Mendoza
+	int GetBoost() const { return boost; } //Mya
+	float GetBoostTimer() const { return boostTimer; } //Mya
 
 	class MoveComponent* mMoveComp;
 
@@ -58,6 +60,8 @@ public:
 	Vector2 GetRight2D() const;
 	int GetCones() { return coneStack; }
 	void AddCones() { coneStack++; }
+
+
 
 private:
 	int coneStack = 0; //Carsen & Caden & Carson 
