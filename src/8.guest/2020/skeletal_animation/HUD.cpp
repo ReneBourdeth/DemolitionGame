@@ -241,7 +241,7 @@ void HUD::DrawLeaderboard(Shader* shader)
         desiredSize = Math::Max(desiredSize, MIN_FONT_SIZE);
     }
 
-    int fontSize = 22; //Mya: default fallback
+    int fontSize = 22; //Mya: default
     for (int size : supportedSizes)
     {
         if (size <= desiredSize)
