@@ -81,14 +81,14 @@ void HUD::UpdateSpeedometer(float deltaTime)
         //clamp to 0-275 range
         displaySpeed = (Math::Clamp(displaySpeed, 0.0f, 275.0f));
 
-        if (rawSpeed < -1.0f) 
+        if (rawSpeed < -1.0f)
         {//display (R) if moving backwards
-            mSpeedText = std::to_string(((int)(displaySpeed / 5)) + 22) + " mph (R)"; //add 20 to display speed... for realism -- Carsen
+            mSpeedText = std::to_string(((int)(displaySpeed / 3.25))) + " mph (R)"; //add 20 to display speed... for realism -- Carsen
         }
 
-        else 
+        else
         {
-            mSpeedText = std::to_string(((int)(displaySpeed / 5)) + 22) + " mph"; //Same!!! -- Carsen
+            mSpeedText = std::to_string(((int)(displaySpeed / 3.25))) + " mph"; //Same!!! -- Carsen
         }
     }
 
