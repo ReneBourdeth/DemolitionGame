@@ -4,6 +4,10 @@ A 3D demolition derby game written in C++ with OpenGL and SDL2. Drive around the
 
 ![Start menu](docs/menu.png)
 
+| Night | Day |
+|---|---|
+| ![Night race with CPU cars](docs/gameplay-night.jpg) | ![Day race](docs/gameplay-day.jpg) |
+
 ## Tech
 
 - C++, Visual Studio 2022 (toolset v143, Win32)
