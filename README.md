@@ -55,8 +55,9 @@ Carsen Mendoza, Rene Bourdeth, Mya Carey, Caden Honea, Anand-Ochir Amartuvshin, 
 - "Racing Car" by Willy Decarpentrie, CC Attribution, from Sketchfab.
 - Explosion effect shared by Ben Watson.
 - Voice lines by Caden Honea.
+- Sound effects from [Pixabay](https://pixabay.com/sound-effects/).
 - Font: Silkscreen by Jason Kottke, under the SIL Open Font License 1.1.
 - Traffic cone models by "Andrija" and road pieces from a "Stylized Racing Pack".
-- We are still confirming the source of some models and sounds, including the monster truck, barriers, rocks, tree and terrain. If one of them is yours, please open an issue and we will credit or remove it.
+- We are still confirming the source of some models, including the monster truck, barriers, rocks, tree and terrain. If one of them is yours, please open an issue and we will credit or remove it.
 
 Large files and unused models were removed from the Git history, so older commits may not run.
