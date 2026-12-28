@@ -54,6 +54,7 @@ Carsen Mendoza, Rene Bourdeth, Mya Carey, Caden Honea, Anand-Ochir Amartuvshin, 
 - The repository includes a compiled copy of [Assimp](https://github.com/assimp/assimp). See [LICENSE-Assimp.txt](LICENSE-Assimp.txt).
 - "Racing Car" by Willy Decarpentrie, CC Attribution, from Sketchfab.
 - Explosion effect shared by Ben Watson.
+- Voice lines by Caden Honea.
 - Font: Silkscreen by Jason Kottke, under the SIL Open Font License 1.1.
 - Traffic cone models by "Andrija" and road pieces from a "Stylized Racing Pack".
 - We are still confirming the source of some models and sounds, including the monster truck, barriers, rocks, tree and terrain. If one of them is yours, please open an issue and we will credit or remove it.
